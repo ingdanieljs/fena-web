@@ -16,7 +16,7 @@ watch(() => route.fullPath, () => ui.closeAll());
 
     <div class="page-wrapper">
       <AppHeader :variant="headerVariant" />
-      <slot ></slot>
+      <slot />
       <AppFooter :variant="headerVariant" />
     </div>
 

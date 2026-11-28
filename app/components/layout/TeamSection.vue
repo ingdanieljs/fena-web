@@ -20,7 +20,7 @@ const NuxtLink = resolveComponent("NuxtLink");
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
         <h2 :id="`${id}-title`" class="section-title__title title-animation">
-          <slot name="title"></slot>
+          <slot name="title" />
         </h2>
       </div>
       <ul v-if="variant === 'roster'" class="inst-roster">

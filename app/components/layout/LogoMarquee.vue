@@ -22,7 +22,7 @@ const copies = computed(() => props.repeat * SCREENS * 2);
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
         <h2 :id="`${id}-title`" class="section-title__title title-animation">
-          <slot name="title"></slot>
+          <slot name="title" />
         </h2>
       </div>
       <div class="home-partners__marquee">

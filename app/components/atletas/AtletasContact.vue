@@ -23,7 +23,7 @@
                   name="name"
                   placeholder="Tu nombre"
                   required=""
-                />
+                >
               </div>
             </div>
             <div class="col-xl-6 col-lg-6 col-md-6">
@@ -33,7 +33,7 @@
                   name="Email"
                   placeholder="Correo electrónico"
                   required=""
-                />
+                >
               </div>
             </div>
             <div class="col-xl-6 col-lg-6 col-md-6">
@@ -43,7 +43,7 @@
                   name="Phone"
                   placeholder="Teléfono"
                   required=""
-                />
+                >
               </div>
             </div>
             <div class="col-xl-6 col-lg-6 col-md-6">
