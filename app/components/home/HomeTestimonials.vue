@@ -38,8 +38,8 @@ const testimonials = [
               <!-- owl-carousel lo inicializa fena-template.js -->
               <div class="testimonial-two__carousel owl-carousel owl-theme">
                   <div v-for="testimonial in testimonials" :key="testimonial.name" class="item">
-                      <figure class="testimonial-two__single">
-                          <div class="testimonial-two__single-inner">
+                      <div class="testimonial-two__single">
+                          <figure class="testimonial-two__single-inner">
                               <div class="testimonial-two__quote">
                                   <span class="fas fa-quote-right" aria-hidden="true"></span>
                               </div>
@@ -51,8 +51,8 @@ const testimonials = [
                                       <p>{{ testimonial.role }}</p>
                                   </div>
                               </figcaption>
-                          </div>
-                      </figure>
+                          </figure>
+                      </div>
                   </div>
               </div>
           </div>
