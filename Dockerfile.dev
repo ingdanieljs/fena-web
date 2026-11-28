@@ -1,0 +1,32 @@
+# Development image: only dependencies. The source is bind-mounted by compose
+# and node_modules lives in an anonymous volume seeded from this image.
+# Same Node as the production build (Dockerfile).
+FROM node:24.22.2-alpine3.24
+
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
+RUN corepack enable \
+ && mkdir -p /pnpm/store /app \
+ && chown -R node:node /pnpm /app
+
+# Runs as "node" (uid 1000) so what Nuxt writes on the bind mount (.nuxt,
+# .data, the lockfile) belongs to the host user instead of root.
+USER node
+WORKDIR /app
+
+COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+# At runtime /app is a bind mount and node_modules an anonymous volume, so
+# pnpm would resolve a different store (/app/.pnpm-store) than the one used to
+# install here. When `pnpm dev` then sees a lockfile newer than the image it
+# must purge node_modules, asks for confirmation and, with no TTY, exits 1.
+# Pinning the store keeps build and run on the same one.
+# --ignore-scripts skips "nuxt prepare" (postinstall): without the source it
+# has nothing to prepare, and `nuxt dev` generates .nuxt on start anyway.
+RUN pnpm config set store-dir /pnpm/store --location global \
+ && pnpm install --frozen-lockfile --ignore-scripts \
+ && pnpm rebuild
+
+EXPOSE 3000
+
+CMD ["pnpm", "dev", "--host", "0.0.0.0"]

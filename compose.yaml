@@ -1,0 +1,23 @@
+# Local development: Nuxt dev server with HMR on http://localhost:3000.
+#   docker compose up -d --build
+# Production is the normal Dockerfile (Dokploy).
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    env_file:
+      # Optional until the app reads runtime config (Strapi, porter-api).
+      - path: .env
+        required: false
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    # Strapi and porter-api run on the host (their own compose): reach them
+    # through host.docker.internal.
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'

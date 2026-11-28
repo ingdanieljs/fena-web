@@ -1,34 +1,42 @@
-FROM node:24-alpine AS base
+# Production image: builds the Nuxt app (SSR + prerendered routes) and runs
+# the Nitro Node server. Same pinned Node as porter-dashboard; bump on purpose.
+FROM node:24.22.2-alpine3.24 AS build
 
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@10.33.0 --activate
+RUN corepack enable
 
-FROM base AS deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    pnpm config set store-dir /pnpm/store --location global \
+ && pnpm install --frozen-lockfile
 
-FROM base AS build
-
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN pnpm run build
+# nuxt.config.ts precompresses .output/public (.br/.gz) outside Netlify, so
+# the Node server serves those files without compressing on every request.
+RUN pnpm build
 
-FROM node:24-alpine AS runner
+# .output is self-contained (Nitro bundles what it needs): no node_modules
+# and no pnpm in the runtime image.
+FROM node:24.22.2-alpine3.24 AS runtime
 
-ENV NODE_ENV=production
-ENV HOST=0.0.0.0
-ENV PORT=3000
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3000
 
 WORKDIR /app
 
-COPY --from=build /app/.output ./.output
+COPY --from=build --chown=node:node /app/.output ./.output
+
+USER node
 
 EXPOSE 3000
+
+HEALTHCHECK --interval=15s --timeout=3s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1
 
 CMD ["node", ".output/server/index.mjs"]

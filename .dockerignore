@@ -14,3 +14,8 @@ logs
 .DS_Store
 .fleet
 .idea
+.vscode
+.eslintcache
+Dockerfile*
+compose.yaml
+.dockerignore

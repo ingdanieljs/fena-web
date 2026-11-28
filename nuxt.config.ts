@@ -79,6 +79,11 @@ export default defineNuxtConfig({
     },
   },
   css: ["~/assets/main.css"],
+  nitro: {
+    // Pre-genera .br/.gz de .output/public para que el server de Node (Docker/Dokploy)
+    // los sirva según Accept-Encoding. En Netlify no hace falta: comprime al vuelo.
+    compressPublicAssets: !process.env.NETLIFY,
+  },
   // /favicon.ico → /favicon/favicon.ico se redirige en Netlify (public/_redirects):
   // como routeRule, el sitio estático la generaba como una carpeta con HTML.
 });
