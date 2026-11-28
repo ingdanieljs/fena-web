@@ -1,3 +1,6 @@
+import { modalidades } from "~/data/home.js";
+
+// disabled: el ítem se muestra atenuado, con "Próximamente" y sin enlace.
 const menuItems = [
   { label: "Inicio", to: "/" },
   { label: "Institución", to: "/institucion" },
@@ -9,7 +12,11 @@ const menuItems = [
       { label: "Preguntas Frecuentes", to: "/preguntas-frecuentes" },
     ],
   },
-  { label: "Eventos", to: "/eventos" },
+  {
+    label: "Disciplinas",
+    to: "/disciplinas",
+    children: modalidades.map((item) => ({ label: item.title, to: `/disciplinas/${item.slug}`, disabled: item.disabled })),
+  },
   { label: "Noticias", to: "/noticias" },
   {
     label: "Contacto",

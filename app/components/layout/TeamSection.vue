@@ -3,11 +3,13 @@
 // completo con el degradado azul marino de la home, rol en amarillo y nombre
 // en blanco. people: [{ name, role, image?, to? }]. Sin image se muestra un
 // marcador azul; con to, toda la tarjeta enlaza (ej. al perfil del atleta).
+// variant "roster": sin fotos, tarjetas compactas con icono (person.icon), cargo y nombre.
 defineProps({
   id: { type: String, required: true },
   people: { type: Array, required: true },
   // tone "light": fondo #F8F4F2 para alternar con la sección vecina.
   tone: { type: String, default: "white" },
+  variant: { type: String, default: "photo" },
 });
 
 const NuxtLink = resolveComponent("NuxtLink");
@@ -21,7 +23,18 @@ const NuxtLink = resolveComponent("NuxtLink");
           <slot name="title"></slot>
         </h2>
       </div>
-      <ul class="inst-team__list">
+      <ul v-if="variant === 'roster'" class="inst-roster">
+        <li v-for="person in people" :key="person.name + person.role" class="inst-roster__card">
+          <span class="inst-roster__icon" aria-hidden="true">
+            <span :class="person.icon || 'fas fa-user-tie'"></span>
+          </span>
+          <div class="inst-roster__content">
+            <p class="inst-roster__role">{{ person.role }}</p>
+            <h3 class="inst-roster__name">{{ person.name }}</h3>
+          </div>
+        </li>
+      </ul>
+      <ul v-else class="inst-team__list">
         <li v-for="person in people" :key="person.name + person.role">
           <component :is="person.to ? NuxtLink : 'div'" :to="person.to" class="inst-team__card">
             <img v-if="person.image" :src="person.image" alt="" width="683" height="1024" loading="lazy" class="inst-team__img">

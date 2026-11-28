@@ -1,3 +1,59 @@
+<script setup>
+import events from "~/data/events.js";
+
+// Listado del calendario con el estilo de la plantilla (.course-list), alimentado
+// por data/events.js. Cada evento enlaza a su detalle (/eventos/[slug]).
+// Filtros por modalidad, tipo de evento y año: sin selección se muestran todos.
+// Abajo, el conteo y la paginación (PER_PAGE eventos por página).
+// Orden: de la competencia más reciente a la más antigua.
+const PER_PAGE = 4;
+const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const sortKey = (event) => `${event.year}-${String(MONTHS.indexOf(event.month) + 1).padStart(2, "0")}-${event.day.padStart(2, "0")}`;
+const items = events
+  .map((event) => ({ ...event, year: event.date.slice(-4) }))
+  .sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+const unique = (key) => [...new Set(items.map((event) => event[key]))];
+
+const groups = [
+  { key: "discipline", title: "Modalidades", options: unique("discipline") },
+  { key: "category", title: "Tipo de evento", options: unique("category") },
+  { key: "year", title: "Año", options: unique("year").sort() },
+];
+const countBy = (key, value) => items.filter((event) => event[key] === value).length;
+
+const selected = reactive({ discipline: [], category: [], year: [] });
+const hasFilters = computed(() => groups.some(({ key }) => selected[key].length));
+const toggle = (key, value) => {
+  const index = selected[key].indexOf(value);
+  if (index === -1) selected[key].push(value);
+  else selected[key].splice(index, 1);
+};
+const resetFilters = () => groups.forEach(({ key }) => { selected[key] = []; });
+
+const filtered = computed(() => items.filter((event) =>
+  groups.every(({ key }) => !selected[key].length || selected[key].includes(event[key]))));
+
+const page = ref(1);
+const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / PER_PAGE)));
+const visible = computed(() => filtered.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
+const range = computed(() => {
+  if (!filtered.value.length) return "0";
+  const first = (page.value - 1) * PER_PAGE + 1;
+  const last = first + visible.value.length - 1;
+  return first === last ? `${first}` : `${first}–${last}`;
+});
+watch(filtered, () => { page.value = 1; });
+
+const list = ref(null);
+const goTo = (target) => {
+  if (target < 1 || target > pages.value || target === page.value) return;
+  page.value = target;
+  list.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+const intro = (event) => event.detail?.description.split(". ")[0].replace(/\.?$/, ".");
+</script>
+
 <template>
   <section class="course-list">
       <div class="container">
@@ -13,468 +69,116 @@
                               </div>
                               <p class="course-grid__search-text">Encuentra eventos del calendario FENA
                                   por nombre, sede o disciplina.</p>
-                              <form @submit.prevent>
-                                  <input type="search" placeholder="Buscar por modalidad">
-                                  <button type="submit"><i class="icon-search"></i>Buscar</button>
-                              </form>
                           </div>
-                          <div class="course-grid__price-filter course-grid__single">
+                          <div v-for="group in groups" :key="group.key" class="course-grid__categories course-grid__single">
                               <div class="sidebar__title-box">
                                   <div class="sidebar__title-shape"></div>
                                   <div class="sidebar__title-shape-2"></div>
-                                  <h3 class="sidebar__title">Tipo de evento</h3>
-                              </div>
-                              <div class="course-grid__price-filter-free-and-paid-course">
-                                  <label class="custom-radio">
-                                      <input type="radio" name="myRadios" value="1" checked>
-                                      <span class="radio-dot"></span>
-                                      <span class="radio-text">Con inscripción</span>
-                                  </label>
-                                  <label class="custom-radio">
-                                      <input type="radio" name="myRadios" value="2">
-                                      <span class="radio-dot"></span>
-                                      <span class="radio-text">Acceso libre</span>
-                                  </label>
-                              </div>
-                              <div class="course-grid__price-filter-ranger">
-                                  <p class="course-grid__price-filter-title">Sede: Costa - Sierra</p>
-                                  <div class="price-ranger">
-                                      <div id="slider-range"></div>
-                                      <div class="ranger-min-max-block">
-                                          <input type="text" readonly class="min">
-                                          <span>-</span>
-                                          <input type="text" readonly class="max">
-                                          <input type="submit" value="Apply">
-                                      </div>
-                                  </div>
-                              </div>
-                          </div>
-                          <div class="course-grid__categories course-grid__single">
-                              <div class="sidebar__title-box">
-                                  <div class="sidebar__title-shape"></div>
-                                  <div class="sidebar__title-shape-2"></div>
-                                  <h3 class="sidebar__title">Modalidades</h3>
+                                  <h3 class="sidebar__title">{{ group.title }}</h3>
                               </div>
                               <ul class="list-unstyled course-grid__list-item">
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Natación (12)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Aguas Abiertas (25)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Clavados (59)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Polo Acuático (24)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Natación Artística (40)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Masters (40)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Récords Nacionales (30)</p>
+                                  <li v-for="item in group.options" :key="item">
+                                      <button
+                                          type="button" class="calendar-filter"
+                                          :class="{ 'is-active': selected[group.key].includes(item) }"
+                                          :aria-pressed="selected[group.key].includes(item)"
+                                          @click="toggle(group.key, item)">
+                                          <span class="course-grid__list-check"></span>
+                                          <span class="course-grid__list-text">{{ item }} ({{ countBy(group.key, item) }})</span>
+                                      </button>
                                   </li>
                               </ul>
-                          </div>
-                          <div class="course-grid__skill course-grid__single">
-                              <div class="sidebar__title-box">
-                                  <div class="sidebar__title-shape"></div>
-                                  <div class="sidebar__title-shape-2"></div>
-                                  <h3 class="sidebar__title">Tipo de evento</h3>
-                              </div>
-                              <ul class="list-unstyled course-grid__list-item">
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Nacional (290)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Internacional (230)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Selectivo (40)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Festival (300)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Avalado (50)</p>
-                                  </li>
-                                  <li>
-                                      <div class="course-grid__list-check"></div>
-                                      <p class="course-grid__list-text">Copa (30)</p>
-                                  </li>
-                              </ul>
-                          </div>
-                          <div class="course-grid__discount course-grid__single">
-                              <div
-class="course-grid__discount-shape-bg"
-                                  style="background-image: url(/assets/images/shapes/course-grid-discount-shape-bg.png);">
-                              </div>
-                              <h4 class="course-grid__discount-title">Licencia 2026</h4>
-                              <p class="course-grid__discount-text">Tramita tu licencia deportiva <br> antes de
-                                  cada competencia</p>
-                              <div class="course-grid__discount-img">
-                                  <img src="/assets/images/resources/course-grid-discount-img-1.png" alt="">
-                              </div>
-                              <div class="course-grid__discount-coupon">
-                                  <p>Vigencia</p>
-                                  <h5>#FENA56</h5>
-                              </div>
                           </div>
                       </div>
                   </div>
               </div>
               <div class="col-xl-8">
-                  <div class="course-list__right">
-                      <div class="course-list__right-top">
-                          <p class="course-list__right-top-text">Mostrando 12 eventos de 60</p>
-                          <div class="course-list__right-top-btn">
-                              <a href="#"><span class="far fa-caret-square-down"></span></a>
-                              <a href="#"><span class="far fa-bars"></span></a>
-                          </div>
-                          <div class="course-list__showing-sort">
-                              <p>Ordenar por: </p>
-                              <div class="select-box">
-                                  <select class="wide">
-                                      <option data-display="Más recientes">Más recientes</option>
-                                      <option value="1">Por popularidad</option>
-                                      <option value="2">Por fecha</option>
-                                      <option value="3">Por sede</option>
-                                  </select>
-                              </div>
-                          </div>
-                      </div>
-                      <!--Course List Single Start-->
-                      <div class="course-list__single">
+                  <div ref="list" class="course-list__right calendar-list">
+                      <div v-for="event in visible" :key="event.slug" class="course-list__single">
                           <div class="course-list__img-box">
-                              <div class="course-list__img">
-                                  <img src="/assets/images/courses/course-list-img-1.jpg" alt="">
-                              </div>
+                              <NuxtLink :to="`/eventos/${event.slug}`" class="course-list__img" tabindex="-1" aria-hidden="true">
+                                  <img
+                                      :src="event.image" alt="" width="320" height="260" loading="lazy" class="calendar-card__img"
+                                      :style="event.position ? { objectPosition: event.position } : null">
+                              </NuxtLink>
+                              <!-- Fecha en la esquina de la foto, como en noticias: el título queda como lo principal. -->
+                              <p class="news-card__date calendar-card__date">
+                                  <span class="news-card__day">{{ event.day }}</span>
+                                  <span class="news-card__month">{{ event.month }} {{ event.year }}</span>
+                              </p>
+                              <span v-if="event.live" class="home-events__live calendar-card__live">En vivo</span>
                           </div>
                           <div class="course-list__content">
-                              <div class="course-list__doller-and-heart">
-                                  <div class="course-list__doller">
-                                      <p>Mar 2026</p>
-                                  </div>
-                                  <div class="course-list__heart">
-                                      <NuxtLink to="/modalidades/detalle"><span class="icon-heart"></span></NuxtLink>
-                                  </div>
-                              </div>
-                              <h3 class="course-list__title"><NuxtLink to="/modalidades/detalle">Campeonato Nacional
-                                      Interclubes de
-                                      Natación</NuxtLink></h3>
-                              <div class="course-list__ratting-box">
-                                  <div class="course-list__ratting">
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                  </div>
-                                  <p class="course-list__ratting-text">(5.0 / 4.2 Valoración)</p>
-                              </div>
+                              <h3 class="course-list__title calendar-card__title">
+                                  <NuxtLink :to="`/eventos/${event.slug}`">{{ event.title }}</NuxtLink>
+                              </h3>
+                              <p v-if="event.detail" class="calendar-card__text">{{ intro(event) }}</p>
                               <ul class="course-list__meta list-unstyled">
                                   <li>
-                                      <p><span class="icon-bar-graph"></span>Natación</p>
+                                      <p><span class="icon-bar-graph"></span>{{ event.discipline }}</p>
                                   </li>
                                   <li>
-                                      <p><span class="fas fa-book"></span>Guayaquil</p>
+                                      <p><span class="fas fa-map-marker-alt"></span>{{ event.city }}</p>
                                   </li>
                                   <li>
-                                      <p><span class="fas fa-clock"></span>Nacional</p>
+                                      <p><span class="fas fa-flag"></span>{{ event.category }}</p>
                                   </li>
                               </ul>
                               <div class="course-list__btn-and-client-info">
                                   <div class="course-list__btn-box">
-                                      <NuxtLink to="/modalidades/detalle" class="thm-btn">
-                                          Ver convocatoria<span class="far fa-chevron-right"></span>
+                                      <NuxtLink :to="`/eventos/${event.slug}`" class="thm-btn">
+                                          Ver evento<span class="far fa-chevron-right"></span>
                                       </NuxtLink>
                                   </div>
-                                  <div class="course-list__client-box">
-                                      <div class="course-list__client-img">
-                                          <img src="/assets/images/courses/course-list-client-img-1.jpg" alt="">
-                                      </div>
+                                  <div v-if="event.highlight" class="course-list__client-box">
+                                      <span class="calendar-card__avatar" aria-hidden="true">
+                                          <span :class="event.highlight.icon"></span>
+                                      </span>
                                       <div class="course-list__client-content">
-                                          <h4>David Farinango</h4>
-                                          <p><span class="odometer" data-count="12">00</span><i>+</i>
-                                              Récords</p>
+                                          <h4>{{ event.highlight.name }}</h4>
+                                          <p>{{ event.highlight.value }} {{ event.highlight.label }}</p>
                                       </div>
                                   </div>
                               </div>
                           </div>
                       </div>
-                      <!--Course List Single End-->
-                      <!--Course List Single Start-->
-                      <div class="course-list__single">
-                          <div class="course-list__img-box">
-                              <div class="course-list__img">
-                                  <img src="/assets/images/courses/course-list-img-2.jpg" alt="">
-                              </div>
-                          </div>
-                          <div class="course-list__content">
-                              <div class="course-list__doller-and-heart">
-                                  <div class="course-list__doller">
-                                      <p>Abr 2026</p>
-                                  </div>
-                                  <div class="course-list__heart">
-                                      <NuxtLink to="/modalidades/detalle"><span class="icon-heart"></span></NuxtLink>
-                                  </div>
-                              </div>
-                              <h3 class="course-list__title"><NuxtLink to="/modalidades/detalle">Copa Pacífico
-                                      Aguas Abiertas
-                                      10K</NuxtLink></h3>
-                              <div class="course-list__ratting-box">
-                                  <div class="course-list__ratting">
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                  </div>
-                                  <p class="course-list__ratting-text">(5.0 / 4.2 Valoración)</p>
-                              </div>
-                              <ul class="course-list__meta list-unstyled">
-                                  <li>
-                                      <p><span class="icon-bar-graph"></span>Aguas Abiertas</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-book"></span>Salinas</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-clock"></span>Internacional</p>
-                                  </li>
-                              </ul>
-                              <div class="course-list__btn-and-client-info">
-                                  <div class="course-list__btn-box">
-                                      <NuxtLink to="/modalidades/detalle" class="thm-btn">
-                                          Ver convocatoria<span class="far fa-chevron-right"></span>
-                                      </NuxtLink>
-                                  </div>
-                                  <div class="course-list__client-box">
-                                      <div class="course-list__client-img">
-                                          <img src="/assets/images/courses/course-list-client-img-2.jpg" alt="">
-                                      </div>
-                                      <div class="course-list__client-content">
-                                          <h4>Samantha Arévalo</h4>
-                                          <p><span class="odometer" data-count="20">00</span><i>+</i>
-                                              Récords</p>
-                                      </div>
-                                  </div>
-                              </div>
-                          </div>
+                      <div v-if="!filtered.length" class="calendar-empty">
+                          <p>No hay eventos para los filtros seleccionados.</p>
+                          <button type="button" class="thm-btn" @click="resetFilters">
+                              Ver todos los eventos<span class="far fa-chevron-right"></span>
+                          </button>
                       </div>
-                      <!--Course List Single End-->
-                      <!--Course List Single Start-->
-                      <div class="course-list__single">
-                          <div class="course-list__img-box">
-                              <div class="course-list__img">
-                                  <img src="/assets/images/courses/course-list-img-3.jpg" alt="">
-                              </div>
-                          </div>
-                          <div class="course-list__content">
-                              <div class="course-list__doller-and-heart">
-                                  <div class="course-list__doller">
-                                      <p>May 2026</p>
-                                  </div>
-                                  <div class="course-list__heart">
-                                      <NuxtLink to="/modalidades/detalle"><span class="icon-heart"></span></NuxtLink>
-                                  </div>
-                              </div>
-                              <h3 class="course-list__title"><NuxtLink to="/modalidades/detalle">Selectivo Nacional
-                                      de Clavados</NuxtLink></h3>
-                              <div class="course-list__ratting-box">
-                                  <div class="course-list__ratting">
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                  </div>
-                                  <p class="course-list__ratting-text">(5.0 / 4.2 Valoración)</p>
-                              </div>
-                              <ul class="course-list__meta list-unstyled">
-                                  <li>
-                                      <p><span class="icon-bar-graph"></span>Clavados</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-book"></span>Quito</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-clock"></span>Selectivo</p>
-                                  </li>
-                              </ul>
-                              <div class="course-list__btn-and-client-info">
-                                  <div class="course-list__btn-box">
-                                      <NuxtLink to="/modalidades/detalle" class="thm-btn">
-                                          Ver convocatoria<span class="far fa-chevron-right"></span>
-                                      </NuxtLink>
-                                  </div>
-                                  <div class="course-list__client-box">
-                                      <div class="course-list__client-img">
-                                          <img src="/assets/images/courses/course-list-client-img-3.jpg" alt="">
-                                      </div>
-                                      <div class="course-list__client-content">
-                                          <h4>FENA</h4>
-                                          <p><span class="odometer" data-count="20">00</span><i>+</i>
-                                              Clubes</p>
-                                      </div>
-                                  </div>
-                              </div>
-                          </div>
-                      </div>
-                      <!--Course List Single End-->
-                      <!--Course List Single Start-->
-                      <div class="course-list__single">
-                          <div class="course-list__img-box">
-                              <div class="course-list__img">
-                                  <img src="/assets/images/courses/course-list-img-4.jpg" alt="">
-                              </div>
-                          </div>
-                          <div class="course-list__content">
-                              <div class="course-list__doller-and-heart">
-                                  <div class="course-list__doller">
-                                      <p>Jun 2026</p>
-                                  </div>
-                                  <div class="course-list__heart">
-                                      <NuxtLink to="/modalidades/detalle"><span class="icon-heart"></span></NuxtLink>
-                                  </div>
-                              </div>
-                              <h3 class="course-list__title"><NuxtLink to="/modalidades/detalle">Campeonato Nacional
-                                      Masters
-                                      50m</NuxtLink></h3>
-                              <div class="course-list__ratting-box">
-                                  <div class="course-list__ratting">
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                  </div>
-                                  <p class="course-list__ratting-text">(5.0 / 4.2 Valoración)</p>
-                              </div>
-                              <ul class="course-list__meta list-unstyled">
-                                  <li>
-                                      <p><span class="icon-bar-graph"></span>Masters</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-book"></span>Cuenca</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-clock"></span>Nacional</p>
-                                  </li>
-                              </ul>
-                              <div class="course-list__btn-and-client-info">
-                                  <div class="course-list__btn-box">
-                                      <NuxtLink to="/modalidades/detalle" class="thm-btn">
-                                          Ver convocatoria<span class="far fa-chevron-right"></span>
-                                      </NuxtLink>
-                                  </div>
-                                  <div class="course-list__client-box">
-                                      <div class="course-list__client-img">
-                                          <img src="/assets/images/courses/course-list-client-img-4.jpg" alt="">
-                                      </div>
-                                      <div class="course-list__client-content">
-                                          <h4>FENA</h4>
-                                          <p><span class="odometer" data-count="20">00</span><i>+</i>
-                                              Clubes</p>
-                                      </div>
-                                  </div>
-                              </div>
-                          </div>
-                      </div>
-                      <!--Course List Single End-->
-                      <!--Course List Single Start-->
-                      <div class="course-list__single">
-                          <div class="course-list__img-box">
-                              <div class="course-list__img">
-                                  <img src="/assets/images/courses/course-list-img-5.jpg" alt="">
-                              </div>
-                          </div>
-                          <div class="course-list__content">
-                              <div class="course-list__doller-and-heart">
-                                  <div class="course-list__doller">
-                                      <p>Jul 2026</p>
-                                  </div>
-                                  <div class="course-list__heart">
-                                      <NuxtLink to="/modalidades/detalle"><span class="icon-heart"></span></NuxtLink>
-                                  </div>
-                              </div>
-                              <h3 class="course-list__title"><NuxtLink to="/modalidades/detalle">Liga Nacional de
-                                      Polo
-                                      Acuático</NuxtLink></h3>
-                              <div class="course-list__ratting-box">
-                                  <div class="course-list__ratting">
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                      <span class="star-2 icon-star-1"></span>
-                                  </div>
-                                  <p class="course-list__ratting-text">(5.0 / 4.2 Valoración)</p>
-                              </div>
-                              <ul class="course-list__meta list-unstyled">
-                                  <li>
-                                      <p><span class="icon-bar-graph"></span>Polo Acuático</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-book"></span>Guayaquil</p>
-                                  </li>
-                                  <li>
-                                      <p><span class="fas fa-clock"></span>Nacional</p>
-                                  </li>
-                              </ul>
-                              <div class="course-list__btn-and-client-info">
-                                  <div class="course-list__btn-box">
-                                      <NuxtLink to="/modalidades/detalle" class="thm-btn">
-                                          Ver convocatoria<span class="far fa-chevron-right"></span>
-                                      </NuxtLink>
-                                  </div>
-                                  <div class="course-list__client-box">
-                                      <div class="course-list__client-img">
-                                          <img src="/assets/images/courses/course-list-client-img-5.jpg" alt="">
-                                      </div>
-                                      <div class="course-list__client-content">
-                                          <h4>FENA</h4>
-                                          <p><span class="odometer" data-count="20">00</span><i>+</i>
-                                              Clubes</p>
-                                      </div>
-                                  </div>
-                              </div>
-                          </div>
-                      </div>
-                      <!--Course List Single End-->
-                      <div class="blog-list__btn-box-2">
-                          <NuxtLink to="/modalidades" class="thm-btn">
-                              Ver más eventos<span class="far fa-chevron-right"></span>
-                          </NuxtLink>
-                      </div>
-                      <div class="blog-listing__pagination">
-                          <ul class="pg-pagination list-unstyled">
-                              <li class="prev">
-                                  <a href="#" aria-label="prev"><i class="fas fa-angle-left"></i></a>
+                      <nav class="calendar-pager" aria-label="Paginación del calendario">
+                          <p class="calendar-pager__text" aria-live="polite">
+                              Mostrando {{ range }} de {{ filtered.length }} eventos
+                              <button v-if="hasFilters" type="button" class="calendar-reset" @click="resetFilters">
+                                  Limpiar filtros
+                              </button>
+                          </p>
+                          <ul v-if="pages > 1" class="calendar-pager__list list-unstyled">
+                              <li>
+                                  <button
+                                      type="button" class="calendar-pager__btn" aria-label="Página anterior"
+                                      :disabled="page === 1" @click="goTo(page - 1)">
+                                      <i class="fas fa-angle-left" aria-hidden="true"></i>
+                                  </button>
                               </li>
-                              <li class="count active"><a href="#">1</a></li>
-                              <li class="count"><a href="#">2</a></li>
-                              <li class="count"><a href="#">3</a></li>
-                              <li class="next">
-                                  <a href="#" aria-label="Next"><i class="fas fa-angle-right"></i></a>
+                              <li v-for="number in pages" :key="number">
+                                  <button
+                                      type="button" :class="['calendar-pager__btn', { 'is-active': number === page }]"
+                                      :aria-current="number === page ? 'page' : undefined" @click="goTo(number)">
+                                      {{ number }}
+                                  </button>
+                              </li>
+                              <li>
+                                  <button
+                                      type="button" class="calendar-pager__btn" aria-label="Página siguiente"
+                                      :disabled="page === pages" @click="goTo(page + 1)">
+                                      <i class="fas fa-angle-right" aria-hidden="true"></i>
+                                  </button>
                               </li>
                           </ul>
-                      </div>
+                      </nav>
                   </div>
               </div>
           </div>

@@ -2,7 +2,9 @@
 import infoContact from "~/constants/infoContact.js";
 
 // Detalle de un evento (data/events.js). Con stream, arriba va el directo con
-// los controles propios de la home; sin stream, la foto.
+// los controles propios de la home; sin stream, la foto. Debajo de los puntos
+// van las tarjetas de resultados (si el evento tiene results) y de la
+// convocatoria en PDF.
 const props = defineProps({
   event: { type: Object, required: true },
 });
@@ -70,6 +72,31 @@ const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
               </div>
             </li>
           </ul>
+          <div v-if="event.results" class="event-doc">
+            <span class="event-doc__icon" aria-hidden="true"><span class="fas fa-list-ol"></span></span>
+            <div class="event-doc__body">
+              <h3 class="event-doc__title">Resultados</h3>
+              <p class="event-doc__text">Puestos y tiempos de cada prueba, medallero por clubes y marca técnica.</p>
+            </div>
+            <div class="event-doc__actions">
+              <NuxtLink :to="`/resultados/${event.results}`" class="thm-btn">
+                Ver resultados<span class="far fa-chevron-right" aria-hidden="true"></span>
+              </NuxtLink>
+            </div>
+          </div>
+          <div v-if="event.convocatoria" class="event-doc">
+            <span class="event-doc__icon" aria-hidden="true"><span class="fas fa-file-pdf"></span></span>
+            <div class="event-doc__body">
+              <h3 class="event-doc__title">Convocatoria</h3>
+              <p class="event-doc__text">Bases, requisitos, programa de pruebas y plazos de inscripción del evento.</p>
+            </div>
+            <div class="event-doc__actions">
+              <a :href="event.convocatoria" target="_blank" rel="noopener" class="thm-btn">
+                Descargar<span class="fas fa-download" aria-hidden="true"></span>
+                <span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+          </div>
         </div>
         <div class="col-xl-4 col-lg-5">
           <aside class="faq-hub__help event-detail__info">
@@ -83,7 +110,8 @@ const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
                 </div>
               </li>
             </ul>
-            <NuxtLink to="/contacto" class="thm-btn">Inscribirme<span class="far fa-chevron-right"></span></NuxtLink>
+            <!-- Con resultados el evento ya terminó: sin botón (los resultados van en su tarjeta). -->
+            <NuxtLink v-if="!event.results" to="/contacto" class="thm-btn">Inscribirme<span class="far fa-chevron-right"></span></NuxtLink>
           </aside>
         </div>
       </div>

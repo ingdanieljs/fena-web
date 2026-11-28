@@ -1,12 +1,18 @@
 <script setup>
 import news from "~/data/news.js";
+import { modalidades } from "~/data/home.js";
 
 // Filtro por categoría en la URL (?categoria=...), así el detalle puede enlazar
 // a una categoría. Tarjetas NewsCard y filtros con el estilo de preguntas frecuentes.
+// ?disciplina=slug llega desde la página de cada disciplina y se muestra como
+// una etiqueta que se puede quitar.
 const route = useRoute();
 const categories = [...new Set(news.map((post) => post.category))];
 const active = computed(() => (categories.includes(route.query.categoria) ? route.query.categoria : null));
-const filtered = computed(() => (active.value ? news.filter((post) => post.category === active.value) : news));
+const discipline = computed(() => modalidades.find((item) => item.slug === route.query.disciplina));
+const filtered = computed(() => news.filter((post) =>
+  (!active.value || post.category === active.value)
+  && (!discipline.value || post.disciplines?.includes(discipline.value.title))));
 </script>
 
 <template>
@@ -30,11 +36,18 @@ const filtered = computed(() => (active.value ? news.filter((post) => post.categ
           </NuxtLink>
         </nav>
       </div>
+      <p v-if="discipline" class="news-hub__discipline">
+        Mostrando noticias de <strong>{{ discipline.title }}</strong>
+        <NuxtLink :to="{ path: '/noticias', query: active ? { categoria: active } : {} }" class="news-hub__discipline-clear">
+          <span class="fas fa-times" aria-hidden="true"></span>Quitar filtro
+        </NuxtLink>
+      </p>
       <ul class="home-news__list">
         <li v-for="post in filtered" :key="post.slug">
           <NewsCard :post="post" />
         </li>
       </ul>
+      <p v-if="!filtered.length" class="records__empty">No hay noticias con estos filtros.</p>
     </div>
   </section>
 </template>

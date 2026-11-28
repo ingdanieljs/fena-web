@@ -73,7 +73,7 @@ const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
         </li>
       </ul>
       <div class="home-events__more">
-        <NuxtLink to="/eventos" class="thm-btn">Ver todos los eventos<span class="far fa-chevron-right"></span></NuxtLink>
+        <NuxtLink to="/calendario" class="thm-btn">Ver calendario completo<span class="far fa-chevron-right"></span></NuxtLink>
       </div>
     </div>
   </section>

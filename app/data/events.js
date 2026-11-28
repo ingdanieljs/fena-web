@@ -1,7 +1,13 @@
-// Eventos de la home (/), el listado (/eventos) y el detalle (/eventos/[slug]).
+// Eventos de la home (/), el calendario (/calendario) y el detalle (/eventos/[slug]).
 // live: true marca el evento en vivo (va en la tarjeta grande de la home);
 // stream: ID del video de YouTube de la transmisión.
 // position: encuadre de la foto en las tarjetas (object-position).
+// convocatoria: PDF descargable en public/ (bases, requisitos, plazos). Los de
+// public/docs/convocatorias son provisionales: reemplazar por los oficiales.
+// results: slug de data/resultados.js; el detalle enlaza a /resultados/<slug>
+// y el lateral oculta el botón "Inscribirme".
+// highlight: dato destacado de la tarjeta del calendario (deportista o FENA,
+// con su cifra: récords, clubes).
 // detail: contenido del detalle (textos de demostración, reemplazar por los oficiales).
 const events = [
   {
@@ -15,6 +21,8 @@ const events = [
     city: "Guayaquil",
     category: "Nacional",
     discipline: "Natación",
+    convocatoria: "/docs/convocatorias/campeonato-nacional-interclubes.pdf",
+    highlight: { name: "David Farinango", value: "12+", label: "Récords", icon: "fas fa-medal" },
     detail: {
       description: "El Campeonato Nacional Interclubes abre la temporada de piscina reuniendo a los clubes afiliados de todo el país. Es la primera gran cita del calendario para medir el nivel de los deportistas, sumar puntos por club y registrar marcas oficiales para los rankings nacionales.",
       fee: "$35.00",
@@ -41,6 +49,8 @@ const events = [
     city: "Salinas",
     category: "Internacional",
     discipline: "Aguas Abiertas",
+    convocatoria: "/docs/convocatorias/copa-pacifico-aguas-abiertas-10k.pdf",
+    highlight: { name: "Samantha Arévalo", value: "20+", label: "Récords", icon: "fas fa-medal" },
     live: true,
     stream: "UmIYanq5gH8",
     detail: {
@@ -69,6 +79,8 @@ const events = [
     city: "Quito",
     category: "Selectivo",
     discipline: "Clavados",
+    convocatoria: "/docs/convocatorias/selectivo-nacional-de-clavados.pdf",
+    highlight: { name: "FENA", value: "20+", label: "Clubes", icon: "fas fa-users" },
     detail: {
       description: "El Selectivo Nacional de Clavados define a los deportistas que representarán al Ecuador en los próximos compromisos internacionales. Los clavadistas compiten en trampolín y plataforma bajo la evaluación de un panel de jueces certificados.",
       fee: "$30.00",
@@ -83,6 +95,31 @@ const events = [
     },
   },
   {
+    slug: "v-copa-delfines-swim-club",
+    title: "V Copa Delfines Swim Club",
+    summary: "Quito · May 2026 · Nacional",
+    image: "/assets/images/img_bank/img_14.webp",
+    day: "27",
+    month: "May",
+    date: "27 de mayo, 2026",
+    city: "Quito",
+    category: "Nacional",
+    discipline: "Natación",
+    results: "v-copa-delfines-swim-club-2026",
+    highlight: { name: "FENA", value: "32", label: "Clubes", icon: "fas fa-users" },
+    detail: {
+      description: "La V Copa Delfines Swim Club, torneo avalado por la FENA, reunió en Quito a nadadores de clubes de varias provincias durante cuatro jornadas en piscina de 25 metros, del 27 al 30 de mayo, con pruebas individuales y relevos en tres categorías por edad.",
+      venue: "Casa de los Delfines · Piscina de 25 m",
+      mapQuery: "Delfines Swim Club, Quito, Ecuador",
+      points: [
+        { icon: "fas fa-swimmer", title: "Pruebas", text: "Más de 40 pruebas en piscina corta: libre, espalda, pecho, mariposa y combinado, con relevos libres, combinados y mixtos." },
+        { icon: "fas fa-users", title: "Categorías", text: "Tres categorías por edad en mujeres y varones: 13–14 años, 15–17 años y 18 años y más." },
+        { icon: "fas fa-calendar-alt", title: "Jornadas", text: "Cuatro jornadas de competencia, del miércoles 27 al sábado 30 de mayo de 2026." },
+        { icon: "fas fa-medal", title: "Participación", text: "344 nadadores de 32 clubes, con medallero por clubes y premio a la mejor marca técnica por categoría." },
+      ],
+    },
+  },
+  {
     slug: "campeonato-nacional-masters-50m",
     title: "Campeonato Nacional Masters 50m",
     summary: "Cuenca · Jun 2026 · Nacional",
@@ -93,6 +130,8 @@ const events = [
     city: "Cuenca",
     category: "Nacional",
     discipline: "Masters",
+    convocatoria: "/docs/convocatorias/campeonato-nacional-masters-50m.pdf",
+    highlight: { name: "FENA", value: "20+", label: "Clubes", icon: "fas fa-users" },
     detail: {
       description: "El Campeonato Nacional Masters 50m reúne a nadadores desde los 25 años en una competencia que celebra la natación a lo largo de la vida. Una cita para competir por grupos de edad, mantener la actividad deportiva y registrar marcas nacionales máster.",
       fee: "$25.00",
@@ -118,6 +157,8 @@ const events = [
     city: "Guayaquil",
     category: "Nacional",
     discipline: "Polo Acuático",
+    convocatoria: "/docs/convocatorias/liga-nacional-de-polo-acuatico.pdf",
+    highlight: { name: "FENA", value: "20+", label: "Clubes", icon: "fas fa-users" },
     detail: {
       description: "La Liga Nacional de Polo Acuático enfrenta a los mejores equipos del país en un formato de partidos por fechas. Es la competencia de referencia para el desarrollo del polo acuático ecuatoriano y la conformación de las selecciones nacionales.",
       fee: "$120.00 por equipo",
@@ -143,6 +184,8 @@ const events = [
     city: "Ambato",
     category: "Festival",
     discipline: "Natación",
+    convocatoria: "/docs/convocatorias/festival-fenita-swimming-fest.pdf",
+    highlight: { name: "FENA", value: "20+", label: "Clubes", icon: "fas fa-users" },
     detail: {
       description: "El Festival Fenita Swimming Fest es una jornada de natación formativa para niños y niñas que dan sus primeros pasos en la competencia. Un espacio para disfrutar del agua, aprender a competir y fomentar la masificación de la natación en el país.",
       fee: "$15.00",

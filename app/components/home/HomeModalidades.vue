@@ -1,5 +1,8 @@
 <script setup>
 import { modalidades } from "~/data/home.js";
+
+// Disciplina con disabled: tarjeta sin enlace, con la marca "Próximamente".
+const NuxtLink = resolveComponent("NuxtLink");
 </script>
 
 <template>
@@ -11,7 +14,9 @@ import { modalidades } from "~/data/home.js";
       </div>
       <ul class="home-modalidades__list">
         <li v-for="modalidad in modalidades" :key="modalidad.title">
-          <NuxtLink :to="modalidad.to" class="home-modalidades__card">
+          <component
+            :is="modalidad.disabled ? 'div' : NuxtLink" :to="modalidad.disabled ? undefined : modalidad.to"
+            :class="['home-modalidades__card', { 'is-disabled': modalidad.disabled }]">
             <div class="home-modalidades__media">
               <img :src="modalidad.image" alt="" width="1024" height="683" loading="lazy" class="home-modalidades__img">
             </div>
@@ -19,10 +24,12 @@ import { modalidades } from "~/data/home.js";
               <span class="home-modalidades__icon">
                 <span :class="modalidad.icon" aria-hidden="true"></span>
               </span>
-              <h3 class="home-modalidades__title">{{ modalidad.title }}</h3>
+              <h3 class="home-modalidades__title">
+                {{ modalidad.title }}<span v-if="modalidad.disabled" class="menu-item__soon">Próximamente</span>
+              </h3>
               <p class="home-modalidades__text">{{ modalidad.text }}</p>
             </div>
-          </NuxtLink>
+          </component>
         </li>
       </ul>
     </div>

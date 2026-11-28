@@ -32,6 +32,15 @@ const toggle = (label) => {
             :class="{ dropdown: item.children, current: isActive(item) }"
           >
             <NuxtLink v-if="item.to && !item.children" :to="item.to">{{ item.label }}</NuxtLink>
+            <!-- Con "to", el nombre lleva a la página y solo la flecha despliega. -->
+            <NuxtLink v-else-if="item.to" :to="item.to" :class="{ expanded: expanded === item.label }">
+              {{ item.label }}
+              <button
+                type="button" aria-label="dropdown toggler" :class="{ expanded: expanded === item.label }"
+                @click.prevent.stop="toggle(item.label)">
+                <i class="fa fa-angle-down"></i>
+              </button>
+            </NuxtLink>
             <a v-else href="#" :class="{ expanded: expanded === item.label }" @click.prevent="toggle(item.label)">
               {{ item.label }}
               <button aria-label="dropdown toggler" :class="{ expanded: expanded === item.label }">
@@ -40,7 +49,10 @@ const toggle = (label) => {
             </a>
             <ul v-if="item.children" :style="{ display: expanded === item.label ? 'block' : 'none' }">
               <li v-for="child in item.children" :key="child.to" :class="{ current: isActive(child) }">
-                <NuxtLink :to="child.to">{{ child.label }}</NuxtLink>
+                <a v-if="child.disabled" class="menu-item--disabled" aria-disabled="true">
+                  {{ child.label }}<span class="menu-item__soon">Próximamente</span>
+                </a>
+                <NuxtLink v-else :to="child.to">{{ child.label }}</NuxtLink>
               </li>
             </ul>
           </li>

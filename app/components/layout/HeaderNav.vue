@@ -45,7 +45,10 @@ const closedItem = ref(null);
                 :key="child.to"
                 :class="{ current: isActive(child) }"
               >
-                <NuxtLink :to="child.to" @click="closedItem = item.label">{{ child.label }}</NuxtLink>
+                <a v-if="child.disabled" class="menu-item--disabled" aria-disabled="true">
+                  {{ child.label }}<span class="menu-item__soon">Próximamente</span>
+                </a>
+                <NuxtLink v-else :to="child.to" @click="closedItem = item.label">{{ child.label }}</NuxtLink>
               </li>
             </ul>
           </li>

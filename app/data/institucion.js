@@ -37,19 +37,24 @@ export const pillars = [
   },
 ];
 
-// Directiva: nombres tomados del listado anterior de la plantilla (confirmar).
+// Directiva: presidente y vicepresidente, con foto (tarjetas grandes).
 // PENDIENTE: fotos reales; sin image se muestra un marcador azul.
 export const directiva = [
   { name: "Santiago Enderica", role: "Presidente" },
-  { name: "Nombre Apellido", role: "Vicepresidente" },
-  { name: "Sandra Campoverde", role: "Secretaria" },
-  { name: "Pedro Gordillo", role: "Tesorero" },
+  { name: "Samantha Arévalo", role: "Vicepresidenta" },
 ];
 
-// PENDIENTE: nombres y fotos reales. Las fotos son provisionales del banco.
+// Equipo FENA: resto del directorio, sin fotos (tarjetas de nombre y cargo).
+// icon: viñeta del círculo azul (Font Awesome) según el cargo.
 export const equipo = [
-  { name: "Nombre Apellido", role: "Dirección Técnica", image: "/assets/images/img_bank/img_39.webp" },
-  { name: "Nombre Apellido", role: "Coordinación de Eventos", image: "/assets/images/img_bank/img_42.webp" },
-  { name: "Nombre Apellido", role: "Comunicación", image: "/assets/images/img_bank/img_31.webp" },
-  { name: "Nombre Apellido", role: "Administración", image: "/assets/images/img_bank/img_14.webp" },
+  { name: "Pedro Jose Gordillo Jarrin", role: "Tesorero", icon: "fas fa-coins" },
+  { name: "Andrea Alexandra Garcia Saeteros", role: "1º Vocal principal", icon: "fas fa-user-tie" },
+  { name: "Martin Omar Ycaza Quintana", role: "2º Vocal principal", icon: "fas fa-user-tie" },
+  { name: "Oscar Javier Niquinga Salazar", role: "3º Vocal principal", icon: "fas fa-user-tie" },
+  { name: "Arianna Paula Garcia Vera", role: "1º Vocal suplente", icon: "fas fa-user-tie" },
+  { name: "Alba Paulina Salazar Ojeda", role: "2º Vocal suplente", icon: "fas fa-user-tie" },
+  { name: "Dario Eduardo Tandazo Cando", role: "3º Vocal suplente", icon: "fas fa-user-tie" },
+  { name: "Mauricio Andres Oramas Pesantez", role: "Síndico", icon: "fas fa-balance-scale" },
+  { name: "David Manuel Martinez Luzbet", role: "Representante fuerza técnica", icon: "fas fa-stopwatch" },
+  { name: "Andrea Angelina Pereira Cruz", role: "Representante de los deportistas", icon: "fas fa-swimmer" },
 ];

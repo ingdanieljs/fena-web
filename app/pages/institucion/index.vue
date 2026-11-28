@@ -10,7 +10,7 @@ import { directiva, equipo } from "~/data/institucion.js";
     <TeamSection id="directiva" :people="directiva" tone="light">
       <template #title>Nuestra <span>directiva</span></template>
     </TeamSection>
-    <TeamSection id="equipo" :people="equipo">
+    <TeamSection id="equipo" :people="equipo" variant="roster">
       <template #title>Equipo <span>FENA</span></template>
     </TeamSection>
     <HomeTestimonials>
