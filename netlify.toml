@@ -1,7 +1,10 @@
-# Deploy estático en Netlify: genera el sitio con Nuxt y publica .output/public.
+# Deploy estático en Netlify (solo para el demo; producción va en Docker/Dokploy).
+# En Netlify (NETLIFY=true) Nitro usa el preset netlify-static y escribe en dist/,
+# no en .output/public. En local, `pnpm generate` deja dist/ como symlink a
+# .output/public, así que "dist" sirve en los dos casos.
 [build]
   command = "pnpm generate"
-  publish = ".output/public"
+  publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
