@@ -9,13 +9,14 @@ import { directiva, equipo } from "~/data/institucion.js";
     <InstitucionValues />
     <TeamSection id="directiva" :people="directiva" tone="light">
       <template #title>Nuestra <span>directiva</span></template>
+      <template #footer>
+        <InstitucionDirectivasAnteriores />
+      </template>
     </TeamSection>
-    <TeamSection id="equipo" :people="equipo" variant="roster">
-      <template #title>Equipo <span>FENA</span></template>
-    </TeamSection>
-    <HomeTestimonials>
-      <template #title>La voz de nuestros <br><span>clubes</span></template>
-    </HomeTestimonials>
+    <TeamSection id="equipo" :people="equipo" variant="roster" label="Equipo FENA" />
+    <InstitucionHistoria />
+    <!-- Testimonios ("La voz de nuestros clubes") quitados; HomeTestimonials sigue
+         en app/components/home. -->
     <!-- Ocultas por ahora; los componentes siguen en app/components/institucion:
          InstitucionFeatures, InstitucionAbout, InstitucionAthletes,
          InstitucionFederations, InstitucionMission, InstitucionAffiliation,

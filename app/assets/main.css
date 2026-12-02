@@ -2087,77 +2087,12 @@
   }
 }
 
-/* Institución · El organismo rector (InstitucionValues): foto con la cifra en
-   caja azul marino montada en la esquina, pestañas Misión / Visión /
-   Compromiso con subrayado rojo y los puntos con el mismo estilo que
-   "Comprometidos" de la home (.about-two__points). */
+/* Institución · El organismo rector (InstitucionValues): la composición de
+   fotos de "Comprometidos" de la home (AboutMedia, estilos .about-two__*),
+   pestañas Misión / Visión / Compromiso con subrayado rojo y los puntos con
+   el mismo estilo (.about-two__points). */
 .inst-about {
   padding: 90px 0;
-}
-
-.inst-about__media {
-  position: relative;
-  margin-right: 20px;
-  margin-bottom: 40px;
-}
-
-.inst-about__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .18);
-}
-
-.inst-about__stat {
-  position: absolute;
-  right: -20px;
-  bottom: -40px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 24px;
-  border-radius: 8px;
-  background-color: var(--eduvers-black);
-  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .28);
-}
-
-.inst-about__stat-icon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 8px;
-  background-color: rgba(var(--eduvers-white-rgb), .08);
-  font-size: 24px;
-  color: var(--fena-accent);
-}
-
-.inst-about__stat-value {
-  display: flex;
-  align-items: baseline;
-  margin: 0 0 4px;
-  font-family: var(--eduvers-font-two);
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--eduvers-white);
-}
-
-.inst-about__stat-value .odometer {
-  font-family: inherit !important;
-  line-height: 1;
-}
-
-.inst-about__stat-label {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.3;
-  color: rgba(var(--eduvers-white-rgb), .85);
 }
 
 .inst-about__content {
@@ -2224,29 +2159,19 @@
   margin: 0 0 24px;
 }
 
-@media (max-width: 991px) {
-  .inst-about {
-    padding: 70px 0;
-  }
-
-  .inst-about__media {
-    max-width: 480px;
-    margin: 0 auto 70px;
-  }
-
+/* Las columnas se apilan bajo 1200px (col-xl-6): mismo espaciado y ancho que
+   .about-two__right de la home en responsive.css. */
+@media (max-width: 1199px) {
   .inst-about__content {
+    max-width: 600px;
+    margin: 50px auto 0;
     padding-left: 0;
   }
 }
 
-@media (max-width: 575px) {
-  .inst-about__stat {
-    right: 12px;
-    padding: 16px 18px;
-  }
-
-  .inst-about__stat-value {
-    font-size: 30px;
+@media (max-width: 991px) {
+  .inst-about {
+    padding: 70px 0;
   }
 }
 
@@ -2377,6 +2302,16 @@
   color: rgba(var(--eduvers-white-rgb), .1);
 }
 
+/* Tarjeta con currículum (person.cv): es un botón que abre el modal. */
+button.inst-team__card {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .inst-team__more {
   display: inline-flex;
   align-items: center;
@@ -2393,16 +2328,16 @@
   transition: transform 300ms ease;
 }
 
-a.inst-team__card:focus-visible {
+:is(a, button).inst-team__card:focus-visible {
   outline: 3px solid var(--fena-accent);
   outline-offset: 3px;
 }
 
-a.inst-team__card:focus-visible .inst-team__img {
+:is(a, button).inst-team__card:focus-visible .inst-team__img {
   transform: scale(1.06);
 }
 
-a.inst-team__card:focus-visible .inst-team__content::before {
+:is(a, button).inst-team__card:focus-visible .inst-team__content::before {
   width: 100%;
 }
 
@@ -2451,8 +2386,10 @@ a.inst-team__card:focus-visible .inst-team__content::before {
    icono del cargo en círculo azul marino (amarillo como el rol de las
    tarjetas con foto), cargo en rojo y nombre en azul marino. La línea roja
    de arriba crece al pasar el cursor, igual que en las tarjetas con foto. */
+/* 4 columnas: con 11 cargos quedan filas de 4 + 4 + 3 (con 5 quedaba una
+   tarjeta sola al final). La última fila se centra. */
 .inst-roster {
-  --roster-columns: 5;
+  --roster-columns: 4;
   --roster-gap: 24px;
   display: flex;
   flex-wrap: wrap;
@@ -2600,6 +2537,641 @@ a.inst-team__card:focus-visible .inst-team__content::before {
   }
 }
 
+/* Institución · Directivas anteriores (InstitucionDirectivasAnteriores):
+   botón bajo "Nuestra directiva" que abre el modal del histórico de récords
+   (record-history__*), más ancho para que quepan las tarjetas con foto de
+   presidencia y vicepresidencia junto al directorio en lista. */
+.inst-team__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.inst-history__open .fas {
+  margin-right: 10px;
+  font-size: 15px;
+}
+
+.inst-history.record-history {
+  width: min(1000px, calc(100vw - 32px));
+}
+
+/* Alto fijo: el modal no salta al cambiar a un periodo con menos integrantes. */
+.inst-history .record-history__panel {
+  height: min(780px, calc(100dvh - 48px));
+}
+
+.inst-history .record-history__rail {
+  justify-content: center;
+}
+
+.inst-history .record-history__rail-year {
+  padding: 18px 16px 2px;
+}
+
+.inst-history .record-history__body {
+  padding: 28px 28px 24px;
+}
+
+.inst-history__period {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.inst-history__period--leaders-only {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
+
+.inst-history__leaders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inst-history__leaders .inst-team__content {
+  padding: 0 16px 18px;
+}
+
+.inst-history__leaders .inst-team__name {
+  font-size: 19px;
+}
+
+.inst-history__board-title {
+  margin: 0 0 4px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--eduvers-base);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--eduvers-black);
+}
+
+/* Dos columnas para que la lista no quede más alta que las tarjetas. */
+.inst-history__board-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inst-history__board-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(var(--eduvers-black-rgb), .15);
+}
+
+.inst-history__board-role {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--eduvers-base);
+}
+
+.inst-history__board-name {
+  font-family: var(--eduvers-font-two);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--eduvers-black);
+}
+
+.inst-history-fade-enter-active,
+.inst-history-fade-leave-active {
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.inst-history-fade-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.inst-history-fade-leave-to {
+  opacity: 0;
+}
+
+/* Bajo 768px el directorio pasa debajo de las tarjetas. */
+@media (max-width: 767px) {
+  .inst-history .record-history__rail {
+    justify-content: flex-start;
+  }
+
+  .inst-history__period,
+  .inst-history__period--leaders-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .inst-history .record-history__panel {
+    height: auto;
+  }
+
+  .inst-history .record-history__body {
+    padding: 20px 16px 16px;
+  }
+
+  .inst-history .record-history__stat--accent dd {
+    font-size: 22px;
+  }
+
+  .inst-history__leaders {
+    gap: 12px;
+  }
+
+  .inst-history__leaders .inst-team__content {
+    padding: 0 12px 14px;
+  }
+
+  .inst-history__leaders .inst-team__name {
+    font-size: 16px;
+  }
+
+  .inst-history__board-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inst-history-fade-enter-active,
+  .inst-history-fade-leave-active {
+    transition: none;
+  }
+}
+
+/* Institución · Historia institucional (InstitucionHistoria): fondo #F8F4F2
+   tras el equipo (blanco). Bloque centrado: resumen, cifras y botón a la
+   página completa /institucion/historia. */
+.inst-story {
+  padding: 90px 0 100px;
+  background-color: var(--eduvers-primary);
+}
+
+.inst-story__inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.inst-story .section-title {
+  margin-bottom: 20px;
+}
+
+.inst-story__text {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.inst-story__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 32px;
+  border-top: 1px solid rgba(var(--eduvers-black-rgb), .12);
+  border-bottom: 1px solid rgba(var(--eduvers-black-rgb), .12);
+}
+
+/* Número arriba y etiqueta abajo (en el HTML dt va antes que dd). */
+.inst-story__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+.inst-story__stat + .inst-story__stat {
+  border-left: 1px solid rgba(var(--eduvers-black-rgb), .12);
+}
+
+.inst-story__stat dt {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--eduvers-gray);
+}
+
+.inst-story__stat dd {
+  margin: 0 0 4px;
+  font-family: var(--eduvers-font-two);
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--eduvers-black);
+}
+
+@media (max-width: 991px) {
+  .inst-story {
+    padding: 70px 0 80px;
+  }
+}
+
+@media (max-width: 575px) {
+  .inst-story__stat {
+    padding: 14px 8px;
+  }
+
+  .inst-story__stat dd {
+    font-size: 28px;
+  }
+}
+
+/* Historia · Fundación (HistoriaFundacion): foto con el año en caja azul
+   marino montada en la esquina, relato y ficha con iconos en cajas azules. */
+.story-founding {
+  padding: 100px 0;
+}
+
+.story-founding__media {
+  position: relative;
+  margin: 0 30px 30px 0;
+}
+
+.story-founding__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .18);
+}
+
+.story-founding__badge {
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 18px 26px;
+  border-top: 3px solid var(--eduvers-base);
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .25);
+  line-height: 1;
+}
+
+.story-founding__badge-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(var(--eduvers-white-rgb), .8);
+}
+
+.story-founding__badge-year {
+  margin-top: 6px;
+  font-family: var(--eduvers-font-two);
+  font-size: 52px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--fena-accent);
+}
+
+.story-founding__content {
+  padding-left: 40px;
+}
+
+.story-founding__kicker {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--eduvers-base);
+}
+
+.story-founding__content .section-title {
+  margin-bottom: 20px;
+}
+
+.story-founding__text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.story-founding__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0 0;
+}
+
+.story-founding__fact {
+  display: flex;
+  gap: 12px;
+}
+
+.story-founding__fact-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  font-size: 18px;
+  color: var(--fena-accent);
+}
+
+.story-founding__fact dt {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--eduvers-gray);
+}
+
+.story-founding__fact dd {
+  margin: 2px 0 0;
+  font-family: var(--eduvers-font-two);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--eduvers-black);
+}
+
+@media (max-width: 991px) {
+  .story-founding {
+    padding: 70px 0;
+  }
+
+  .story-founding__media {
+    max-width: 480px;
+    margin: 0 auto 70px;
+  }
+
+  .story-founding__badge {
+    right: -12px;
+  }
+
+  .story-founding__content {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .story-founding__badge {
+    right: 12px;
+    padding: 14px 20px;
+  }
+
+  .story-founding__badge-year {
+    font-size: 40px;
+  }
+
+  .story-founding__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Historia · Presidentes vitalicios (HistoriaVitalicios): fondo #F8F4F2, las
+   tarjetas con foto de la directiva con el periodo, y una reseña debajo. */
+.story-honor {
+  padding: 90px 0 100px;
+  background-color: var(--eduvers-primary);
+}
+
+.story-honor .section-title {
+  margin-bottom: 12px;
+}
+
+.story-honor__intro {
+  margin: 0 0 40px;
+  text-align: center;
+}
+
+.story-honor__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.story-honor__period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: rgba(var(--eduvers-white-rgb), .85);
+}
+
+.story-honor__period .far {
+  color: var(--fena-accent);
+}
+
+.story-honor__text {
+  margin: 16px 4px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+  .story-honor {
+    padding: 70px 0 80px;
+  }
+
+  .story-honor__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .story-honor__list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 340px;
+  }
+}
+
+/* Historia · Trayectoria (HistoriaTimeline): línea central con el icono de
+   cada hito y las tarjetas alternadas a izquierda y derecha; la fundación
+   va en azul FENA. En celular, una sola columna con la línea a la izquierda.
+   Al final, el botón del modal de directivas anteriores. */
+.story-timeline {
+  padding: 100px 0;
+}
+
+.story-timeline .section-title {
+  margin-bottom: 50px;
+}
+
+.story-timeline__list {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.story-timeline__list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed rgba(var(--eduvers-black-rgb), .2);
+  transform: translateX(-1px);
+}
+
+.story-timeline__item {
+  position: relative;
+  width: 50%;
+  padding: 0 50px 36px 0;
+}
+
+.story-timeline__item:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 36px 50px;
+}
+
+.story-timeline__dot {
+  position: absolute;
+  top: 0;
+  right: -25px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--eduvers-black);
+  border-radius: 50%;
+  background-color: var(--eduvers-white);
+  font-size: 19px;
+  color: var(--eduvers-black);
+}
+
+.story-timeline__item:nth-child(even) .story-timeline__dot {
+  right: auto;
+  left: -25px;
+}
+
+.story-timeline__card {
+  position: relative;
+  padding: 22px 24px;
+  border: 1px solid rgba(var(--eduvers-black-rgb), .1);
+  border-radius: 10px;
+  background-color: var(--eduvers-white);
+  box-shadow: 0 10px 24px rgba(var(--eduvers-black-rgb), .06);
+  text-align: right;
+}
+
+.story-timeline__item:nth-child(even) .story-timeline__card {
+  text-align: left;
+}
+
+.story-timeline__year {
+  margin: 0;
+  font-family: var(--eduvers-font-two);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--eduvers-base);
+}
+
+.story-timeline__title {
+  margin: 8px 0 6px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--eduvers-black);
+}
+
+.story-timeline__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.story-timeline__item.is-first .story-timeline__dot {
+  border-color: var(--fena-accent);
+  background-color: var(--eduvers-black);
+  color: var(--fena-accent);
+  box-shadow: 0 0 0 5px rgba(var(--fena-accent-rgb), .35);
+}
+
+.story-timeline__item.is-first .story-timeline__card {
+  border-color: transparent;
+  background: linear-gradient(105deg, #121f5c, var(--eduvers-black) 60%, #070e2e);
+}
+
+.story-timeline__item.is-first .story-timeline__year {
+  font-size: 40px;
+  color: var(--fena-accent);
+}
+
+.story-timeline__item.is-first .story-timeline__title {
+  color: var(--eduvers-white);
+}
+
+.story-timeline__item.is-first .story-timeline__text {
+  color: rgba(var(--eduvers-white-rgb), .75);
+}
+
+.story-timeline__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.story-timeline__more-text {
+  margin: 0;
+  font-family: var(--eduvers-font-two);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--eduvers-black);
+}
+
+@media (max-width: 991px) {
+  .story-timeline {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .story-timeline__list::before {
+    left: 24px;
+  }
+
+  .story-timeline__item,
+  .story-timeline__item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 24px 70px;
+  }
+
+  .story-timeline__dot,
+  .story-timeline__item:nth-child(even) .story-timeline__dot {
+    right: auto;
+    left: 0;
+  }
+
+  .story-timeline__card,
+  .story-timeline__item:nth-child(even) .story-timeline__card {
+    text-align: left;
+  }
+}
+
 /* Franja de 3 bloques sobre el footer (CtaHighlights): foto del banco con
    velo azul marino como los banners, línea roja arriba, iconos amarillos en
    cajas translúcidas y separadores finos entre bloques. Sigue montada sobre
@@ -2611,6 +3183,7 @@ a.inst-team__card:focus-visible .inst-team__content::before {
    el footer y la tarjeta siga montada a medias. */
 .testimonial-two + .cta-one,
 .inst-team--light + .cta-one,
+.inst-story + .cta-one,
 .athlete-career + .cta-one,
 .faq-hub + .cta-one,
 .event-hub + .cta-one,
@@ -4654,6 +5227,15 @@ html:has(.record-history[open]) {
   box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
 }
 
+/* Cabecera, cifras, riel y pie no se encogen: solo el cuerpo hace scroll
+   cuando la historia es larga (si no, el riel recortaba los años). */
+.record-history__head,
+.record-history__summary,
+.record-history__rail,
+.record-history__foot {
+  flex: none;
+}
+
 .record-history__head {
   position: relative;
   display: flex;
@@ -5098,6 +5680,92 @@ html:has(.record-history[open]) {
   font-size: 12px;
   text-align: center;
   color: var(--eduvers-gray);
+}
+
+/* Currículum deportivo de la directiva (DirectivaCurriculum): el mismo modal
+   del histórico; la insignia lleva las iniciales, cada etapa una etiqueta de
+   tipo (Deportista, Entrenador...), descripción y logros con medalla. */
+.cv-history .record-history__head-icon {
+  font-family: var(--eduvers-font-two);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cv-history .record-history__dot {
+  font-size: 17px;
+}
+
+.cv-history__type {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(var(--eduvers-black-rgb), .08);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.cv-history__title {
+  font-family: var(--eduvers-font-two);
+  font-size: 20px;
+}
+
+.cv-history__text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--eduvers-gray);
+}
+
+.cv-history__achievements {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed rgba(var(--eduvers-black-rgb), .15);
+  list-style: none;
+}
+
+.cv-history__achievements li {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cv-history__achievements .fas {
+  margin-top: 3px;
+  color: var(--eduvers-base);
+}
+
+@media (max-width: 575px) {
+  .cv-history .record-history__stat--accent dd {
+    font-size: 22px;
+  }
+}
+
+/* Etapa actual: tarjeta azul FENA, como el récord vigente. */
+.cv-history .is-current .cv-history__type {
+  background-color: rgba(var(--eduvers-white-rgb), .12);
+  color: var(--eduvers-white);
+}
+
+.cv-history .is-current .cv-history__title {
+  font-size: 24px;
+  color: var(--fena-accent);
+}
+
+.cv-history .is-current .cv-history__text {
+  color: rgba(var(--eduvers-white-rgb), .75);
+}
+
+.cv-history .is-current .cv-history__achievements {
+  border-top-color: rgba(var(--eduvers-white-rgb), .20);
+}
+
+.cv-history .is-current .cv-history__achievements .fas {
+  color: var(--fena-accent);
 }
 
 @keyframes record-history-in {

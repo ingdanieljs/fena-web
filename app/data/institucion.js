@@ -1,5 +1,7 @@
 // Contenido de la página Institución. Cuando exista backend, estos datos vendrán de la API.
 
+import curriculums from "~/data/directiva-cv.js";
+
 // Pestañas de "El organismo rector" (Misión, Visión, Compromiso).
 export const pillars = [
   {
@@ -39,14 +41,17 @@ export const pillars = [
 
 // Directiva: presidente y vicepresidente, con foto (tarjetas grandes).
 // PENDIENTE: fotos reales; sin image se muestra un marcador azul.
+// cv: currículum deportivo (data/directiva-cv.js); la tarjeta lo abre en un modal.
 export const directiva = [
-  { name: "Santiago Enderica", role: "Presidente" },
+  { name: "Santiago Enderica", role: "Presidente", cv: curriculums.people["santiago-enderica"] },
   { name: "Samantha Arévalo", role: "Vicepresidenta" },
 ];
 
 // Equipo FENA: resto del directorio, sin fotos (tarjetas de nombre y cargo).
 // icon: viñeta del círculo azul (Font Awesome) según el cargo.
+// PENDIENTE: nombre real de la secretaria (el actual es provisional).
 export const equipo = [
+  { name: "María Fernanda Andrade", role: "Secretaria", icon: "fas fa-file-signature" },
   { name: "Pedro Jose Gordillo Jarrin", role: "Tesorero", icon: "fas fa-coins" },
   { name: "Andrea Alexandra Garcia Saeteros", role: "1º Vocal principal", icon: "fas fa-user-tie" },
   { name: "Martin Omar Ycaza Quintana", role: "2º Vocal principal", icon: "fas fa-user-tie" },

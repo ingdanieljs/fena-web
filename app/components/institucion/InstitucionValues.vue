@@ -21,21 +21,10 @@ const onKeydown = (event, index) => {
   <section class="inst-about">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-xl-5 col-lg-6">
-          <div class="inst-about__media">
-            <img src="/assets/images/img_bank/img_3.webp" alt="" width="683" height="1024" class="inst-about__img">
-            <div class="inst-about__stat">
-              <span class="inst-about__stat-icon">
-                <span class="fas fa-trophy" aria-hidden="true"></span>
-              </span>
-              <div>
-                <p class="inst-about__stat-value"><span class="odometer" data-count="35">00</span>+</p>
-                <p class="inst-about__stat-label">Años de experiencia</p>
-              </div>
-            </div>
-          </div>
+        <div class="col-xl-6 wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
+          <AboutMedia />
         </div>
-        <div class="col-xl-7 col-lg-6">
+        <div class="col-xl-6">
           <div class="inst-about__content">
             <div class="section-title text-left sec-title-animation animation-style2">
               <h2 class="section-title__title title-animation">El organismo rector de la natación en
