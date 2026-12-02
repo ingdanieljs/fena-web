@@ -6888,3 +6888,80 @@ a.contact-cards__value:hover {
     transform: none;
   }
 }
+
+/* Relleno "Próximamente" (ComingSoon.vue) para secciones aún sin contenido. */
+.coming-soon {
+  padding: 100px 0 110px;
+  background-color: var(--eduvers-primary);
+}
+
+.coming-soon__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.coming-soon__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  font-size: 30px;
+  color: var(--fena-accent);
+}
+
+.coming-soon__tag {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--eduvers-base);
+}
+
+.coming-soon__title {
+  margin: 0 0 14px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--eduvers-black);
+}
+
+.coming-soon__text {
+  margin: 0 0 32px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.coming-soon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+}
+
+.coming-soon__link {
+  font-weight: 600;
+  color: var(--eduvers-black);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.coming-soon__link:hover {
+  color: var(--eduvers-base);
+}
+
+@media (max-width: 575px) {
+  .coming-soon {
+    padding: 70px 0 80px;
+  }
+
+  .coming-soon__title {
+    font-size: 30px;
+  }
+}
