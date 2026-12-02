@@ -10,12 +10,12 @@ defineProps({
       <img
         :src="post.image" alt="" width="1024" height="683" loading="lazy" class="news-card__img"
         :style="post.position ? { objectPosition: post.position } : null">
-      <p class="news-card__date">
-        <span class="news-card__day">{{ post.day }}</span>
-        <span class="news-card__month">{{ post.month }}</span>
-      </p>
     </div>
     <div class="news-card__body">
+      <time :datetime="post.published" class="news-card__badge">
+        <span class="news-card__badge-day">{{ post.day }}</span>
+        <span class="news-card__badge-month">{{ post.month }}</span>
+      </time>
       <p class="news-card__category">{{ post.category }}</p>
       <h3 class="news-card__title">{{ post.title }}</h3>
       <p class="news-card__text">{{ post.excerpt }}</p>

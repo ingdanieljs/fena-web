@@ -1,8 +1,10 @@
+import featuredLanding from "~/constants/featuredLanding.js";
 import { modalidades } from "~/data/home.js";
 
 // disabled: el ítem se muestra atenuado, con "Próximamente" y sin enlace.
+// href: enlace externo (se abre en otra pestaña), en lugar de una ruta interna (to).
+
 const menuItems = [
-  { label: "Inicio", to: "/" },
   { label: "Institución", to: "/institucion" },
   {
     label: "Federación",
@@ -17,7 +19,8 @@ const menuItems = [
     to: "/disciplinas",
     children: modalidades.map((item) => ({ label: item.title, to: `/disciplinas/${item.slug}`, disabled: item.disabled })),
   },
-  { label: "Noticias", to: "/noticias" },
+  // Pestaña destacada: cambia según la landing del momento (constants/featuredLanding.js).
+  { label: featuredLanding.label, to: featuredLanding.to, href: featuredLanding.href },
   {
     label: "Contacto",
     to: "/contacto",

@@ -31,7 +31,8 @@ const toggle = (label) => {
             :key="item.label"
             :class="{ dropdown: item.children, current: isActive(item) }"
           >
-            <NuxtLink v-if="item.to && !item.children" :to="item.to">{{ item.label }}</NuxtLink>
+            <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
+            <NuxtLink v-else-if="item.to && !item.children" :to="item.to">{{ item.label }}</NuxtLink>
             <!-- Con "to", el nombre lleva a la página y solo la flecha despliega. -->
             <NuxtLink v-else-if="item.to" :to="item.to" :class="{ expanded: expanded === item.label }">
               {{ item.label }}

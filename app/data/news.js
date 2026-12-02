@@ -1,8 +1,10 @@
-// Noticias de la home (las 3 primeras), el listado (/noticias) y el detalle
+// Noticias de la home, el listado (/noticias) y el detalle
 // (/noticias/[slug]). Textos de demostración: reemplazar por los oficiales.
 // position: encuadre de la foto en las tarjetas (object-position).
 // published: fecha ISO para ordenar. disciplines: títulos de data/home.js
 // (modalidades) a los que pertenece; la página de cada disciplina muestra las suyas.
+// scope: "internacional" para competencias fuera del país; sin scope es nacional.
+// La home las muestra en secciones separadas (HomeInternationalNews y HomeNews).
 // Las de Natación y Aguas Abiertas resumen noticias reales del sitio anterior
 // (fena-ecuador.org); las demás son de demostración.
 // body: bloques del detalle → p (párrafo), h (subtítulo), quote (cita),
@@ -11,6 +13,7 @@ const news = [
   {
     slug: "ecuador-suma-medallas-en-aguas-abiertas",
     published: "2026-06-18",
+    scope: "internacional",
     disciplines: ["Aguas Abiertas"],
     title: "Ecuador suma medallas en aguas abiertas internacionales",
     excerpt: "Nuestros deportistas destacan en el circuito internacional y consolidan el nivel del país.",
@@ -148,6 +151,7 @@ const news = [
   {
     slug: "ecuador-brilla-en-la-copa-pacifico-chile-2026",
     published: "2026-10-30",
+    scope: "internacional",
     disciplines: ["Natación", "Natación Artística"],
     title: "Ecuador brilla en la Copa Pacífico Chile 2026",
     excerpt: "La delegación juvenil sumó medallas en piscina y en natación artística, con un nuevo récord de la copa para Samir Naranjo.",
@@ -174,6 +178,7 @@ const news = [
   {
     slug: "juan-diego-leon-y-victoria-edgar-en-los-suramericanos-de-la-juventud",
     published: "2026-04-19",
+    scope: "internacional",
     disciplines: ["Natación"],
     title: "Juan Diego León y Victoria Edgar suben al podio en los Suramericanos de la Juventud",
     excerpt: "Los pecholibristas ecuatorianos lograron medallas en los Juegos Suramericanos de la Juventud Panamá 2026.",
@@ -194,6 +199,7 @@ const news = [
   {
     slug: "maria-daniela-contreras-record-nacional-50-espalda",
     published: "2025-11-24",
+    scope: "internacional",
     disciplines: ["Natación"],
     title: "María Daniela Contreras, bronce y récord nacional en 50 m espalda",
     excerpt: "La nadadora marcó 29.76 en los Juegos Bolivarianos Ayacucho–Lima 2025 y se convirtió en la nueva dueña del récord nacional.",
@@ -213,6 +219,7 @@ const news = [
   {
     slug: "ecuador-en-el-torneo-promesas-olimpicas-sudamericanos",
     published: "2026-05-25",
+    scope: "internacional",
     disciplines: ["Natación"],
     title: "Destacada participación ecuatoriana en el Torneo Promesas Olímpicas Sudamericanos",
     excerpt: "Saskia Cevallos, Ana Luisa Alba y Camilo López ganaron oro, y el equipo sumó varios bronces individuales y en relevos.",
@@ -282,6 +289,7 @@ const news = [
   {
     slug: "doble-oro-en-aguas-abiertas-en-aruba-2026",
     published: "2026-03-24",
+    scope: "internacional",
     disciplines: ["Aguas Abiertas"],
     title: "Doble oro para Ecuador en las aguas abiertas de Aruba 2026",
     excerpt: "Isabella Álvarez y Uma Córdova ganaron los 3 km en sus categorías, y Uma también brilló en el 10 km Open.",
@@ -301,6 +309,7 @@ const news = [
   {
     slug: "ecuador-se-llevo-las-aguas-abiertas-en-bujama",
     published: "2025-12-03",
+    scope: "internacional",
     disciplines: ["Aguas Abiertas"],
     title: "Ecuador arrasó en los 5 km de aguas abiertas en Bujama",
     excerpt: "Danna Martínez y David Farinango ganaron oro en los Juegos Bolivarianos, con platas de Rafaela Coello y Esteban Enderica.",
@@ -534,5 +543,9 @@ const news = [
 
 // De la más reciente a la más antigua: la home toma las 3 primeras.
 news.sort((a, b) => b.published.localeCompare(a.published));
+
+// Separadas por alcance para las secciones de la home (ya ordenadas por fecha).
+export const internationalNews = news.filter((post) => post.scope === "internacional");
+export const nationalNews = news.filter((post) => post.scope !== "internacional");
 
 export default news;

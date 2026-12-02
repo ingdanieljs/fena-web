@@ -37,7 +37,8 @@ const closedItem = ref(null);
             :class="{ dropdown: item.children, current: isActive(item), 'is-closed': closedItem === item.label }"
             @mouseleave="closedItem = null"
           >
-            <NuxtLink v-if="item.to" :to="item.to" @click="closedItem = item.label">{{ item.label }}</NuxtLink>
+            <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
+            <NuxtLink v-else-if="item.to" :to="item.to" @click="closedItem = item.label">{{ item.label }}</NuxtLink>
             <a v-else href="#" @click.prevent>{{ item.label }}</a>
             <ul v-if="item.children" class="shadow-box">
               <li

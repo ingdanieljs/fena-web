@@ -1,5 +1,5 @@
 <script setup>
-import news from "~/data/news.js";
+import { nationalNews } from "~/data/news.js";
 </script>
 
 <template>
@@ -7,11 +7,11 @@ import news from "~/data/news.js";
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
         <h2 id="home-news-title" class="section-title__title title-animation">
-          Últimas noticias y <br>novedades de <span>FENA</span>
+          Noticias <span>Nacionales</span>
         </h2>
       </div>
       <ul class="home-news__list">
-        <li v-for="post in news.slice(0, 3)" :key="post.slug">
+        <li v-for="post in nationalNews.slice(0, 3)" :key="post.slug">
           <NewsCard :post="post" />
         </li>
       </ul>

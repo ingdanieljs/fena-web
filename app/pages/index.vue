@@ -9,13 +9,12 @@ useHead({ title: "" });
     <HomeCounter />
     <HomeEvents />
     <HomeTournaments />
-    <HomeAbout />
-    <HomeModalidades />
-    <!-- Ocultas por ahora; los componentes siguen en app/components/home. -->
+    <HomeInternationalNews />
+    <!-- Ocultas por ahora; los componentes siguen en app/components/home
+         (también HomeAbout y HomeTestimonials). -->
     <!-- <HomeGallery /> -->
     <!-- <HomeAffiliation /> -->
     <!-- <HomeResearch /> -->
-    <HomeTestimonials />
     <HomeFederations />
     <HomeNews />
     <!-- <HomeNewsletter /> -->

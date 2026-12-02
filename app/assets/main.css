@@ -1021,8 +1021,7 @@
   }
 }
 
-/* Modalidades (HomeModalidades): fondo blanco tras el #F8F4F2 de
-   "Comprometidos". 6 tarjetas en 3 columnas, toda la tarjeta es el enlace:
+/* Modalidades (HomeModalidades): fondo blanco. 6 tarjetas en 3 columnas, toda la tarjeta es el enlace:
    foto arriba y mitad azul marino abajo, con el icono amarillo en la esquina
    donde se juntan. Mismo lenguaje que el resto de la home: esquinas de 8px,
    zoom de la foto y línea roja que crece en el hover. */
@@ -1781,12 +1780,15 @@
   }
 }
 
-/* Últimas noticias (HomeNews + NewsCard): tarjetas blancas con foto arriba,
-   fecha en caja azul marino (día blanco, mes amarillo) como en eventos y
-   línea roja que crece en el hover. Toda la tarjeta es el enlace. El chevron
-   de "Leer más" va en rojo porque el amarillo solo va sobre azul. */
+/* Noticias de la home (HomeInternationalNews y HomeNews): 3 tarjetas NewsCard
+   y el botón "Ver todas". Internacionales va sobre #F8F4F2 para cortar el
+   blanco de eventos + torneos (que van juntos) antes de la franja azul. */
 .home-news {
   padding: 80px 0 90px;
+}
+
+.home-intl-news {
+  background-color: var(--eduvers-primary);
 }
 
 .home-news .section-title {
@@ -1808,30 +1810,13 @@
   margin-top: 40px;
 }
 
-.news-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: var(--eduvers-white);
-  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .1);
-  transition: transform 400ms ease, box-shadow 400ms ease;
-}
-
-.news-card__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.news-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms ease;
-}
-
+/* Tarjeta de noticia (NewsCard), igual en la home, el listado y las
+   disciplinas: mismo lenguaje que las tarjetas de disciplinas. Foto arriba y
+   mitad azul marino abajo, con la fecha en la insignia de la unión, línea
+   roja que crece y zoom de la foto en el hover. Toda la tarjeta es el enlace.
+   Las clases news-card__date/__day/__month/__category también las usan el
+   detalle de noticias, eventos y el calendario: aquí la fecha usa
+   news-card__badge y la categoría se ajusta solo dentro de .news-card. */
 .news-card__date {
   position: absolute;
   top: 16px;
@@ -1863,6 +1848,38 @@
   color: var(--fena-accent);
 }
 
+.news-card__category {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--eduvers-base);
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .18);
+}
+
+.news-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.news-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
 .news-card__body {
   position: relative;
   display: flex;
@@ -1871,7 +1888,7 @@
   padding: 24px 24px 26px;
 }
 
-/* Línea roja en la unión foto/contenido: crece en el hover. */
+/* Línea roja en la unión foto/azul: crece de izquierda a derecha. */
 .news-card__body::before {
   content: "";
   position: absolute;
@@ -1883,22 +1900,52 @@
   transition: width 400ms ease;
 }
 
-.news-card__category {
-  margin: 0 0 8px;
-  font-size: 13px;
+/* Fecha montada sobre la unión, en la esquina derecha. */
+.news-card__badge {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--eduvers-black);
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  box-shadow: 0 0 0 1px rgba(var(--eduvers-white-rgb), .12);
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.news-card__badge-day {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fena-accent);
+}
+
+.news-card__badge-month {
+  margin-top: 3px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: .06em;
-  color: var(--eduvers-base);
+  color: var(--eduvers-white);
+}
+
+.news-card .news-card__category {
+  margin: 0 76px 10px 0;
+  color: var(--fena-accent);
 }
 
 .news-card__title {
-  margin: 0 0 10px;
-  font-size: 21px;
+  margin: 0 0 8px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.3;
-  color: var(--eduvers-black);
+  line-height: 1.25;
+  color: var(--eduvers-white);
 }
 
 .news-card__text {
@@ -1906,7 +1953,7 @@
   margin: 0 0 18px;
   font-size: 15px;
   line-height: 1.55;
-  color: var(--eduvers-gray);
+  color: rgba(var(--eduvers-white-rgb), .75);
 }
 
 .news-card__more {
@@ -1915,19 +1962,13 @@
   gap: 6px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--eduvers-black);
+  color: var(--eduvers-white);
 }
 
 .news-card__more .far {
   font-size: 12px;
-  color: var(--eduvers-base);
+  color: var(--fena-accent);
   transition: transform 300ms ease;
-}
-
-.news-card:hover,
-.news-card:focus-visible {
-  box-shadow: 0 18px 40px rgba(var(--eduvers-black-rgb), .16);
-  transform: translateY(-4px);
 }
 
 .news-card:hover .news-card__img,
@@ -1965,6 +2006,25 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
+}
+
+@media (max-width: 575px) {
+  .news-card__body {
+    padding: 20px 20px 22px;
+  }
+
+  .news-card__badge {
+    width: 48px;
+    height: 48px;
+  }
+
+  .news-card__badge-day {
+    font-size: 18px;
+  }
+
+  .news-card .news-card__category {
+    margin-right: 64px;
+  }
 
   .news-card__title {
     font-size: 19px;
@@ -1972,17 +2032,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .news-card,
   .news-card__img,
   .news-card__body::before,
   .news-card__more .far {
     transition: none;
   }
 
-  .news-card:hover,
-  .news-card:focus-visible,
   .news-card:hover .news-card__img,
-  .news-card:focus-visible .news-card__img {
+  .news-card:focus-visible .news-card__img,
+  .news-card:hover .news-card__more .far,
+  .news-card:focus-visible .news-card__more .far {
     transform: none;
   }
 }
