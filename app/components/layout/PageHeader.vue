@@ -7,12 +7,15 @@ import pool from "~/constants/pageHeaders.js";
 // muestra una al azar del pool (app/constants/pageHeaders.js), distinta de la
 // del banner anterior, para que los banners varíen en cada visita.
 // image-position: encuadre vertical de la foto propia.
+// group: páginas que se recorren como pestañas (ej. Atletas y Clubes) comparten
+// la foto sorteada, para que el banner no cambie al pasar de una a otra.
 const props = defineProps({
   title: { type: String, required: true },
   current: { type: String, default: "" },
   crumbs: { type: Array, default: () => [] },
   image: { type: String, default: "" },
   imagePosition: { type: String, default: "center 50%" },
+  group: { type: String, default: "" },
 });
 
 useHead({ title: props.title });
@@ -22,9 +25,15 @@ useHead({ title: props.title });
 // momento); al navegar dentro del sitio se elige al crear el componente.
 const background = ref(props.image ? { src: props.image, position: props.imagePosition } : null);
 const pick = () => {
+  if (props.group && groupPicks.has(props.group)) {
+    background.value = groupPicks.get(props.group);
+    lastPick = background.value.src;
+    return;
+  }
   const options = pool.filter((item) => item.src !== lastPick);
   lastPick = options[Math.floor(Math.random() * options.length)].src;
   background.value = pool.find((item) => item.src === lastPick);
+  if (props.group) groupPicks.set(props.group, background.value);
 };
 if (!props.image) {
   if (import.meta.client && !useNuxtApp().isHydrating) pick();
@@ -64,4 +73,6 @@ if (!props.image) {
 <script>
 // Última foto sorteada (compartida entre instancias) para no repetirla al navegar.
 let lastPick = "";
+// Foto de cada grupo de páginas (prop group), mientras dure la visita.
+const groupPicks = new Map();
 </script>

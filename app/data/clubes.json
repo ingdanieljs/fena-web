@@ -1,0 +1,2269 @@
+[
+ {
+  "slug": "club-alto-rendimiento-jorge-delgado",
+  "name": "Club Alto Rendimiento Jorge Delgado",
+  "short": "Jorge Delgado",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "gomez-mauricio",
+    "name": "Mauricio Gomez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "macancela-isabella",
+    "name": "Isabella Macancela",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "quimi-juan-fernando",
+    "name": "Juan Fernando Quimi",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "sabando-emma",
+    "name": "Emma Sabando",
+    "gender": "F",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "club-atlantis",
+  "name": "Club Atlantis",
+  "short": "Atlantis",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "caceres-thyago-julian",
+    "name": "Thyago Julian Caceres",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "erazo-andres-sebastian",
+    "name": "Andres Sebastian Erazo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "gudino-fernando-gabriel",
+    "name": "Fernando Gabriel Gudiño",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "hernandez-mauricio-nicolas",
+    "name": "Mauricio Nicolas Hernandez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "hinojosa-joan-alexander",
+    "name": "Joan Alexander Hinojosa",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "inguillay-kenneth-said",
+    "name": "Kenneth Said Inguillay",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "patino-danna-scarleth",
+    "name": "Danna Scarleth Patiño",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "quishpe-gary",
+    "name": "Gary Quishpe",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "torres-matias-david",
+    "name": "Matias David Torres",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "vaca-elian-adael",
+    "name": "Elian Adael Vaca",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "atlantis-ambato",
+  "name": "Atlantis Ambato",
+  "short": "Atlantis Ambato",
+  "categories": [
+   "13-14"
+  ],
+  "athletes": [
+   {
+    "id": "barclay-domenique-fernanda",
+    "name": "Domenique Fernanda Barclay",
+    "gender": "F",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-carril-4",
+  "name": "Club Carril 4",
+  "short": "Carril 4",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "alarcon-andrea-carolina",
+    "name": "Andrea Carolina Alarcon",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "arias-scarlet-dominic",
+    "name": "Scarlet Dominic Arias",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "haro-boris-martin",
+    "name": "Boris Martin Haro",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "solorzano-alex",
+    "name": "Alex Solorzano",
+    "gender": "M",
+    "category": "18 y más"
+   }
+  ]
+ },
+ {
+  "slug": "club-cesar-jimenez",
+  "name": "Club César Jiménez",
+  "short": "Cesar Jimenez",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "frias-hugo-george",
+    "name": "Hugo George Frias",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "marcillo-benjamin-emanuel",
+    "name": "Benjamin Emanuel Marcillo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "soledispa-misael-fernando",
+    "name": "Misael Fernando Soledispa",
+    "gender": "M",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "coto",
+  "name": "COTO",
+  "short": "COTO",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "alava-ana-paula",
+    "name": "Ana Paula Alava",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "bastidas-david-alejandro",
+    "name": "David Alejandro Bastidas",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cuenca-isabella-valentina",
+    "name": "Isabella Valentina Cuenca",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "imbacuan-dilan-fernando",
+    "name": "Dilan Fernando Imbacuan",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "jacome-maria-angelica",
+    "name": "Maria Angelica Jacome",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "jacome-maria-emilia",
+    "name": "Maria Emilia Jacome",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "navarro-mateo-david",
+    "name": "Mateo David Navarro",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "ramos-judith-graciela",
+    "name": "Judith Graciela Ramos",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "torres-juan-santiago",
+    "name": "Juan Santiago Torres",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "valencia-carlos-omar",
+    "name": "Carlos Omar Valencia",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "delfines-swim-club",
+  "name": "Delfines Swim Club",
+  "short": "Delfines",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "aguirre-tomas-emilio",
+    "name": "Tomas Emilio Aguirre",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "arguello-sofia-daniela",
+    "name": "Sofia Daniela Arguello",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "cabrera-nicolas-daniel",
+    "name": "Nicolas Daniel Cabrera",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "cando-stefano-gabriel",
+    "name": "Stefano Gabriel Cando",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "castro-antonio",
+    "name": "Antonio Castro",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "castro-joaquin",
+    "name": "Joaquin Castro",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cordova-sofia-isabel",
+    "name": "Sofia Isabel Cordova",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "de-la-cruz-mayte-lior",
+    "name": "Mayte Lior de la Cruz",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "galarza-jorge-luis",
+    "name": "Jorge Luis Galarza",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "garzon-mathias",
+    "name": "Mathias Garzon",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "guzman-adrian-felipe",
+    "name": "Adrian Felipe Guzman",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "johnson-sofia-alejandra",
+    "name": "Sofia Alejandra Johnson",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "leon-juan-diego",
+    "name": "Juan Diego Leon",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "lozada-amelia-damaris",
+    "name": "Amelia Damaris Lozada",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "martinez-camila-tahis",
+    "name": "Camila Tahis Martinez",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "moreno-martin-fernando",
+    "name": "Martin Fernando Moreno",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "mosquera-julian",
+    "name": "Julian Mosquera",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "moya-esteban-javier",
+    "name": "Esteban Javier Moya",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "navarrete-isabella-valentina",
+    "name": "Isabella Valentina Navarrete",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "niquinga-jose-miguel",
+    "name": "Jose Miguel Niquinga",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "pabon-gabriel-antonio",
+    "name": "Gabriel Antonio Pabon",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "paez-daniela-valentina",
+    "name": "Daniela Valentina Paez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "pinto-caleb-nikof",
+    "name": "Caleb Nikof Pinto",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "pinto-emerson-emanuel",
+    "name": "Emerson Emanuel Pinto",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "quihuango-jose-ignacio",
+    "name": "Jose Ignacio Quihuango",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "quimbiulco-ana-paula",
+    "name": "Ana Paula Quimbiulco",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "quiroz-maite-anahi",
+    "name": "Maite Anahi Quiroz",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "rivadeneira-sebastian-omar",
+    "name": "Sebastian Omar Rivadeneira",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "ruales-joaquin-alejandro",
+    "name": "Joaquin Alejandro Ruales",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "salazar-arleth-keylani",
+    "name": "Arleth Keylani Salazar",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "salcedo-thomas",
+    "name": "Thomas Salcedo",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "segovia-sofia",
+    "name": "Sofia Segovia",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "serrano-jose-david",
+    "name": "Jose David Serrano",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "tipanluisa-arturo-sebastian",
+    "name": "Arturo Sebastian Tipanluisa",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "torres-camila-alejandra",
+    "name": "Camila Alejandra Torres",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "uquillas-roberto-enrique",
+    "name": "Roberto Enrique Uquillas",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "vega-ismael-rodrigo",
+    "name": "Ismael Rodrigo Vega",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "velasco-derek-alejandro",
+    "name": "Derek Alejandro Velasco",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "vivanco-isaac-martin",
+    "name": "Isaac Martin Vivanco",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "zambrano-gael",
+    "name": "Gael Zambrano",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "zambrano-suri",
+    "name": "Suri Zambrano",
+    "gender": "F",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-educoach-swim-more",
+  "name": "Club Educoach Swim & More",
+  "short": "Swim y More",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "aguirre-francisco-alejandro",
+    "name": "Francisco Alejandro Aguirre",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "alquinga-isabela-estefania",
+    "name": "Isabela Estefania Alquinga",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "alvarez-isabella-elisa",
+    "name": "Isabella Elisa Alvarez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "anguisaca-stiven-mateo",
+    "name": "Stiven Mateo Anguisaca",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "aroca-lucianna-isabella",
+    "name": "Lucianna Isabella Aroca",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "bolanos-ana-maria",
+    "name": "Ana Maria Bolaños",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "campana-jose-tomas",
+    "name": "Jose Tomas Campaña",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "campoverde-maria-paz",
+    "name": "Maria Paz Campoverde",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "carvajal-matteo-nicolas",
+    "name": "Matteo Nicolas Carvajal",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "cattan-victoria-stephania",
+    "name": "Victoria Stephania Cattan",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "chamorro-isaac-nicolas",
+    "name": "Isaac Nicolas Chamorro",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "chicaiza-maria-victoria",
+    "name": "Maria Victoria Chicaiza",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "coello-karen-rafaela",
+    "name": "Karen Rafaela Coello",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "de-la-torre-emilio-jose",
+    "name": "Emilio Jose De La Torre",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "duque-gabriel-rafael",
+    "name": "Gabriel Rafael Duque",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "duque-salome",
+    "name": "Salome Duque",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "escobar-martin",
+    "name": "Martin Escobar",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "flores-jose-alejandro",
+    "name": "Jose Alejandro Flores",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "ganan-dorihan-ariel",
+    "name": "Dorihan Ariel Ganan",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "garzon-jerreth-martin",
+    "name": "Jerreth Martin Garzon",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "guerra-diana-angelica",
+    "name": "Diana Angelica Guerra",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "jaramillo-cesar-daniel",
+    "name": "Cesar Daniel Jaramillo",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "leon-francisco",
+    "name": "Francisco Leon",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "llumiquinga-francisco-gabriel",
+    "name": "Francisco Gabriel Llumiquinga",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "lopez-jhenry-jahir",
+    "name": "Jhenry Jahir Lopez",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "martinez-danna-alejandra",
+    "name": "Danna Alejandra Martinez",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "pachacama-britany-de-los-angel",
+    "name": "Britany de Los Angel Pachacama",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "paredes-amy-monserrath",
+    "name": "Amy Monserrath Paredes",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "paredes-edison-gabriel",
+    "name": "Edison Gabriel Paredes",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "proano-mateo-nicolas",
+    "name": "Mateo Nicolas Proaño",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "ruales-diego-fabian",
+    "name": "Diego Fabian Ruales",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "sarango-fierro-dabria",
+    "name": "Dabria Sarango Fierro",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "sarango-yerik-emiliano",
+    "name": "Yerik Emiliano Sarango",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "torres-katherine-valeria",
+    "name": "Katherine Valeria Torres",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "trujillo-diego-paul",
+    "name": "Diego Paul Trujillo",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "villacis-mauricio-sebastian",
+    "name": "Mauricio Sebastian Villacis",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "vinueza-emilio-daniel",
+    "name": "Emilio Daniel Vinueza",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "yanez-bruno-mateo",
+    "name": "Bruno Mateo Yanez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "zapata-nathan-joel",
+    "name": "Nathan Joel Zapata",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-el-oro",
+  "name": "Club El Oro",
+  "short": "Club El Oro",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "jaramillo-luis-alexander",
+    "name": "Luis Alexander Jaramillo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "vicuna-charles-adrian",
+    "name": "Charles Adrian Vicuña",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "vicuna-martha-anabel",
+    "name": "Martha Anabel Vicuña",
+    "gender": "F",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "escuela-de-natacion-de-pichincha",
+  "name": "Escuela de Natación de Pichincha",
+  "short": "Pichincha",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "aguirre-juan-diego",
+    "name": "Juan Diego Aguirre",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "aldas-valentina-salome",
+    "name": "Valentina Salome Aldas",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "alvarez-martin",
+    "name": "Martin Alvarez",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "anaguano-matias-german",
+    "name": "Matias German Anaguano",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "caceres-milena-issabela",
+    "name": "Milena Issabela Caceres",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "cevallos-arianna-scarlett",
+    "name": "Arianna Scarlett Cevallos",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "cevallos-priscila-nicole",
+    "name": "Priscila Nicole Cevallos",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "dominguez-camilo-sebastian",
+    "name": "Camilo Sebastian Dominguez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "dominguez-maria-paz",
+    "name": "Maria Paz Dominguez",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "enriquez-martin-alejandro",
+    "name": "Martin Alejandro Enriquez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "fernandez-juan-pablo",
+    "name": "Juan Pablo Fernandez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "grijalva-karla-martina",
+    "name": "Karla Martina Grijalva",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "herrera-axel-emiliano",
+    "name": "Axel Emiliano Herrera",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "izquierdo-analia-micaela",
+    "name": "Analia Micaela Izquierdo",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "jara-esteban-alejandro",
+    "name": "Esteban Alejandro Jara",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "landazuri-luciana-isabel",
+    "name": "Luciana Isabel Landazuri",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "lituma-joseph-alejandro",
+    "name": "Joseph Alejandro Lituma",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "marin-domenica-samantha",
+    "name": "Domenica Samantha Marin",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "minaca-alan-mateo",
+    "name": "Alan Mateo Miñaca",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "padilla-maria-christina",
+    "name": "Maria Christina Padilla",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "palacios-christian-mateo",
+    "name": "Christian Mateo Palacios",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "paredes-carlos-andres",
+    "name": "Carlos Andres Paredes",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "penarreta-isabela-carolina",
+    "name": "Isabela Carolina Peñarreta",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "redrovan-paula",
+    "name": "Paula Redrovan",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "rodriguez-esteban-joaquin",
+    "name": "Esteban Joaquin Rodriguez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "sevilla-maria-dolores",
+    "name": "Maria Dolores Sevilla",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "siza-kaytan-ariel",
+    "name": "Kaytan Ariel Siza",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "toscano-laura-emilia",
+    "name": "Laura Emilia Toscano",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "trujillo-joaquin-alejandro",
+    "name": "Joaquin Alejandro Trujillo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "ubillus-shirley-nicole",
+    "name": "Shirley Nicole Ubillus",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "viteri-aaron-joel",
+    "name": "Aaron Joel Viteri",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "walther-rebecca-maria",
+    "name": "Rebecca Maria Walther",
+    "gender": "F",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "evora",
+  "name": "Evora",
+  "short": "Evora",
+  "categories": [
+   "13-14"
+  ],
+  "athletes": [
+   {
+    "id": "castelo-kristen-thais",
+    "name": "Kristen Thais Castelo",
+    "gender": "F",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "extreme",
+  "name": "Extreme",
+  "short": "Extreme",
+  "categories": [
+   "13-14"
+  ],
+  "athletes": [
+   {
+    "id": "asqui-matias-alejandro",
+    "name": "Matias Alejandro Asqui",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-hermanos-enderica-salgado",
+  "name": "Club Hermanos Enderica Salgado",
+  "short": "Enderica Salgado",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "cordova-pedro",
+    "name": "Pedro Cordova",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "crespo-ana-paula",
+    "name": "Ana Paula Crespo",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "culqui-emiliano",
+    "name": "Emiliano Culqui",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "jimenez-amelia-isabel",
+    "name": "Amelia Isabel Jimenez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "jimenez-jean-carlos",
+    "name": "Jean Carlos Jimenez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "montesuma-aaron-josue",
+    "name": "Aaron Josue Montesuma",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "mota-belkis",
+    "name": "Belkis Mota",
+    "gender": "F",
+    "category": "18 y más"
+   }
+  ]
+ },
+ {
+  "slug": "hes-swimming-team",
+  "name": "Hes Swimming Team",
+  "short": "Hes SW Team",
+  "categories": [
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "cordero-matias-jose",
+    "name": "Matias Jose Cordero",
+    "gender": "M",
+    "category": "18 y más"
+   }
+  ]
+ },
+ {
+  "slug": "ind-chimborazo",
+  "name": "Ind Chimborazo",
+  "short": "Ind Chimborazo",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "asitimbay-alisson-domenica",
+    "name": "Alisson Domenica Asitimbay",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "bravo-joseph-valentin",
+    "name": "Joseph Valentin Bravo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cahuana-carlos-alejandro",
+    "name": "Carlos Alejandro Cahuana",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-isalen",
+  "name": "Club Isalen",
+  "short": "Isalen",
+  "categories": [
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "aragon-mateo-nikolas",
+    "name": "Mateo Nikolas Aragon",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "canar-anahi-elizabeth",
+    "name": "Anahi Elizabeth Cañar",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "yepez-ayelen-yamile",
+    "name": "Ayelen Yamile Yepez",
+    "gender": "F",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "jms",
+  "name": "JMS",
+  "short": "JMS",
+  "categories": [
+   "13-14"
+  ],
+  "athletes": [
+   {
+    "id": "ruiz-minda-andre",
+    "name": "Andre Ruiz Minda",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "la-candelaria",
+  "name": "La Candelaria",
+  "short": "La Candelaria",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "cevallos-christian-jhosue",
+    "name": "Christian Jhosue Cevallos",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "granda-david-israel",
+    "name": "David Israel Granda",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "mediavilla-emiliano-jose",
+    "name": "Emiliano Jose Mediavilla",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "proano-paula-martina",
+    "name": "Paula Martina Proaño",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "vargas-isaac-mauricio",
+    "name": "Isaac Mauricio Vargas",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "ldecc",
+  "name": "Ldecc",
+  "short": "Ldecc",
+  "categories": [
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "durango-sofia-ibeth",
+    "name": "Sofia Ibeth Durango",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "gallegos-maria-del-mar",
+    "name": "Maria Del Mar Gallegos",
+    "gender": "F",
+    "category": "18 y más"
+   }
+  ]
+ },
+ {
+  "slug": "linea5",
+  "name": "Linea5",
+  "short": "Linea5",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "jimenez-esteban-israel",
+    "name": "Esteban Israel Jimenez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "sandoval-dario-alejandro",
+    "name": "Dario Alejandro Sandoval",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-nautico",
+  "name": "Club Náutico",
+  "short": "Nautico",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "armas-ricardo-jose",
+    "name": "Ricardo Jose Armas",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "bliemsrieder-nina",
+    "name": "Nina Bliemsrieder",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "canaveral-zara",
+    "name": "Zara Cañaveral",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "carvajal-salome",
+    "name": "Salome Carvajal",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "contreras-emilio-gabriel",
+    "name": "Emilio Gabriel Contreras",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "contreras-isaac-gabriel",
+    "name": "Isaac Gabriel Contreras",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "cruz-emilio-alejandro",
+    "name": "Emilio Alejandro Cruz",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cruz-jaime-julian",
+    "name": "Jaime Julian Cruz",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "de-la-torre-david-esteban",
+    "name": "David Esteban De La Torre",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "dominguez-antonella",
+    "name": "Antonella Dominguez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "espejo-hugo-sebastian",
+    "name": "Hugo Sebastian Espejo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "fustillos-natali",
+    "name": "Natali Fustillos",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "garcia-paula-valentina",
+    "name": "Paula Valentina Garcia",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "guerrero-fausto-alberto",
+    "name": "Fausto Alberto Guerrero",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "guijarro-jose-emilio",
+    "name": "Jose Emilio Guijarro",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "herrera-maria-emilia",
+    "name": "Maria Emilia Herrera",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "hidalgo-daniela",
+    "name": "Daniela Hidalgo",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "junia-juan-jose",
+    "name": "Juan Jose Junia",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "molina-diana-camila",
+    "name": "Diana Camila Molina",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "montalvo-loreto-valentina",
+    "name": "Loreto Valentina Montalvo",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "mosquera-julian-ariel",
+    "name": "Julian Ariel Mosquera",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "munoz-julian-alejandro",
+    "name": "Julian Alejandro Muñoz",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "parreno-emilio-jose",
+    "name": "Emilio Jose Parreño",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "pinilla-kostas-alexander",
+    "name": "Kostas Alexander Pinilla",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "recalde-domenica-stefania",
+    "name": "Domenica Stefania Recalde",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "reyes-ian-xavier",
+    "name": "Ian Xavier Reyes",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "reyes-jose-daniel",
+    "name": "Jose Daniel Reyes",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "salas-esteban-xavier",
+    "name": "Esteban Xavier Salas",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "torres-hugo-nicolas",
+    "name": "Hugo Nicolas Torres",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "velasco-nicolas-fabricio",
+    "name": "Nicolas Fabricio Velasco",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "villacres-freddy-ismael",
+    "name": "Freddy Ismael Villacres",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "villamarin-david-andres",
+    "name": "David Andres Villamarin",
+    "gender": "M",
+    "category": "18 y más"
+   }
+  ]
+ },
+ {
+  "slug": "club-oyg-quito",
+  "name": "Club OyG Quito",
+  "short": "Oyg Quito",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "barrera-emily-antonella",
+    "name": "Emily Antonella Barrera",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "calva-juan-jose",
+    "name": "Juan Jose Calva",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "cedeno-danna-valentina",
+    "name": "Danna Valentina Cedeño",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "chala-david-alejandro",
+    "name": "David Alejandro Chala",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "chavez-dorian-matias",
+    "name": "Dorian Matias Chavez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cunguan-jhair-alexander",
+    "name": "Jhair Alexander Cunguan",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "diaz-dyllan-jhoel",
+    "name": "Dyllan Jhoel Diaz",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "duran-raphaela-valentina",
+    "name": "Raphaela Valentina Duran",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "espinoza-domenica-solange",
+    "name": "Domenica Solange Espinoza",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "flores-aidan-dominick",
+    "name": "Aidan Dominick Flores",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "guachamin-mateo-hisao",
+    "name": "Mateo Hisao Guachamin",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "guamanzara-dominic-joel",
+    "name": "Dominic Joel Guamanzara",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "llano-matias-alexander",
+    "name": "Matias Alexander Llano",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "lopez-arianna-mayte",
+    "name": "Arianna Mayte Lopez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "martinez-cesar-fabian",
+    "name": "Cesar Fabian Martinez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "morales-ana-paula",
+    "name": "Ana Paula Morales",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "moreno-doryan-sebastian",
+    "name": "Doryan Sebastian Moreno",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "norena-paula-emilia",
+    "name": "Paula Emilia Noreña",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "olmedo-zahid-alejandro",
+    "name": "Zahid Alejandro Olmedo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "orozco-alexis-mateo",
+    "name": "Alexis Mateo Orozco",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "ortega-mayte-yomaira",
+    "name": "Mayte Yomaira Ortega",
+    "gender": "F",
+    "category": "18 y más"
+   },
+   {
+    "id": "pazmino-guillermo-israel",
+    "name": "Guillermo Israel Pazmiño",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "perez-kerly-michelle",
+    "name": "Kerly Michelle Perez",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "polit-emilio-alexander",
+    "name": "Emilio Alexander Polit",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "ramirez-abygahil-mariuxi",
+    "name": "Abygahil Mariuxi Ramirez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "reinoso-rafael-mateo",
+    "name": "Rafael Mateo Reinoso",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "solari-robinson-sebastian",
+    "name": "Robinson Sebastian Solari",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "torres-carlos-ariel",
+    "name": "Carlos Ariel Torres",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "villacis-joseph-daniels",
+    "name": "Joseph Daniels Villacis",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "zuniga-sofia-karina",
+    "name": "Sofia Karina Zuñiga",
+    "gender": "F",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-poseidon",
+  "name": "Club Poseidón",
+  "short": "Poseidon",
+  "categories": [
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "jaramillo-steven-felipe",
+    "name": "Steven Felipe Jaramillo",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "pallaroso-oswaldo-damian",
+    "name": "Oswaldo Damian Pallaroso",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "urbina-maria-gracia",
+    "name": "Maria Gracia Urbina",
+    "gender": "F",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "quito-tennis-y-golf-club",
+  "name": "Quito Tennis y Golf Club",
+  "short": "Quito Tennis",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "flores-ihan-abel",
+    "name": "Ihan Abel Flores",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "flores-ileana-anahi",
+    "name": "Ileana Anahi Flores",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "loachamin-martin-sebastian",
+    "name": "Martin Sebastian Loachamin",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "munoz-estefany-valentina",
+    "name": "Estefany Valentina Muñoz",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "naranjo-samir-nikolay",
+    "name": "Samir Nikolay Naranjo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "perez-de-arce-daniel-sebastian",
+    "name": "Daniel Sebastian Perez de Arce",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "vallejo-alejandro-nicolas",
+    "name": "Alejandro Nicolas Vallejo",
+    "gender": "M",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "club-regatas",
+  "name": "Club Regatas",
+  "short": "Regatas",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "albuja-david-nicolas",
+    "name": "David Nicolas Albuja",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "almeida-camilo-andres",
+    "name": "Camilo Andres Almeida",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "alvear-matias-esteban",
+    "name": "Matias Esteban Alvear",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "anangono-karla-domenica",
+    "name": "Karla Domenica Anangono",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "andrade-amelia-valentina",
+    "name": "Amelia Valentina Andrade",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "angos-danna-aleysha",
+    "name": "Danna Aleysha Angos",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "benavides-ismael-alejandro",
+    "name": "Ismael Alejandro Benavides",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "cadena-matias-alexander",
+    "name": "Matias Alexander Cadena",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cadena-nestor-rafael",
+    "name": "Nestor Rafael Cadena",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "cardenas-benjamin-alejandro",
+    "name": "Benjamin Alejandro Cardenas",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "castrillon-kamila",
+    "name": "Kamila Castrillon",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "chavez-airton-brad",
+    "name": "Airton Brad Chavez",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "davila-ariel-sebastian",
+    "name": "Ariel Sebastian Davila",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "fernandez-santiago-gabriel",
+    "name": "Santiago Gabriel Fernandez",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "fonseca-joshua-alejandro",
+    "name": "Joshua Alejandro Fonseca",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "hernandez-edgar-patricio",
+    "name": "Edgar Patricio Hernandez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "jara-luciana",
+    "name": "Luciana Jara",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "jimenez-schammony-valeska",
+    "name": "Schammony Valeska Jimenez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "landeta-matias-gabriel",
+    "name": "Matias Gabriel Landeta",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "loor-juan-sebastian",
+    "name": "Juan Sebastian Loor",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "lopez-matteo-alexander",
+    "name": "Matteo Alexander Lopez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "moreira-irene-alejandra",
+    "name": "Irene Alejandra Moreira",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "olayes-ivanna-sarahi",
+    "name": "Ivanna Sarahi Olayes",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "pachala-jhoseph-mathias",
+    "name": "Jhoseph Mathias Pachala",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "palma-ivanna-rafaela",
+    "name": "Ivanna Rafaela Palma",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "perez-nicolas-alejandro",
+    "name": "Nicolas Alejandro Perez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "pinchao-isabella-estefania",
+    "name": "Isabella Estefania Pinchao",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "puchaicela-vanesa-marisol",
+    "name": "Vanesa Marisol Puchaicela",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "quinaluisa-maialen-martina",
+    "name": "Maialen Martina Quinaluisa",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "reina-luciana-micaela",
+    "name": "Luciana Micaela Reina",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "rosales-belen-alejandra",
+    "name": "Belen Alejandra Rosales",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "sierra-diego-nicolas",
+    "name": "Diego Nicolas Sierra",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "tandazo-erick-eduardo",
+    "name": "Erick Eduardo Tandazo",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "tipanguano-dulce-isabella",
+    "name": "Dulce Isabella Tipanguano",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "toro-stefano-sebastian",
+    "name": "Stefano Sebastian Toro",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "urvina-jose-ignacio",
+    "name": "Jose Ignacio Urvina",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "vargas-edison-joaquin",
+    "name": "Edison Joaquin Vargas",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "villacorte-mateo-alejandro",
+    "name": "Mateo Alejandro Villacorte",
+    "gender": "M",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "rh-natacion",
+  "name": "RH Natación",
+  "short": "RH Natacion",
+  "categories": [
+   "13-14",
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "alban-justin-sebastian",
+    "name": "Justin Sebastian Alban",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "avendano-kleiver-ivan",
+    "name": "Kleiver Ivan Avendaño",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "ayala-cristhofer-roberto",
+    "name": "Cristhofer Roberto Ayala",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "bohorquez-carlos-alejandro",
+    "name": "Carlos Alejandro Bohorquez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "brito-matias-paul",
+    "name": "Matias Paul Brito",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "campoverde-andres-eduardo",
+    "name": "Andres Eduardo Campoverde",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "campoverde-esteban-alejandro",
+    "name": "Esteban Alejandro Campoverde",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "delgado-sebastian-andres",
+    "name": "Sebastian Andres Delgado",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "fuentes-magno-sebastian",
+    "name": "Magno Sebastian Fuentes",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "gavilanez-genesis-gabriela",
+    "name": "Genesis Gabriela Gavilanez",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "guerra-andres-fernando",
+    "name": "Andres Fernando Guerra",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "lopez-martin-ignacio",
+    "name": "Martin Ignacio Lopez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "moran-paul-emiliano",
+    "name": "Paul Emiliano Moran",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "morocho-danna-micaela",
+    "name": "Danna Micaela Morocho",
+    "gender": "F",
+    "category": "15-17"
+   },
+   {
+    "id": "noboa-daniel-teodorik",
+    "name": "Daniel Teodorik Noboa",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "noboa-maria-emilia",
+    "name": "Maria Emilia Noboa",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "pazmino-alan-nicolas",
+    "name": "Alan Nicolas Pazmiño",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "ramirez-andres-sebastian",
+    "name": "Andres Sebastian Ramirez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "semanate-said-alejandro",
+    "name": "Said Alejandro Semanate",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "vasconez-jean-carlos",
+    "name": "Jean Carlos Vasconez",
+    "gender": "M",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "san-francisco",
+  "name": "San Francisco",
+  "short": "San Francisco",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "castillo-tomas-francisco",
+    "name": "Tomas Francisco Castillo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "hernandez-henry-vitaly",
+    "name": "Henry Vitaly Hernandez",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "romero-juan-ignacio",
+    "name": "Juan Ignacio Romero",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "santos-juan-jose",
+    "name": "Juan Jose Santos",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "villamarin-sarah-marie",
+    "name": "Sarah Marie Villamarin",
+    "gender": "F",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "swimming-tulcan",
+  "name": "Swimming Tulcan",
+  "short": "Swimming Tulcan",
+  "categories": [
+   "13-14"
+  ],
+  "athletes": [
+   {
+    "id": "enriquez-belen-monserrath",
+    "name": "Belen Monserrath Enriquez",
+    "gender": "F",
+    "category": "13-14"
+   }
+  ]
+ },
+ {
+  "slug": "titanes-swim-club",
+  "name": "Titanes Swim Club",
+  "short": "Titanes",
+  "categories": [
+   "13-14",
+   "15-17"
+  ],
+  "athletes": [
+   {
+    "id": "cajamarca-paula-emilia",
+    "name": "Paula Emilia Cajamarca",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "capa-angie-mishelle",
+    "name": "Angie Mishelle Capa",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "lalangui-christian-jeremias",
+    "name": "Christian Jeremias Lalangui",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "maldonado-sebastian-francisco",
+    "name": "Sebastian Francisco Maldonado",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "matailo-walter-alejandro",
+    "name": "Walter Alejandro Matailo",
+    "gender": "M",
+    "category": "13-14"
+   },
+   {
+    "id": "quizhpe-ariana-salome",
+    "name": "Ariana Salome Quizhpe",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "rengel-issabela-del-rocio",
+    "name": "Issabela Del Rocio Rengel",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "rodriguez-matteo-nicolas",
+    "name": "Matteo Nicolas Rodriguez",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "salazar-valentina-sarahi",
+    "name": "Valentina Sarahi Salazar",
+    "gender": "F",
+    "category": "13-14"
+   },
+   {
+    "id": "sandoval-richard-andres",
+    "name": "Richard Andres Sandoval",
+    "gender": "M",
+    "category": "15-17"
+   },
+   {
+    "id": "solano-emilia-alejandra",
+    "name": "Emilia Alejandra Solano",
+    "gender": "F",
+    "category": "15-17"
+   }
+  ]
+ },
+ {
+  "slug": "varadero",
+  "name": "Varadero",
+  "short": "Varadero",
+  "categories": [
+   "15-17",
+   "18 y más"
+  ],
+  "athletes": [
+   {
+    "id": "ayala-anthony-david",
+    "name": "Anthony David Ayala",
+    "gender": "M",
+    "category": "18 y más"
+   },
+   {
+    "id": "guaman-cristoper",
+    "name": "Cristoper Guaman",
+    "gender": "M",
+    "category": "15-17"
+   }
+  ]
+ }
+]

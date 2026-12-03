@@ -10,7 +10,7 @@ const athlete = computed(() => athletes.find((item) => item.slug === route.param
 <template>
   <div>
     <PageHeader
-      title="Perfil de Atleta"
+      title="Perfil de Atleta" group="atletas"
       :crumbs="[{ label: 'Atletas', to: '/atletas' }]" :current="athlete.name" />
     <AtletasProfile :athlete="athlete" />
     <!-- Formulario "Escríbenos un mensaje" quitado; el componente AtletasContact sigue en el proyecto. -->

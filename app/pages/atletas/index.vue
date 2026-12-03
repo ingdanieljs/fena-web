@@ -4,7 +4,8 @@ import { federacion as highlights } from "~/constants/highlights.js";
 
 <template>
   <div>
-    <PageHeader title="Atletas" />
+    <PageHeader title="Atletas" group="atletas" />
+    <AtletasTabs />
     <AtletasList />
     <CtaHighlights :items="highlights" />
   </div>
