@@ -1,7 +1,7 @@
 # Development image: only dependencies. The source is bind-mounted by compose
 # and node_modules lives in an anonymous volume seeded from this image.
 # Same Node as the production build (Dockerfile).
-FROM node:24.22.2-alpine3.24
+FROM node:24.23.0-alpine3.24
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 

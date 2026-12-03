@@ -1,6 +1,6 @@
 # Production image: builds the Nuxt app (SSR + prerendered routes) and runs
 # the Nitro Node server. Same pinned Node as porter-dashboard; bump on purpose.
-FROM node:24.22.2-alpine3.24 AS build
+FROM node:24.23.0-alpine3.24 AS build
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
@@ -22,7 +22,7 @@ RUN pnpm build
 
 # .output is self-contained (Nitro bundles what it needs): no node_modules
 # and no pnpm in the runtime image.
-FROM node:24.22.2-alpine3.24 AS runtime
+FROM node:24.23.0-alpine3.24 AS runtime
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
