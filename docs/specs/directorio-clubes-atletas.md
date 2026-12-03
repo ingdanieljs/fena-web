@@ -144,13 +144,23 @@ Son dos casos distintos:
   (`ClubesList.vue`, `layout/AppPagination.vue`).
 - `/atletas/clubes/[slug]`: cabecera del club con sus cifras y sus nadadores
   paginados de 12, con filtros de género y categoría (`ClubAthletes.vue`).
+- `/atletas/clubes/[slug]/[atleta]`: ficha genérica de cada nadador, con la
+  misma maqueta del perfil de la Selección (`AtletasProfile.vue`): club,
+  categoría, rama y disciplina, y debajo sus **resultados en competencias**
+  (`AtletaResultados.vue`): resumen (pruebas, medallas, mejor puesto) e
+  histórico de todas sus pruebas, de la más reciente a la más antigua,
+  paginado de 10. Cada fila dice en qué competencia fue (con enlace a sus
+  resultados completos), la fecha y la piscina, con puesto, tiempo o estado
+  (descalificado, no se presentó). Si nadó la misma prueba más de una vez, su
+  mejor tiempo lleva la marca "Mejor tiempo".
 - Datos: `app/data/clubes.json`, generado por `scripts/clubes-from-results.py`
   desde los resultados ya publicados de la V Copa Delfines Swim Club 2026
   (30 clubes, 322 nadadores). Solo nombre, género y categoría; ni edad ni
   datos de contacto. Los nadadores sin club y los invitados individuales
-  quedan fuera.
+  quedan fuera. Los resultados de cada nadador van aparte, en
+  `app/data/clubes-resultados.json`, para que solo los cargue su ficha.
 - Entrenadores: aún sin vista; no hay datos de ejemplo.
-- Las páginas de cada club se prerenderizan desde `nuxt.config.ts`
+- Las páginas de cada club y de cada nadador se prerenderizan desde `nuxt.config.ts`
   (`nitro.prerender.routes`): al conectar la API, esa lista sale de la API en
   el build o las páginas pasan a renderizarse en el servidor (Dokploy).
 
@@ -166,7 +176,17 @@ que `app/data/clubes.json`, con la paginación resuelta en la API:
 { id, name, gender: "F" | "M", category: "13-14", license?: "vigente" | "en_tramite" }
 // página
 { items: [...], page: 1, limit: 12, total: 41 }
+// ficha del nadador: lo anterior más sus resultados públicos
+{ ...nadador, club: { slug, name }, results: [
+  { meet: { slug, title }, date: "2026-05-27", event: "200 m Combinado Individual",
+    course: "25m", place: 1, time: "2:04.96", status?: "DQ" | "NS" }
+] }
 ```
+
+Endpoints correspondientes: `GET /api/v1/directory/clubs/:id/swimmers/:swimmerId`
+y su histórico paginado `GET .../swimmers/:swimmerId/results?page=&limit=`,
+con la misma lista blanca de campos. Los resultados son públicos (ya salen en
+las actas), pero tampoco llevan edad ni fecha de nacimiento.
 
 - `slug` es para URLs legibles; con la API puede ser el id del club o un slug
   que la API guarde.

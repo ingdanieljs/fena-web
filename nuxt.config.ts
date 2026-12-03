@@ -85,9 +85,14 @@ export default defineNuxtConfig({
     // Pre-genera .br/.gz de .output/public para que el server de Node (Docker/Dokploy)
     // los sirva según Accept-Encoding. En Netlify no hace falta: comprime al vuelo.
     compressPublicAssets: !process.env.NETLIFY,
-    // Páginas de cada club: el listado está paginado, así que el rastreador del
-    // build solo vería los clubes de la primera página.
-    prerender: { routes: clubes.map((club) => `/atletas/clubes/${club.slug}`) },
+    // Páginas de cada club y de cada nadador: los listados están paginados, así
+    // que el rastreador del build solo vería los de la primera página.
+    prerender: {
+      routes: clubes.flatMap((club) => [
+        `/atletas/clubes/${club.slug}`,
+        ...club.athletes.map((athlete) => `/atletas/clubes/${club.slug}/${athlete.id}`),
+      ]),
+    },
   },
   // /favicon.ico → /favicon/favicon.ico se redirige en Netlify (public/_redirects):
   // como routeRule, el sitio estático la generaba como una carpeta con HTML.

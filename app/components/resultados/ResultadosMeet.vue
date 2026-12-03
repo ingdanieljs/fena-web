@@ -15,7 +15,6 @@ const VIEWS = [
   { id: "documentos", label: "PDF originales", icon: "fas fa-file-pdf" },
 ];
 const GENDERS = { F: "Mujeres", M: "Varones", X: "Mixto" };
-const STATUS = { DQ: "Descalificado", NS: "No se presentó", DNS: "No se presentó", DNF: "No terminó", SCR: "Retirado" };
 const PODIUM = 3; // filas visibles de cada prueba antes de "ver todos"
 const PER_PAGE = 12; // pruebas por tanda
 
@@ -128,7 +127,7 @@ function download() {
   const lines = filtered.value.flatMap(({ event, rows }) => rows.map((row) => [
     event.session, event.number, event.name, GENDERS[event.gender], event.ageGroup, row.place ?? "",
     row.name ?? `${row.team} ${row.relayTeam ?? ""}`.trim(), row.age ?? "", row.team, row.time ?? "",
-    row.status ? STATUS[row.status] ?? row.status : (row.exhibition ? "Exhibición" : ""),
+    row.status ? RESULT_STATUS[row.status] ?? row.status : (row.exhibition ? "Exhibición" : ""),
     (row.swimmers ?? []).map((item) => item.name).join(" / "),
   ]));
   const csv = [header, ...lines].map((line) => line.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(";")).join("\r\n");
@@ -289,7 +288,7 @@ const pointsByGender = computed(() => ["F", "M"]
                 <td v-if="!item.event.relay" class="meet-table__club">{{ row.team }}</td>
                 <td class="meet-table__time">
                   <template v-if="row.time">{{ row.time }}</template>
-                  <span v-if="row.status" class="meet-table__status">{{ STATUS[row.status] ?? row.status }}</span>
+                  <span v-if="row.status" class="meet-table__status">{{ RESULT_STATUS[row.status] ?? row.status }}</span>
                   <span v-else-if="row.exhibition" class="meet-table__status">Exhibición</span>
                 </td>
                 <td class="meet-table__gap">{{ gap(item.event, row) }}</td>

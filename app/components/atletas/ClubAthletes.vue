@@ -93,20 +93,23 @@ watch(page, () => scrollToTop(list));
         </div>
 
         <ul v-if="visible.length" class="athlete-grid">
-          <li v-for="athlete in visible" :key="athlete.id" class="athlete-card">
-            <span :class="['athlete-card__avatar', { 'is-female': athlete.gender === 'F' }]" aria-hidden="true">
-              {{ initials(athlete.name) }}
-            </span>
-            <div class="athlete-card__body">
-              <h4 class="athlete-card__name">{{ athlete.name }}</h4>
-              <p class="athlete-card__meta">
-                <span>{{ categoryLabel(athlete.category) }}</span>
-                <span>{{ genderLabel(athlete.gender) }}</span>
-              </p>
-            </div>
-            <span v-if="athlete.license" :class="['athlete-card__license', `is-${athlete.license}`]">
-              {{ athlete.license === "vigente" ? "Licencia vigente" : "Licencia en trámite" }}
-            </span>
+          <li v-for="athlete in visible" :key="athlete.id">
+            <NuxtLink :to="`/atletas/clubes/${club.slug}/${athlete.id}`" class="athlete-card">
+              <span :class="['athlete-card__avatar', { 'is-female': athlete.gender === 'F' }]" aria-hidden="true">
+                {{ initials(athlete.name) }}
+              </span>
+              <div class="athlete-card__body">
+                <h4 class="athlete-card__name">{{ athlete.name }}</h4>
+                <p class="athlete-card__meta">
+                  <span>{{ categoryLabel(athlete.category) }}</span>
+                  <span>{{ genderLabel(athlete.gender) }}</span>
+                </p>
+              </div>
+              <span v-if="athlete.license" :class="['athlete-card__license', `is-${athlete.license}`]">
+                {{ athlete.license === "vigente" ? "Licencia vigente" : "Licencia en trámite" }}
+              </span>
+              <span class="athlete-card__go fas fa-angle-right" aria-hidden="true"></span>
+            </NuxtLink>
           </li>
         </ul>
         <p v-else class="directory__empty">No hay nadadores con estos filtros.</p>

@@ -15,7 +15,7 @@ const posts = computed(() => news.filter((post) => post.disciplines?.includes(pr
 
 <template>
   <section
-    v-if="posts.length" :class="['discipline-news', { 'discipline-news--cream': tone === 'cream' }]"
+    v-if="posts.length" id="noticias" :class="['discipline-news', 'discipline-section', { 'discipline-news--cream': tone === 'cream' }]"
     aria-labelledby="discipline-news-title">
     <div class="container">
       <div class="event-hub__head">

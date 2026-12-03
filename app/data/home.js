@@ -27,7 +27,7 @@ export const modalidades = [
   { image: "/assets/images/img_bank/img_10.webp", icon: "fas fa-swimmer", slug: "natacion", title: "Natación", text: "Eventos de piscina nacionales y avalados, rankings y récords.", to: "/disciplinas/natacion" },
   { image: "/assets/images/img_bank/img_4.webp", icon: "fas fa-water", slug: "aguas-abiertas", title: "Aguas Abiertas", text: "Competencias en aguas naturales: 3, 5, 7.5 y 10 km y relevos.", to: "/disciplinas/aguas-abiertas" },
   { image: "/assets/images/home-modalidades/clavados.webp", icon: "fas fa-swimming-pool", slug: "clavados", title: "Clavados", text: "Selectivos, marcas base, chequeos técnicos y campeonatos nacionales.", to: "/disciplinas/clavados" },
-  { image: "/assets/images/img_bank/img_7.webp", icon: "fas fa-volleyball-ball", slug: "polo-acuatico", title: "Polo Acuático", text: "Selectivos, campeonatos nacionales y documentos técnicos.", to: "/disciplinas/polo-acuatico", disabled: true },
+  { image: "/assets/images/img_bank/img_7.webp", icon: "fas fa-volleyball-ball", slug: "polo-acuatico", title: "Polo Acuático", text: "Selectivos, campeonatos nacionales y documentos técnicos.", to: "/disciplinas/polo-acuatico" },
   { image: "/assets/images/img_bank/img_3.webp", icon: "fas fa-music", slug: "natacion-artistica", title: "Natación Artística", text: "Convocatorias, eventos, resultados y documentos técnicos.", to: "/disciplinas/natacion-artistica" },
   { image: "/assets/images/img_bank/img_9.webp", icon: "fas fa-medal", slug: "masters", title: "Masters", text: "Competencias, reglas y récords máster en 25 m, 50 m y relevos.", to: "/disciplinas/masters" },
 ];

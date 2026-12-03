@@ -2,14 +2,19 @@
 // Eventos de una disciplina (/disciplinas/[slug]) sobre fondo crema, con las
 // tarjetas de las modalidades de la home (.home-modalidades__card): foto
 // arriba, mitad azul marino abajo y, en lugar del icono, la fecha del evento.
+// Sin eventos la sección no se muestra. tone: fondo "cream" (por defecto) o
+// "white", para alternar con la sección anterior.
 defineProps({
   discipline: { type: Object, required: true },
   events: { type: Array, required: true },
+  tone: { type: String, default: "cream" },
 });
 </script>
 
 <template>
-  <section class="event-hub" aria-labelledby="discipline-events-title">
+  <section
+    v-if="events.length" id="eventos" :class="['event-hub', 'discipline-section', { 'event-hub--white': tone === 'white' }]"
+    aria-labelledby="discipline-events-title">
     <div class="container">
       <div class="event-hub__head">
         <div class="section-title text-left sec-title-animation animation-style2">
@@ -20,7 +25,7 @@ defineProps({
         <p class="discipline-events__intro">{{ discipline.text }}</p>
       </div>
 
-      <ul v-if="events.length" class="home-modalidades__list">
+      <ul class="home-modalidades__list">
         <li v-for="event in events" :key="event.slug">
           <NuxtLink :to="`/eventos/${event.slug}`" class="home-modalidades__card">
             <div class="home-modalidades__media discipline-events__media">
@@ -47,12 +52,7 @@ defineProps({
         </li>
       </ul>
 
-      <div v-else class="calendar-empty">
-        <p>Pronto publicaremos los eventos de {{ discipline.title }}.</p>
-        <NuxtLink to="/calendario" class="thm-btn">Ver calendario<span class="far fa-chevron-right"></span></NuxtLink>
-      </div>
-
-      <div v-if="events.length" class="discipline-events__footer">
+      <div class="discipline-events__footer">
         <NuxtLink to="/calendario" class="thm-btn">Ver calendario completo<span class="far fa-chevron-right"></span></NuxtLink>
       </div>
     </div>

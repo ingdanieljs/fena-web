@@ -3185,6 +3185,7 @@ button.inst-team__card {
 .inst-team--light + .cta-one,
 .inst-story + .cta-one,
 .athlete-career + .cta-one,
+.athlete-results + .cta-one,
 .faq-hub + .cta-one,
 .event-hub + .cta-one,
 .discipline-news--cream + .cta-one,
@@ -8346,5 +8347,428 @@ a.contact-cards__value:hover {
     min-width: 38px;
     height: 38px;
     font-size: 15px;
+  }
+}
+
+/* Ficha de un nadador de club: tarjeta enlazada y resultados
+   (components/atletas/ClubAthletes, AtletaResultados) */
+
+.athlete-grid .athlete-card {
+  height: 100%;
+  padding-right: 40px;
+  color: var(--eduvers-gray);
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+
+.athlete-grid .athlete-card:hover {
+  border-color: rgba(var(--eduvers-black-rgb), .25);
+  box-shadow: 0 14px 30px rgba(var(--eduvers-black-rgb), .12);
+  transform: translateY(-3px);
+}
+
+.athlete-grid .athlete-card:focus-visible {
+  outline: 3px solid var(--eduvers-base);
+  outline-offset: 3px;
+}
+
+.athlete-card__go {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  font-size: 18px;
+  color: rgba(var(--eduvers-black-rgb), .3);
+  transform: translateY(-50%);
+  transition: color 300ms ease, right 300ms ease;
+}
+
+.athlete-card:hover .athlete-card__go {
+  right: 12px;
+  color: var(--eduvers-base);
+}
+
+.athlete-results {
+  padding: 90px 0;
+  background-color: var(--eduvers-primary);
+}
+
+.athlete-results__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+
+.athlete-results__head .athlete-career__title {
+  margin: 0;
+}
+
+.athlete-results__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--eduvers-black);
+}
+
+.athlete-results__back:hover {
+  color: var(--eduvers-base);
+}
+
+.athlete-results__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.athlete-results__stat {
+  padding: 16px 18px;
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+}
+
+.athlete-results__stat dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--eduvers-gray);
+}
+
+.athlete-results__stat dd {
+  margin: 2px 0 0;
+  font-family: var(--eduvers-font-two);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--eduvers-black);
+}
+
+.athlete-results__stat--medals dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-top: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.athlete-results__medal {
+  display: inline-flex;
+  align-items: center;
+}
+
+.athlete-results__panel {
+  overflow-x: auto;
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+}
+
+.athlete-results__event-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--eduvers-gray);
+}
+
+.athlete-results__panel {
+  scroll-margin-top: 110px;
+}
+
+.athlete-results__meet-link {
+  font-weight: 600;
+  color: var(--eduvers-base);
+  text-decoration: underline;
+  text-decoration-color: rgba(228, 42, 45, .35);
+  text-underline-offset: 3px;
+}
+
+.athlete-results__meet-link:hover {
+  color: var(--eduvers-black);
+  text-decoration-color: currentColor;
+}
+
+.athlete-results__best {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: rgba(var(--fena-accent-rgb), .45);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--eduvers-black);
+}
+
+@media (max-width: 991px) {
+  .athlete-results__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .athlete-results__stat--medals {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .athlete-results {
+    padding: 60px 0;
+  }
+
+  .athlete-results__table .meet-table__place {
+    width: 64px;
+  }
+
+  .athlete-results__table .meet-table__time {
+    width: auto;
+  }
+
+  .athlete-results__best {
+    display: block;
+    width: max-content;
+    margin: 6px 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   Disciplinas: chips de acceso rápido y secciones en preparación
+   (components/disciplinas/DisciplinaChips, DisciplinaExtra)
+   ========================================================================== */
+
+.discipline-chips {
+  padding: 40px 0 0;
+  background-color: var(--eduvers-white);
+}
+
+.discipline-chips + section {
+  padding-top: 50px;
+}
+
+.discipline-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discipline-chips__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid rgba(var(--eduvers-black-rgb), .12);
+  border-radius: 999px;
+  background-color: var(--eduvers-white);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--eduvers-black);
+  box-shadow: 0 6px 16px rgba(var(--eduvers-black-rgb), .05);
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, transform 300ms ease;
+}
+
+.discipline-chips__chip span {
+  font-size: 14px;
+  color: var(--eduvers-base);
+  transition: color 300ms ease;
+}
+
+.discipline-chips__chip:hover {
+  border-color: var(--eduvers-black);
+  background-color: var(--eduvers-black);
+  color: var(--eduvers-white);
+  transform: translateY(-2px);
+}
+
+.discipline-chips__chip:hover span {
+  color: var(--fena-accent);
+}
+
+.discipline-chips__chip:focus-visible {
+  outline: 3px solid var(--eduvers-base);
+  outline-offset: 3px;
+}
+
+/* Secciones a las que llevan los chips: debajo del header fijo. */
+.records,
+.discipline-section,
+.discipline-extra {
+  scroll-margin-top: 110px;
+}
+
+.event-hub--white {
+  background-color: var(--eduvers-white);
+}
+
+.discipline-extra {
+  padding: 90px 0;
+  background-color: var(--eduvers-white);
+}
+
+.discipline-extra--cream {
+  background-color: var(--eduvers-primary);
+}
+
+.discipline-extra--cream + .cta-one {
+  background: linear-gradient(var(--eduvers-primary) calc(100% - 91px), transparent 0);
+}
+
+.discipline-extra__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px 60px;
+}
+
+.discipline-extra__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(var(--fena-accent-rgb), .45);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--eduvers-black);
+}
+
+.discipline-extra__title {
+  margin-bottom: 16px;
+}
+
+.discipline-extra__text {
+  margin: 0 0 26px;
+  font-size: 17px;
+}
+
+.discipline-extra__text:last-child {
+  margin-bottom: 0;
+}
+
+.discipline-extra__card {
+  position: relative;
+  padding: 34px 32px 30px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #121f5c, var(--eduvers-black) 60%);
+  box-shadow: 0 16px 36px rgba(var(--eduvers-black-rgb), .22);
+  color: rgba(255, 255, 255, .8);
+}
+
+.discipline-extra__card::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: 34px;
+  bottom: -30%;
+  width: 18px;
+  background-color: var(--fena-accent);
+  opacity: .9;
+  transform: skewX(-24deg);
+}
+
+.discipline-extra__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  border: 2px solid var(--fena-accent);
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--fena-accent);
+}
+
+.discipline-extra__card-title {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--fena-accent);
+}
+
+.discipline-extra__items {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 40px 0 0;
+  list-style: none;
+}
+
+.discipline-extra__items li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--eduvers-white);
+}
+
+.discipline-extra__items li span {
+  flex: none;
+  width: 18px;
+  font-size: 15px;
+  text-align: center;
+  color: var(--fena-accent);
+}
+
+@media (max-width: 991px) {
+  .discipline-extra__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .discipline-chips {
+    padding-top: 30px;
+  }
+
+  .discipline-chips__list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 0 -15px;
+    padding: 4px 15px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .discipline-chips__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .discipline-chips__chip {
+    flex: none;
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .discipline-extra {
+    padding: 60px 0;
+  }
+
+  .discipline-extra__card {
+    padding: 28px 24px 24px;
+  }
+
+  .discipline-extra__card::after {
+    right: 12px;
+    width: 8px;
+  }
+
+  .discipline-extra__items {
+    padding-right: 24px;
   }
 }
