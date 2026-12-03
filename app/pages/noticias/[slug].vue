@@ -10,7 +10,7 @@ const post = computed(() => news.find((item) => item.slug === route.params.slug)
 <template>
   <div>
     <PageHeader
-      image="/assets/images/img_bank/img_20.webp" image-position="center 40%" title="Detalle de Noticia"
+      title="Detalle de Noticia"
       :crumbs="[{ label: 'Noticias', to: '/noticias' }]" :current="post.title" />
     <NoticiasDetail :post="post" />
     <CtaHighlights :items="highlights" />

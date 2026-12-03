@@ -11,7 +11,7 @@ const event = computed(() =>
 <template>
   <div>
     <PageHeader
-      image="/assets/images/img_bank/img_15.webp" title="Detalle de Evento"
+      title="Detalle de Evento"
       :crumbs="[{ label: 'Calendario', to: '/calendario' }]" :current="event.title" />
     <EventosDetail :key="event.slug" :event="event" />
     <!-- "Eventos relacionados" quitado; el componente EventosRelated sigue en el proyecto. -->

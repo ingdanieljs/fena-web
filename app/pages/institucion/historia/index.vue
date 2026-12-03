@@ -5,7 +5,7 @@ import { institucion as highlights } from "~/constants/highlights.js";
 <template>
   <div>
     <PageHeader
-      image="/assets/images/img_bank/img_44.webp" image-position="center 25%" title="Historia institucional"
+      title="Historia institucional"
       :crumbs="[{ label: 'Institución', to: '/institucion' }]" />
     <HistoriaFundacion />
     <HistoriaVitalicios />

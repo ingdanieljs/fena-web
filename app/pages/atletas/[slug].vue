@@ -10,7 +10,7 @@ const athlete = computed(() => athletes.find((item) => item.slug === route.param
 <template>
   <div>
     <PageHeader
-      image="/assets/images/img_bank/img_14.webp" title="Perfil de Atleta"
+      title="Perfil de Atleta"
       :crumbs="[{ label: 'Atletas', to: '/atletas' }]" :current="athlete.name" />
     <AtletasProfile :athlete="athlete" />
     <!-- Formulario "Escríbenos un mensaje" quitado; el componente AtletasContact sigue en el proyecto. -->

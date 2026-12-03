@@ -5,7 +5,7 @@ import { directiva, equipo } from "~/data/institucion.js";
 
 <template>
   <div>
-    <PageHeader image="/assets/images/img_bank/img_44.webp" image-position="center 25%" title="Institución" />
+    <PageHeader title="Institución" />
     <InstitucionValues />
     <TeamSection id="directiva" :people="directiva" tone="light">
       <template #title>Nuestra <span>directiva</span></template>

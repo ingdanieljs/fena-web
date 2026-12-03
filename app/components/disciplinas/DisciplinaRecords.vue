@@ -25,6 +25,17 @@ const CATEGORIES = [
 ];
 const DEFAULTS = { gender: "hombres", event: "50-libre", pool: "LCM", category: "absoluto" };
 
+// Al entrar se destaca un récord al azar (para que varíe quién aparece):
+// uno individual y Absoluto, de hombres o mujeres y de cualquier piscina. Se
+// sortea en el navegador al montar; el HTML pre-generado lleva DEFAULTS.
+const randomStart = () => {
+  const candidates = data.records.filter((record) => record.category === "absoluto" && record.name
+    && GENDERS.some((item) => item.id === record.gender && item.id !== "mixto"));
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  return pick ? { gender: pick.gender, event: pick.event, pool: pick.pool, category: "absoluto" } : DEFAULTS;
+};
+let start = DEFAULTS;
+
 const gender = ref(DEFAULTS.gender);
 const eventId = ref(DEFAULTS.event);
 const pool = ref(DEFAULTS.pool);
@@ -88,12 +99,19 @@ const selectEvent = (id) => {
   eventId.value = id;
   heading.value?.scrollIntoView({ behavior: "smooth", block: "start" });
 };
-const reset = () => {
-  gender.value = DEFAULTS.gender;
-  eventId.value = DEFAULTS.event;
-  pool.value = DEFAULTS.pool;
-  category.value = DEFAULTS.category;
+// Aplica una selección completa (sorteo inicial o "Restablecer filtros").
+const apply = (selection) => {
+  gender.value = selection.gender;
+  eventId.value = selection.event;
+  pool.value = selection.pool;
+  category.value = selection.category;
 };
+// "Restablecer filtros" vuelve al récord sorteado al entrar.
+const reset = () => apply(start);
+onMounted(() => {
+  start = randomStart();
+  apply(start);
+});
 
 // Descarga la tabla visible como CSV (separador ";" y BOM para que Excel lo abra bien).
 const download = () => {
