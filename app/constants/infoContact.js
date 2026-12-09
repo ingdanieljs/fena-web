@@ -13,6 +13,19 @@ const infoContact = {
     number: "",
     message: "Hola, quisiera información sobre la FENA",
   },
+  // Directorio de correos por área (ContactoDirectorio en /contacto).
+  directory: [
+    { area: "Comentarios y denuncias", email: "comentariosydenuncias@ecuadoraquatics.com", icon: "fas fa-comment-dots" },
+    { area: "Comunicación", email: "comunicacion@ecuadoraquatics.com", icon: "fas fa-bullhorn" },
+    { area: "Contabilidad", email: "contabilidad@ecuadoraquatics.com", icon: "fas fa-calculator" },
+    { area: "Departamento deportivo", email: "departamentodeportivo@ecuadoraquatics.com", icon: "fas fa-swimmer" },
+    { area: "Financiero", email: "financiero@ecuadoraquatics.com", icon: "fas fa-coins" },
+    { area: "Inscripciones", email: "inscripciones@ecuadoraquatics.com", icon: "fas fa-clipboard-list" },
+    { area: "Licencias", email: "licencias@ecuadoraquatics.com", icon: "fas fa-id-card" },
+    { area: "Presidencia", email: "presidencia@ecuadoraquatics.com", icon: "fas fa-user-tie" },
+    { area: "Secretaría", email: "secretaria@ecuadoraquatics.com", icon: "fas fa-inbox" },
+    { area: "Trámites", email: "tramites@ecuadoraquatics.com", icon: "fas fa-folder-open" },
+  ],
   city: "Guayaquil, Ecuador",
   hours: "Lunes a viernes, 08:30 – 16:30",
   address:

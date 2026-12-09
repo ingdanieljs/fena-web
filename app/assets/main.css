@@ -1625,13 +1625,26 @@
   }
 }
 
+/* Con "reducir movimiento" activo en el sistema (macOS, iOS, Windows sin
+   efectos de animación, escritorio remoto) la cinta no corre: los logos se
+   muestran quietos, centrados y en varias filas si no caben. */
 @media (prefers-reduced-motion: reduce) {
   .home-partners__marquee {
-    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .home-partners__track {
+    width: auto;
+    justify-content: center;
     animation: none;
+  }
+
+  .home-partners__list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 24px;
   }
 
   .home-partners__list[aria-hidden] {
@@ -3190,7 +3203,8 @@ button.inst-team__card {
 .event-hub + .cta-one,
 .discipline-news--cream + .cta-one,
 .event-location + .cta-one,
-.contact-hub + .cta-one {
+.contact-hub + .cta-one,
+.contact-directory + .cta-one {
   background: linear-gradient(var(--eduvers-primary) calc(100% - 91px), transparent 0);
 }
 
@@ -4157,39 +4171,25 @@ a.athlete-profile__value:hover {
   }
 }
 
-/* Calendario (CalendarioList): tarjetas .course-list de la plantilla con los
-   eventos de data/events.js. Los filtros son botones con la casilla de la
-   plantilla; la casilla queda marcada mientras el filtro está activo. */
-.calendar-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 15px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
+/* Calendario (CalendarioList): sobre el fondo crema de .event-hub, el título
+   y debajo los chips de circuito (.faq-hub__filter, el activo en azul
+   marino); luego la grilla de EventCard (.home-modalidades__list). */
+.calendar-hub__head {
+  margin-bottom: 40px;
 }
 
-.calendar-filter:hover .course-grid__list-check,
-.calendar-filter.is-active .course-grid__list-check {
-  background-color: var(--eduvers-base);
+.calendar-hub__head .section-title {
+  margin-bottom: 24px;
 }
 
-.calendar-filter:hover .course-grid__list-check::before,
-.calendar-filter.is-active .course-grid__list-check::before {
-  opacity: 1;
+.calendar-hub__chips {
+  margin-bottom: 0;
 }
 
-.calendar-filter.is-active .course-grid__list-text {
-  font-weight: 600;
-  color: var(--eduvers-black);
-}
-
-.calendar-filter:focus-visible {
-  outline: 2px solid var(--eduvers-base);
-  outline-offset: 4px;
+.calendar-hub__chips .faq-hub__filter {
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
 }
 
 /* Barra inferior: conteo a la izquierda y páginas a la derecha, con los
@@ -4204,6 +4204,7 @@ a.athlete-profile__value:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
+  margin-top: 44px;
   padding-top: 24px;
   border-top: 1px dashed var(--eduvers-bdr-color);
 }
@@ -4252,67 +4253,6 @@ a.athlete-profile__value:hover {
 .calendar-pager__btn:focus-visible {
   outline: 2px solid var(--eduvers-base);
   outline-offset: 2px;
-}
-
-.calendar-reset {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--eduvers-base);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Proporción fija de la plantilla (320x260); la foto se recorta sin deformarse. */
-.course-list__img .calendar-card__img {
-  aspect-ratio: 320 / 260;
-  object-fit: cover;
-}
-
-/* Dato destacado (deportista o FENA): sin fotos de terceros, el avatar es
-   un círculo azul marino con el icono en amarillo. */
-.calendar-card__avatar {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--eduvers-base);
-  border-radius: 50%;
-  background-color: var(--eduvers-black);
-  font-size: 15px;
-  color: var(--fena-accent);
-}
-
-/* Fecha sobre la foto (mismo distintivo que .news-card__date) y "En vivo" en
-   la esquina opuesta; por encima del velo azul del hover de la plantilla. */
-.calendar-card__date,
-.calendar-card__live {
-  z-index: 2;
-}
-
-.calendar-card__date {
-  min-width: 66px;
-}
-
-.calendar-card__live {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-}
-
-.course-list__title.calendar-card__title {
-  margin-top: 0;
-}
-
-.calendar-card__text {
-  margin: 0;
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--eduvers-gray);
 }
 
 .calendar-empty {
@@ -4371,9 +4311,9 @@ a.athlete-profile__value:hover {
   width: 36px;
 }
 
-/* Disciplinas (DisciplinaEventos): tarjetas de las modalidades de la home
-   con la fecha (día blanco, mes amarillo) montada sobre la unión foto/azul,
-   en el lugar del icono. */
+/* Tarjeta de evento (EventCard, en Disciplinas y Calendario): la de las
+   modalidades de la home con la fecha (día blanco, mes amarillo) montada
+   sobre la unión foto/azul, en el lugar del icono. */
 .discipline-events__intro {
   max-width: 460px;
   margin: 0;
@@ -7317,7 +7257,7 @@ html:has(.record-history[open]) {
 
 .contact-cards__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;
@@ -7389,6 +7329,254 @@ html:has(.record-history[open]) {
 
 a.contact-cards__value:hover {
   color: var(--eduvers-base);
+}
+
+/* Contacto: directorio de correos por área (ContactoDirectorio), debajo del
+   formulario y el mapa, continuando su fondo crema. Mismo lenguaje que las
+   tarjetas de datos (icono amarillo en caja azul, línea roja que crece en el
+   hover) pero en filas compactas de dos columnas, con botón para copiar el
+   correo; el globo "Copiado" es la región aria-live. */
+.contact-directory {
+  padding: 0 0 90px;
+  background-color: var(--eduvers-primary);
+}
+
+.contact-hub:has(+ .contact-directory) {
+  padding-bottom: 70px;
+}
+
+.contact-directory__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: 36px;
+}
+
+.contact-directory__head .section-title {
+  margin-bottom: 0;
+}
+
+.contact-directory__intro {
+  max-width: 420px;
+  margin: 0;
+}
+
+.contact-directory__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-directory__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 18px 18px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+  box-shadow: 0 8px 24px rgba(var(--eduvers-black-rgb), .06);
+  transition: transform 400ms ease, box-shadow 400ms ease, border-color 400ms ease;
+}
+
+.contact-directory__item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 36px;
+  height: 3px;
+  border-radius: 8px 0 0;
+  background-color: var(--eduvers-base);
+  transition: width 400ms ease, border-radius 400ms ease;
+}
+
+.contact-directory__item:hover {
+  border-color: transparent;
+  box-shadow: 0 14px 34px rgba(var(--eduvers-black-rgb), .1);
+  transform: translateY(-3px);
+}
+
+.contact-directory__item:hover::before {
+  width: calc(100% + 2px);
+  border-radius: 8px 8px 0 0;
+}
+
+.contact-directory__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  font-size: 18px;
+  color: var(--fena-accent);
+}
+
+.contact-directory__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-directory__area {
+  margin: 0 0 2px;
+  font-family: var(--eduvers-font-two);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--eduvers-black);
+}
+
+.contact-directory__email {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--eduvers-gray);
+  overflow-wrap: anywhere;
+  transition: color 300ms ease;
+}
+
+.contact-directory__email:hover {
+  color: var(--eduvers-base);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-directory__copy {
+  position: relative;
+  flex: none;
+}
+
+.contact-directory__copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: var(--eduvers-primary);
+  font-size: 15px;
+  color: var(--eduvers-black);
+  cursor: pointer;
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+
+.contact-directory__copy-btn:hover,
+.contact-directory__copy-btn[data-copied] {
+  border-color: var(--eduvers-black);
+  background-color: var(--eduvers-black);
+  color: var(--fena-accent);
+}
+
+.contact-directory__copy-btn[data-failed] {
+  border-color: var(--eduvers-base);
+  background-color: var(--eduvers-base);
+  color: var(--eduvers-white);
+}
+
+.contact-directory__copy-btn:focus-visible {
+  outline: 3px solid var(--eduvers-black);
+  outline-offset: 2px;
+}
+
+/* Se oculta con opacity (no display/visibility) para que el lector de
+   pantalla anuncie el texto del globo. */
+.contact-directory__tip {
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% + 10px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--eduvers-black);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--eduvers-white);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.contact-directory__tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--eduvers-black);
+}
+
+.contact-directory__copy-btn[data-copied] + .contact-directory__tip,
+.contact-directory__copy-btn[data-failed] + .contact-directory__tip {
+  opacity: 1;
+  transform: translate(50%, 0);
+}
+
+@media (max-width: 991px) {
+  .contact-directory {
+    padding-bottom: 70px;
+  }
+
+  .contact-hub:has(+ .contact-directory) {
+    padding-bottom: 50px;
+  }
+
+  .contact-directory__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-directory__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575px) {
+  .contact-directory__item {
+    gap: 14px;
+    padding: 16px 14px;
+  }
+
+  .contact-directory__icon {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .contact-directory__email {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-directory__item,
+  .contact-directory__item::before,
+  .contact-directory__tip {
+    transition: opacity 200ms ease;
+  }
+
+  .contact-directory__tip,
+  .contact-directory__copy-btn[data-copied] + .contact-directory__tip,
+  .contact-directory__copy-btn[data-failed] + .contact-directory__tip {
+    transform: translate(50%, 0);
+  }
+
+  .contact-directory__item:hover {
+    transform: none;
+  }
 }
 
 .contact-hub {
@@ -7516,9 +7704,9 @@ a.contact-cards__value:hover {
   outline-offset: 3px;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 767px) {
   .contact-cards__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 

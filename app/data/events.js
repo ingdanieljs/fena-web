@@ -6,8 +6,9 @@
 // public/docs/convocatorias son provisionales: reemplazar por los oficiales.
 // results: slug de data/resultados.js; el detalle enlaza a /resultados/<slug>
 // y el lateral oculta el botón "Inscribirme".
-// highlight: dato destacado de la tarjeta del calendario (deportista o FENA,
-// con su cifra: récords, clubes).
+// circuit: slug de `circuits` (abajo); define el chip del calendario donde
+// aparece. Sin circuit, el evento solo sale en "Calendario completo".
+// highlight: dato destacado (deportista o FENA, con su cifra: récords, clubes).
 // detail: contenido del detalle (textos de demostración, reemplazar por los oficiales).
 const events = [
   {
@@ -21,6 +22,7 @@ const events = [
     city: "Guayaquil",
     category: "Nacional",
     discipline: "Natación",
+    circuit: "nacional",
     convocatoria: "/docs/convocatorias/campeonato-nacional-interclubes.pdf",
     highlight: { name: "David Farinango", value: "12+", label: "Récords", icon: "fas fa-medal" },
     detail: {
@@ -49,6 +51,7 @@ const events = [
     city: "Salinas",
     category: "Internacional",
     discipline: "Aguas Abiertas",
+    circuit: "aguas-abiertas",
     convocatoria: "/docs/convocatorias/copa-pacifico-aguas-abiertas-10k.pdf",
     highlight: { name: "Samantha Arévalo", value: "20+", label: "Récords", icon: "fas fa-medal" },
     live: true,
@@ -105,6 +108,7 @@ const events = [
     city: "Quito",
     category: "Nacional",
     discipline: "Natación",
+    circuit: "nacional",
     results: "v-copa-delfines-swim-club-2026",
     highlight: { name: "FENA", value: "32", label: "Clubes", icon: "fas fa-users" },
     detail: {
@@ -130,6 +134,7 @@ const events = [
     city: "Cuenca",
     category: "Nacional",
     discipline: "Masters",
+    circuit: "master",
     convocatoria: "/docs/convocatorias/campeonato-nacional-masters-50m.pdf",
     highlight: { name: "FENA", value: "20+", label: "Clubes", icon: "fas fa-users" },
     detail: {
@@ -184,6 +189,7 @@ const events = [
     city: "Ambato",
     category: "Festival",
     discipline: "Natación",
+    circuit: "fenita",
     convocatoria: "/docs/convocatorias/festival-fenita-swimming-fest.pdf",
     highlight: { name: "FENA", value: "20+", label: "Clubes", icon: "fas fa-users" },
     detail: {
@@ -199,6 +205,16 @@ const events = [
       ],
     },
   },
+];
+
+// Chips del calendario (/calendario?circuito=<slug>), en este orden después
+// de "Calendario completo". Un circuito sin eventos muestra un aviso.
+export const circuits = [
+  { slug: "nacional", label: "Circuito Nacional", icon: "fas fa-swimmer" },
+  { slug: "aguas-abiertas", label: "Circuito Aguas Abiertas", icon: "fas fa-water" },
+  { slug: "futuras-promesas", label: "Futuras Promesas", icon: "fas fa-seedling" },
+  { slug: "fenita", label: "Fenita Swimming Fest", icon: "fas fa-child" },
+  { slug: "master", label: "Master", icon: "fas fa-medal" },
 ];
 
 export default events;

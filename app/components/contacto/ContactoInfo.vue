@@ -3,7 +3,6 @@ import infoContact from "~/constants/infoContact.js";
 
 const items = [
   { icon: "fas fa-phone", label: "Llámanos", value: infoContact.phone.label, href: infoContact.phone.url },
-  { icon: "fas fa-envelope", label: "Escríbenos", value: infoContact.email.label, href: infoContact.email.url },
   { icon: "fas fa-map-marker-alt", label: "Nuestra oficina", value: "Plazoleta Olímpica, Edificio de Federaciones, Guayaquil" },
   { icon: "fas fa-clock", label: "Horario de atención", value: infoContact.hours },
 ];

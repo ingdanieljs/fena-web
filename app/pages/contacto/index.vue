@@ -7,6 +7,7 @@ import { contacto as highlights } from "~/constants/highlights.js";
     <PageHeader title="Contacto" />
     <ContactoInfo />
     <ContactoForm />
+    <ContactoDirectorio />
     <CtaHighlights :items="highlights" />
   </div>
 </template>
