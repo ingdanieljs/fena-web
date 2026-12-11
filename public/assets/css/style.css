@@ -24320,7 +24320,7 @@ Product Description
   min-height: 420px;
   max-height: 600px;
   overflow: hidden;
-  background: var(--eduvers-black);
+  background: var(--eduvers-white);
 }
 
 .video-banner__media,
@@ -24342,6 +24342,20 @@ Product Description
   border: 0;
   object-fit: cover;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* Sin póster: mientras carga se ve el blanco con el degradado y el video
+   aparece con un fundido al tener su primer cuadro (HomeBanner). */
+.video-banner__media video.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-banner__media video {
+    transition: none;
+  }
 }
 
 .video-banner__overlay {

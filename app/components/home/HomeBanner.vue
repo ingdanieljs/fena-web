@@ -1,7 +1,22 @@
+<script setup>
+// Mientras el video carga se ve el fondo blanco con el degradado azul
+// (.video-banner__overlay); con el primer cuadro listo (loadeddata) el video
+// aparece con un fundido. El video puede cargar antes de que Vue hidrate la
+// página: por eso también se revisa readyState al montar.
+const video = ref(null);
+const ready = ref(false);
+const show = () => (ready.value = true);
+onMounted(() => {
+  if (video.value?.readyState >= 2) show();
+});
+</script>
+
 <template>
   <section id="home" class="main-slider-two video-banner" aria-label="Federación Ecuatoriana de Natación">
       <div class="video-banner__media" aria-hidden="true">
-          <video autoplay muted loop playsinline poster="/assets/images/backgrounds/slider-2-1.jpg">
+          <video
+            ref="video" :class="{ 'is-ready': ready }" autoplay muted loop playsinline preload="auto"
+            @loadeddata="show">
               <source src="/assets/videos/banner.webm" type="video/webm">
           </video>
       </div>
