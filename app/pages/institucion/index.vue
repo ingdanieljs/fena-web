@@ -15,6 +15,7 @@ import { directiva, equipo } from "~/data/institucion.js";
     </TeamSection>
     <TeamSection id="equipo" :people="equipo" variant="roster" label="Equipo FENA" />
     <InstitucionHistoria />
+    <InstitucionDocumentos />
     <!-- Testimonios ("La voz de nuestros clubes") quitados; HomeTestimonials sigue
          en app/components/home. -->
     <!-- Ocultas por ahora; los componentes siguen en app/components/institucion:

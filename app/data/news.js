@@ -8,8 +8,28 @@
 // Las de Natación y Aguas Abiertas resumen noticias reales del sitio anterior
 // (fena-ecuador.org); las demás son de demostración.
 // body: bloques del detalle → p (párrafo), h (subtítulo), quote (cita),
-// images (dos fotos) y points (lista con iconos).
+// images (dos fotos), points (lista con iconos) y file (documento PDF con
+// botones para verlo y descargarlo: title, text, href).
 const news = [
+  {
+    slug: "convocatoria-segunda-asamblea-general-ordinaria-2026",
+    published: "2026-12-11",
+    title: "Convocatoria a la Segunda Asamblea General Ordinaria 2026",
+    excerpt: "La federación convoca a los clubes afiliados a la Asamblea General Ordinaria del 22 de diciembre en Cuenca.",
+    image: "/assets/images/img_bank/img_11.webp",
+    position: "center 30%",
+    day: "11",
+    month: "Dic",
+    date: "11 de diciembre de 2026",
+    author: "Comunicación FENA",
+    readTime: "2 min de lectura",
+    category: "Institucional",
+    body: [
+      { type: "p", text: "La Federación Ecuatoriana de Natación convoca a los presidentes de los clubes especializados de alto rendimiento y formativos legalmente afiliados a la Segunda Asamblea General Ordinaria 2026, que se realizará el martes 22 de diciembre a las 15h30 en Cuenca, en modalidad mixta (presencial y telemática)." },
+      { type: "p", text: "La convocatoria oficial detalla el orden del día y el procedimiento para participar de forma telemática. Los documentos de las asambleas quedan publicados en la sección Asambleas y documentos de la página de Institución." },
+      { type: "file", title: "Convocatoria oficial", text: "Orden del día y modalidad de participación de la Asamblea General Ordinaria.", href: "/docs/institucional/asambleas/2026-12-22-convocatoria-asamblea-general-ordinaria.pdf" },
+    ],
+  },
   {
     slug: "ecuador-suma-medallas-en-aguas-abiertas",
     published: "2026-06-18",

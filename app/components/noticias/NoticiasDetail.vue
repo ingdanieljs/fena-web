@@ -64,6 +64,19 @@ const share = computed(() => {
                     {{ item.text }}
                   </li>
                 </ul>
+                <div v-else-if="block.type === 'file'" class="event-doc news-detail__file">
+                  <span class="event-doc__icon" aria-hidden="true"><span class="fas fa-file-pdf"></span></span>
+                  <div class="event-doc__body">
+                    <h3 class="event-doc__title">{{ block.title }}</h3>
+                    <p v-if="block.text" class="event-doc__text">{{ block.text }}</p>
+                  </div>
+                  <div class="event-doc__actions">
+                    <a :href="block.href" target="_blank" rel="noopener" class="thm-btn">
+                      Ver PDF<span class="fas fa-external-link-alt" aria-hidden="true"></span>
+                      <span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+                    </a>
+                  </div>
+                </div>
               </template>
             </div>
 

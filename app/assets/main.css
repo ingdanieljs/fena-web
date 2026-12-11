@@ -2798,6 +2798,339 @@ button.inst-team__card {
   }
 }
 
+/* Institución · Asambleas y documentos (InstitucionDocumentos): los
+   documentos más recientes en filas (.doc-list) y el botón al listado. */
+.inst-docs {
+  padding: 90px 0 100px;
+}
+
+.inst-docs .section-title {
+  margin-bottom: 14px;
+}
+
+.inst-docs__intro {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+/* Con .inst-docs delante para ganarle al margin: 0 de .doc-list. */
+.inst-docs .inst-docs__list {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.inst-docs__cta {
+  margin-top: 36px;
+  text-align: center;
+}
+
+@media (max-width: 991px) {
+  .inst-docs {
+    padding: 70px 0 80px;
+  }
+}
+
+/* Fila de documento (InstitucionDocumentoItem): icono PDF en la caja azul,
+   título, descripción y fecha; toda la fila enlaza a la vista del
+   documento. Borde cerrado parejo; en hover, línea roja a la izquierda
+   (sombra interior, sin cambiar el borde) y el título en rojo. */
+.doc-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px 26px;
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+  color: var(--eduvers-gray);
+  transition: box-shadow 300ms ease;
+}
+
+.doc-row:hover,
+.doc-row:focus-visible {
+  color: var(--eduvers-gray);
+  box-shadow: inset 4px 0 0 var(--eduvers-base), 0 10px 30px rgba(var(--eduvers-black-rgb), .08);
+}
+
+.doc-row__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  font-size: 24px;
+  color: var(--fena-accent);
+}
+
+.doc-row__body {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-row__date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.doc-row__date .fas {
+  font-size: 12px;
+  color: var(--eduvers-base);
+}
+
+.doc-row__title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--eduvers-black);
+  transition: color 300ms ease;
+}
+
+.doc-row:hover .doc-row__title {
+  color: var(--eduvers-base);
+}
+
+.doc-row__summary {
+  display: block;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .doc-row {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .doc-row__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .doc-row__title {
+    font-size: 18px;
+  }
+}
+
+/* Listado de documentos (/institucion/documentos, InstitucionDocumentosList):
+   la base es .directory (directorio de clubes) con los filtros de récords:
+   buscador, tipo, año y el contador. */
+.doc-hub .doc-list {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.doc-hub__filters {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto;
+  max-width: 980px;
+  margin: 0 auto 30px;
+}
+
+.doc-hub .directory__empty {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.doc-hub__empty-text {
+  margin: 0 0 18px;
+}
+
+.doc-hub__empty-text:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .doc-hub__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc-hub__filters .records__field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .doc-hub__filters .directory__count {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .doc-hub__filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Vista de un documento (/institucion/documentos/<slug>,
+   InstitucionDocumentoDetail): visor del PDF a la izquierda y, a la
+   derecha, la caja azul con los datos y botones (la de eventos), otros
+   documentos y el regreso al listado. En celular el visor se oculta. */
+.doc-detail__title {
+  font-size: 34px;
+}
+
+.doc-detail__summary {
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.doc-detail__viewer {
+  overflow: hidden;
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: #525659;
+}
+
+.doc-detail__viewer iframe {
+  display: block;
+  width: 100%;
+  height: min(85vh, 1100px);
+  border: 0;
+}
+
+.doc-detail__mobile-note {
+  display: none;
+}
+
+.doc-detail__info {
+  position: static;
+}
+
+.doc-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.doc-detail__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--eduvers-white);
+}
+
+.doc-detail__download:hover {
+  color: var(--fena-accent);
+}
+
+.doc-detail__others {
+  margin-top: 24px;
+  padding: 26px 28px;
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: var(--eduvers-primary);
+}
+
+.doc-detail__others-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--eduvers-black);
+}
+
+.doc-detail__others ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-detail__others li + li {
+  border-top: 1px solid var(--eduvers-bdr-color);
+}
+
+.doc-detail__others a {
+  display: block;
+  padding: 12px 0;
+}
+
+.doc-detail__others-meta {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--eduvers-base);
+}
+
+.doc-detail__others-name {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--eduvers-black);
+  transition: color 300ms ease;
+}
+
+.doc-detail__others a:hover .doc-detail__others-name {
+  color: var(--eduvers-base);
+}
+
+.doc-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-weight: 600;
+  color: var(--eduvers-black);
+}
+
+.doc-detail__back:hover {
+  color: var(--eduvers-base);
+}
+
+@media (max-width: 991px) {
+  .doc-detail__info {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .doc-detail__title {
+    font-size: 28px;
+  }
+
+  .doc-detail__viewer {
+    display: none;
+  }
+
+  .doc-detail__mobile-note {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 8px;
+    background-color: var(--eduvers-primary);
+    font-size: 15px;
+  }
+
+  .doc-detail__mobile-note .fas {
+    margin-top: 4px;
+    color: var(--eduvers-base);
+  }
+}
+
 /* Historia · Fundación (HistoriaFundacion): foto con el año en caja azul
    marino montada en la esquina, relato y ficha con iconos en cajas azules. */
 .story-founding {
