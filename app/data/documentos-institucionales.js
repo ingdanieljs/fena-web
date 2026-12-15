@@ -12,7 +12,7 @@ const documentos = [
   {
     slug: "convocatoria-segunda-asamblea-general-ordinaria-2026",
     type: "Convocatoria",
-    title: "Convocatoria a la Segunda Asamblea General Ordinaria 2026",
+    title: "Segunda Asamblea ordinaria 2026",
     summary: "Orden del día y modalidad de participación de la Asamblea General Ordinaria del 22 de diciembre de 2026 en Cuenca.",
     published: "2026-12-11",
     date: "22 de diciembre de 2026",

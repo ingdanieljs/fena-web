@@ -2,19 +2,10 @@ import featuredLanding from "~/constants/featuredLanding.js";
 import { modalidades } from "~/data/home.js";
 
 // disabled: el ítem se muestra atenuado, con "Próximamente" y sin enlace.
-// exact: activo solo en su ruta exacta, no en las subpáginas.
 // href: enlace externo (se abre en otra pestaña), en lugar de una ruta interna (to).
 
 const menuItems = [
-  {
-    label: "Institución",
-    to: "/institucion",
-    children: [
-      { label: "Institución", to: "/institucion", exact: true },
-      { label: "Historia", to: "/institucion/historia" },
-      { label: "Asambleas y documentos", to: "/institucion/documentos" },
-    ],
-  },
+  { label: "Institución", to: "/institucion" },
   {
     label: "Federación",
     children: [
