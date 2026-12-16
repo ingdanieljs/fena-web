@@ -7043,7 +7043,7 @@ html:has(.record-history[open]) {
 .event-detail__info-list {
   display: grid;
   gap: 16px;
-  margin: 0 0 26px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

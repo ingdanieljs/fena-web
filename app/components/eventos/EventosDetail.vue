@@ -110,8 +110,6 @@ const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
                 </div>
               </li>
             </ul>
-            <!-- Con resultados el evento ya terminó: sin botón (los resultados van en su tarjeta). -->
-            <NuxtLink v-if="!event.results" to="/contacto" class="thm-btn">Inscribirme<span class="far fa-chevron-right"></span></NuxtLink>
           </aside>
         </div>
       </div>
