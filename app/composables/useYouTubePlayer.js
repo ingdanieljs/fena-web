@@ -15,12 +15,22 @@ const loadApi = () => {
   return apiPromise;
 };
 
+// Pantalla completa: se agranda el contenedor del iframe (el padre de
+// container), no el iframe, para que los botones propios sigan visibles.
+// En iPhone Safari no hay pantalla completa de elementos (fullscreenEnabled
+// es false) y el botón no se muestra.
 export const useYouTubePlayer = (container, { videoId, title }) => {
   const muted = ref(true);
   const paused = ref(false);
+  const canFullscreen = ref(false);
+  const fullscreen = ref(false);
   let player;
   let observer;
   const element = () => [container.value].flat()[0];
+  const box = () => element()?.parentElement;
+  const syncFullscreen = () => {
+    fullscreen.value = Boolean(box()) && document.fullscreenElement === box();
+  };
 
   const create = async () => {
     const YT = await loadApi();
@@ -72,8 +82,15 @@ export const useYouTubePlayer = (container, { videoId, title }) => {
     else player.pauseVideo();
   };
 
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else box()?.requestFullscreen().catch(() => {});
+  };
+
   onMounted(() => {
     if (!element()) return;
+    canFullscreen.value = document.fullscreenEnabled;
+    document.addEventListener("fullscreenchange", syncFullscreen);
     observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -86,9 +103,10 @@ export const useYouTubePlayer = (container, { videoId, title }) => {
   });
 
   onBeforeUnmount(() => {
+    document.removeEventListener("fullscreenchange", syncFullscreen);
     observer?.disconnect();
     player?.destroy?.();
   });
 
-  return { muted, paused, toggleSound, togglePlay };
+  return { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen };
 };

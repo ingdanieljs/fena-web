@@ -21,7 +21,7 @@ const info = computed(() => [
 ].filter(Boolean));
 
 const playerBox = ref(null);
-const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
+const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
   videoId: () => props.event.stream,
   title: () => `Transmisión en vivo: ${props.event.title}`,
 });
@@ -43,6 +43,11 @@ const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
               type="button" class="home-events__player-btn"
               :aria-label="muted ? 'Activar sonido' : 'Silenciar'" @click="toggleSound">
               <span :class="['fas', muted ? 'fa-volume-mute' : 'fa-volume-up']" aria-hidden="true"></span>
+            </button>
+            <button
+              v-if="canFullscreen" type="button" class="home-events__player-btn"
+              :aria-label="fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'" @click="toggleFullscreen">
+              <span :class="['fas', fullscreen ? 'fa-compress' : 'fa-expand']" aria-hidden="true"></span>
             </button>
           </div>
         </div>

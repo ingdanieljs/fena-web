@@ -792,6 +792,19 @@
   pointer-events: none;
 }
 
+/* En pantalla completa ocupa toda la pantalla (sin la proporción ni el
+   alto de la tarjeta) y los botones se separan más del borde. */
+.home-events__player:fullscreen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.home-events__player:fullscreen .home-events__player-controls {
+  right: 24px;
+  bottom: 24px;
+}
+
 .home-events__player-controls {
   position: absolute;
   right: 14px;

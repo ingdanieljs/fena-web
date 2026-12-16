@@ -11,7 +11,7 @@ const ordered = computed(() => {
 // Directo de YouTube en la tarjeta grande (solo si el evento tiene stream).
 const streamEvent = computed(() => (ordered.value[0].stream ? ordered.value[0] : null));
 const playerBox = ref(null);
-const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
+const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
   videoId: () => streamEvent.value?.stream,
   title: () => `Transmisión en vivo: ${streamEvent.value?.title}`,
 });
@@ -48,6 +48,15 @@ const { muted, paused, toggleSound, togglePlay } = useYouTubePlayer(playerBox, {
                   @click="toggleSound"
                 >
                   <span :class="['fas', muted ? 'fa-volume-mute' : 'fa-volume-up']" aria-hidden="true"></span>
+                </button>
+                <button
+                  v-if="canFullscreen"
+                  type="button"
+                  class="home-events__player-btn"
+                  :aria-label="fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'"
+                  @click="toggleFullscreen"
+                >
+                  <span :class="['fas', fullscreen ? 'fa-compress' : 'fa-expand']" aria-hidden="true"></span>
                 </button>
               </div>
             </div>
