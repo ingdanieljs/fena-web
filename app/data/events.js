@@ -28,6 +28,7 @@ const events = [
     discipline: "Natación",
     circuit: "nacional",
     convocatoria: "/docs/convocatorias/xvi-campeonato-nacional-interclubes-diana-quintana-noboa.pdf",
+    results: "xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026",
     detail: {
       description: "El Club Deportivo Diana Quintana, con el aval de la FENA, organiza el XVI Campeonato Nacional Interclubes Diana Quintana Noboa en piscina de 50 m, del 15 al 19 de diciembre. Los tiempos de este certamen se consideran para conformar las selecciones nacionales de los eventos internacionales 2027.",
       fee: "$35.00 por nadador · $6.00 por relevo",
@@ -57,6 +58,7 @@ const events = [
     discipline: "Natación",
     circuit: "futuras-promesas",
     convocatoria: "/docs/convocatorias/xvi-campeonato-nacional-interclubes-diana-quintana-noboa.pdf",
+    results: "circuito-futuras-promesas-parada-final-2026",
     detail: {
       description: "Última parada del Circuito Futuras Promesas 2026, que se nada junto al XVI Campeonato Nacional Interclubes Diana Quintana Noboa en la piscina de 50 m del Club Deportivo Diana Quintana. Cuatro jornadas, del martes 15 al viernes 18 de diciembre, que cierran la clasificación final del circuito.",
       fee: "$35.00 por nadador · $6.00 por relevo",

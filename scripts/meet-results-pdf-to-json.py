@@ -133,7 +133,7 @@ def parse_session(path, session_id, report):
                 stream.append(((number, col), line))
 
     info = {"id": session_id}
-    match = re.search(r"Results\s*-\s*(.+?)\s*-\s*(\w+)\s+(\d{1,2})\s+DE\s+(\w+)\s+(\d{4})", header or "", re.I)
+    match = re.search(r"Results\s*-\s*(.+?)\s*-\s*(\w+)\s+(\d{1,2})\s+(?:DE\s+)?(\w+)\s+(\d{4})", header or "", re.I)
     if match:
         label, weekday, day, month, year = match.groups()
         info["label"] = label.capitalize()
@@ -200,7 +200,7 @@ def parse_session(path, session_id, report):
                 report.append(f"{path}: estilo desconocido '{stroke}'")
             current = {
                 "_id": ident, "number": int(number), "session": session_id,
-                "gender": GENDERS[gender], "ageGroup": group.replace("& Over", "y más").replace("&O", "y más"),
+                "gender": GENDERS[gender], "ageGroup": group.replace("& Over", "y más").replace("&O", "y más").replace(" Year Olds", ""),
                 "distance": int(distance), "stroke": STROKES.get(stroke, stroke),
                 "relay": "Relay" in stroke, "course": "25m" if course == "SC" else "50m", "results": [],
             }
@@ -208,6 +208,8 @@ def parse_session(path, session_id, report):
             continue
         if tokens[0] in {"Name", "Team"}:
             continue
+        if tokens[0] == "RNC:":
+            continue  # récord nacional de la categoría, de referencia bajo el título de la prueba
         if current is None:
             report.append(f"{path}: línea fuera de prueba: {text!r}")
             continue
