@@ -60,7 +60,7 @@ const events = [
     convocatoria: "/docs/convocatorias/xvi-campeonato-nacional-interclubes-diana-quintana-noboa.pdf",
     results: "circuito-futuras-promesas-parada-final-2026",
     live: true,
-    stream: "7Lj4fY3j8BI",
+    stream: "YTV1BDD3Mew",
     detail: {
       description: "Última parada del Circuito Futuras Promesas 2026, que se nada junto al XVI Campeonato Nacional Interclubes Diana Quintana Noboa en la piscina de 50 m del Club Deportivo Diana Quintana. Cuatro jornadas, del martes 15 al viernes 18 de diciembre, que cierran la clasificación final del circuito.",
       fee: "$35.00 por nadador · $6.00 por relevo",
