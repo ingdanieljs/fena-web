@@ -64,8 +64,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
           v-else :src="event.image" alt="" width="1024" height="683" class="event-detail__img"
           :style="event.position ? { objectPosition: event.position } : null">
         <p class="news-card__date event-detail__date">
-          <span class="news-card__day">{{ event.day }}</span>
-          <span class="news-card__month">{{ event.month }}</span>
+          <EventDate :event="event" />
         </p>
         <button
           v-if="event.stream && !showVideo" type="button"

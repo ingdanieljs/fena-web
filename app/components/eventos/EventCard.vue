@@ -18,8 +18,7 @@ defineProps({
     </div>
     <div class="home-modalidades__body">
       <p class="discipline-events__date">
-        <span class="news-card__day">{{ event.day }}</span>
-        <span class="news-card__month">{{ event.month }}</span>
+        <EventDate :event="event" />
       </p>
       <p class="discipline-events__category">{{ event.category }}</p>
       <h3 class="home-modalidades__title">{{ event.title }}</h3>

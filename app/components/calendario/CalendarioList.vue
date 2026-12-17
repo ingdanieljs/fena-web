@@ -9,17 +9,14 @@ import events, { circuits } from "~/data/events.js";
 // antiguo. Las tarjetas se van sumando con scroll infinito (STEP por tanda)
 // y abajo va el conteo.
 const STEP = 9;
-const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-const sortKey = (event) => `${event.date.slice(-4)}-${String(MONTHS.indexOf(event.month) + 1).padStart(2, "0")}-${event.day.padStart(2, "0")}`;
-const items = [...events].sort((a, b) => Number(!!b.live) - Number(!!a.live) || sortKey(b).localeCompare(sortKey(a)));
+const items = [...events].sort((a, b) => Number(!!b.live) - Number(!!a.live) || b.start.localeCompare(a.start));
 
 const route = useRoute();
 
 // Años: los que tienen eventos más el actual, del más nuevo al más antiguo.
 // El año actual sale del servidor (useState) para que coincida al hidratar.
 const currentYear = useState("calendar-year", () => new Date().getFullYear());
-const yearOf = (event) => Number(event.date.slice(-4));
-const years = computed(() => [...new Set([currentYear.value, ...items.map(yearOf)])].sort((a, b) => b - a));
+const years = computed(() => [...new Set([currentYear.value, ...items.map(eventYear)])].sort((a, b) => b - a));
 const year = computed(() => {
   const asked = Number(route.query.anio);
   return years.value.includes(asked) ? asked : currentYear.value;
@@ -30,7 +27,7 @@ const link = ({ anio = year.value, circuito = active.value?.slug } = {}) => ({
   query: { ...(anio !== currentYear.value && { anio }), ...(circuito && { circuito }) },
 });
 
-const ofYear = computed(() => items.filter((event) => yearOf(event) === year.value));
+const ofYear = computed(() => items.filter((event) => eventYear(event) === year.value));
 const active = computed(() => circuits.find((circuit) => circuit.slug === route.query.circuito) ?? null);
 const countOf = (slug) => ofYear.value.filter((event) => event.circuit === slug).length;
 const filtered = computed(() => (active.value ? ofYear.value.filter((event) => event.circuit === active.value.slug) : ofYear.value));

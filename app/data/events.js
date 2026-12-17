@@ -6,6 +6,11 @@
 // termina se quita live y se deja stream: el evento lleva la marca
 // "Retransmisión", conserva su foto y en el detalle el botón "Ver
 // retransmisión" la cambia por el video.
+// start / end: desde y hasta (AAAA-MM-DD). end solo en los de varios días.
+// Ordenan el calendario, dan el año del filtro y el recuadro de fecha:
+// antes del evento marca el inicio, mientras dura el día en curso y al
+// terminar se queda en el último día.
+// date: la fecha en texto que se lee en el detalle ("15 al 18 de diciembre, 2026").
 // position: encuadre de la foto en las tarjetas (object-position).
 // convocatoria: PDF oficial descargable en public/docs/convocatorias.
 // results: slug de data/resultados.js; el detalle enlaza a /resultados/<slug>.
@@ -23,8 +28,8 @@ const events = [
     summary: "Samborondón · Dic 2026 · Nacional",
     image: "/assets/images/img_bank/img_32.webp",
     position: "center 40%",
-    day: "15",
-    month: "Dic",
+    start: "2026-12-15",
+    end: "2026-12-19",
     date: "15 al 19 de diciembre, 2026",
     city: "Samborondón",
     category: "Nacional",
@@ -53,8 +58,8 @@ const events = [
     summary: "Samborondón · Dic 2026 · Nacional",
     image: "/assets/images/img_bank/img_48.webp",
     position: "center 30%",
-    day: "15",
-    month: "Dic",
+    start: "2026-12-15",
+    end: "2026-12-18",
     date: "15 al 18 de diciembre, 2026",
     city: "Samborondón",
     category: "Nacional",
@@ -85,8 +90,8 @@ const events = [
     summary: "Cuenca · Ago 2026 · Nacional",
     image: "/assets/images/img_bank/img_30.webp",
     position: "center 30%",
-    day: "05",
-    month: "Ago",
+    start: "2026-08-05",
+    end: "2026-08-07",
     date: "5, 6 y 7 de agosto, 2026",
     city: "Cuenca",
     category: "Nacional",
@@ -114,8 +119,8 @@ const events = [
     summary: "Quito · Jun 2026 · Nacional",
     image: "/assets/images/img_bank/img_39.webp",
     position: "center 30%",
-    day: "04",
-    month: "Jun",
+    start: "2026-06-04",
+    end: "2026-06-06",
     date: "4, 5 y 6 de junio, 2026",
     city: "Quito",
     category: "Nacional",
@@ -142,8 +147,7 @@ const events = [
     title: "V Copa Delfines Swim Club",
     summary: "Quito · May 2026 · Nacional",
     image: "/assets/images/img_bank/img_14.webp",
-    day: "27",
-    month: "May",
+    start: "2026-05-27",
     date: "27 de mayo, 2026",
     city: "Quito",
     category: "Nacional",
@@ -169,8 +173,8 @@ const events = [
     summary: "Samborondón · Abr 2026 · Nacional",
     image: "/assets/images/img_bank/img_31.webp",
     position: "center 30%",
-    day: "25",
-    month: "Abr",
+    start: "2026-04-25",
+    end: "2026-04-26",
     date: "25 y 26 de abril, 2026",
     city: "Samborondón",
     category: "Nacional",
@@ -198,8 +202,8 @@ const events = [
     summary: "Quito · Feb 2026 · Nacional",
     image: "/assets/images/img_bank/img_40.webp",
     position: "center 40%",
-    day: "12",
-    month: "Feb",
+    start: "2026-02-12",
+    end: "2026-02-13",
     date: "12 y 13 de febrero, 2026",
     city: "Quito",
     category: "Nacional",

@@ -72,8 +72,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
           <NuxtLink v-else :to="`/eventos/${event.slug}`" class="home-events__card">
             <img :src="event.image" alt="" width="1024" height="683" loading="lazy" class="home-events__img">
             <p class="home-events__date">
-              <span class="home-events__day">{{ event.day }}</span>
-              <span class="home-events__month">{{ event.month }}</span>
+              <EventDate :event="event" prefix="home-events" />
             </p>
             <EventBadge :event="event" corner />
             <div class="home-events__content">
