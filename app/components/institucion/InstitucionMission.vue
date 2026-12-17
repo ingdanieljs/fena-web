@@ -8,12 +8,12 @@
                           <div class="about-two__img">
                               <img src="/assets/images/resources/about-two-img-1.jpg" alt="">
                               <div class="about-two__video-link">
-                                  <a href="https://www.youtube.com/watch?v=Get7rqXYrbQ" class="video-popup">
+                                  <VideoPopup href="https://www.youtube.com/watch?v=Get7rqXYrbQ">
                                       <div class="about-two__video-icon">
-                                          <span class="fa fa-play"></span>
+                                          <span class="fa fa-play" aria-hidden="true"></span>
                                           <i class="ripple"></i>
                                       </div>
-                                  </a>
+                                  </VideoPopup>
                               </div>
                               <div class="about-two__award-box">
                                   <div class="about-two__award-icon">

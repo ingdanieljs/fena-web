@@ -10,12 +10,12 @@
           <div class="about-two__img">
               <img src="/assets/images/img_bank/santiago.webp" alt="" width="768" height="1024">
               <div class="about-two__video-link">
-                  <a href="https://www.youtube.com/watch?v=Get7rqXYrbQ" class="video-popup" aria-label="Ver video de la federación">
+                  <VideoPopup href="https://www.youtube.com/watch?v=Get7rqXYrbQ" label="Ver video de la federación">
                       <div class="about-two__video-icon">
                           <span class="fas fa-play" aria-hidden="true"></span>
                           <i class="ripple"></i>
                       </div>
-                  </a>
+                  </VideoPopup>
               </div>
               <div class="about-two__award-box">
                   <div class="about-two__award-icon">

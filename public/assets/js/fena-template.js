@@ -2,7 +2,7 @@
  * FENA - JS de la plantilla adaptado a Nuxt (solo lo que usan las páginas).
  * initGlobal(): una sola vez (refresco de la animación de títulos).
  * initPage():   en cada navegación, sobre el DOM de la página actual
- *               (WOW, video emergente y animación de títulos).
+ *               (WOW y animación de títulos).
  * Lo llama app/plugins/template.client.js
  */
 (function ($) {
@@ -94,17 +94,6 @@
       } else {
         wowInstance.sync();
       }
-    }
-
-    if ($(".video-popup").length) {
-      $(".video-popup").magnificPopup({
-        type: "iframe",
-        mainClass: "mfp-fade",
-        removalDelay: 160,
-        preloader: true,
-
-        fixedContentPos: false
-      });
     }
 
     title_animation();

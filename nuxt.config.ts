@@ -7,7 +7,6 @@ const css = [
   "swiper.min.css",
   "font-awesome-all.css",
   "jarallax.css",
-  "jquery.magnific-popup.css",
   "odometer.min.css",
   "flaticon.css",
   "owl.carousel.min.css",
@@ -21,12 +20,11 @@ const css = [
   "denuncias.css",
 ];
 
-// Solo los scripts de la plantilla que usa fena-template.js (WOW, video
-// emergente y animación de títulos). Se cargan al final del body
+// Solo los scripts de la plantilla que usa fena-template.js (WOW y animación
+// de títulos). Se cargan al final del body
 // sin defer para que window.FenaTemplate exista antes de que Nuxt hidrate la app.
 const js = [
   "jquery-latest.js",
-  "jquery.magnific-popup.min.js",
   "wow.js",
   "gsap/gsap.js",
   "gsap/ScrollTrigger.js",

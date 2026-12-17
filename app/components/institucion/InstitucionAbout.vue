@@ -55,12 +55,12 @@
                                       class="far fa-chevron-right"></span></NuxtLink>
                           </div>
                           <div class="about-one__video-link">
-                              <a href="https://www.youtube.com/watch?v=Get7rqXYrbQ" class="video-popup">
+                              <VideoPopup href="https://www.youtube.com/watch?v=Get7rqXYrbQ">
                                   <div class="about-one__video-icon">
-                                      <span class="fa fa-play"></span>
+                                      <span class="fa fa-play" aria-hidden="true"></span>
                                       <i class="ripple"></i>
                                   </div>
-                              </a>
+                              </VideoPopup>
                               <h4 class="about-one__video-title">Ver video</h4>
                           </div>
                       </div>

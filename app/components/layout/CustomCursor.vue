@@ -1,3 +1,9 @@
+<script>
+// Última posición del mouse, compartida: una copia nueva del cursor (la del
+// video emergente, que vive en la capa superior) arranca donde está el mouse.
+const last = { x: null, y: null };
+</script>
+
 <script setup>
 // Cursor de la plantilla: un aro que sigue al mouse con retraso (transición
 // del CSS) y un punto que va pegado. Al hacer clic se encoge y sobre los
@@ -9,12 +15,22 @@ const dot = useTemplateRef("dot");
 const pressed = ref(false);
 const overLink = ref(false);
 
-useEventListener(document, "mousemove", (event) => {
-  if (ring.value) ring.value.style.transform = `translate3d(calc(${event.clientX}px - 50%), calc(${event.clientY}px - 50%), 0)`;
+const place = (x, y) => {
+  if (ring.value) ring.value.style.transform = `translate3d(calc(${x}px - 50%), calc(${y}px - 50%), 0)`;
   if (dot.value) {
-    dot.value.style.left = `${event.clientX}px`;
-    dot.value.style.top = `${event.clientY}px`;
+    dot.value.style.left = `${x}px`;
+    dot.value.style.top = `${y}px`;
   }
+};
+
+onMounted(() => {
+  if (last.x !== null) place(last.x, last.y);
+});
+
+useEventListener(document, "mousemove", (event) => {
+  last.x = event.clientX;
+  last.y = event.clientY;
+  place(event.clientX, event.clientY);
 });
 useEventListener(document, "mousedown", () => (pressed.value = true));
 useEventListener(document, "mouseup", () => (pressed.value = false));
