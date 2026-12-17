@@ -12,6 +12,25 @@ const isHome = computed(() => props.variant === "home");
 const prefix = computed(() => (isHome.value ? "main-menu-two" : "main-menu"));
 const logo = computed(() => (isHome.value ? brand.logo : brand.logoWhite));
 const p = (name) => `${prefix.value}__${name}`;
+
+// Header fijo: aparece pasados los 300px de scroll. Al cambiar de página se
+// oculta de golpe (sin la animación de salida de 500 ms) y sigue oculto hasta
+// el siguiente scroll, que normalmente es la vuelta arriba de la navegación.
+const mounted = useMounted();
+const { y } = useWindowScroll();
+const suppressed = ref(false);
+const noTransition = ref(false);
+const fixed = computed(() => mounted.value && !suppressed.value && y.value > 300);
+watch(y, () => (suppressed.value = false));
+
+const nuxtApp = useNuxtApp();
+const stopHook = nuxtApp.hook("page:start", () => {
+  if (!fixed.value) return;
+  noTransition.value = true;
+  suppressed.value = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => (noTransition.value = false)));
+});
+tryOnScopeDispose(stopHook);
 </script>
 
 <template>
@@ -53,7 +72,10 @@ const p = (name) => `${prefix.value}__${name}`;
     </nav>
   </header>
 
-  <div :class="['stricky-header', 'stricked-menu', 'main-menu', { 'main-menu-two': isHome }]">
+  <div
+    :class="['stricky-header', 'stricked-menu', 'main-menu', {
+      'main-menu-two': isHome, 'stricky-fixed': fixed, 'no-transition': noTransition,
+    }]">
     <div class="sticky-header__content">
       <HeaderNav :prefix="prefix" :logo="logo" />
     </div>

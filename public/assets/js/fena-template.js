@@ -1,6 +1,6 @@
 /*
  * FENA - JS de la plantilla adaptado a Nuxt (solo lo que usan las páginas).
- * initGlobal(): una sola vez (preloader, cursor, header fijo).
+ * initGlobal(): una sola vez (refresco de la animación de títulos).
  * initPage():   en cada navegación, sobre el DOM de la página actual
  *               (WOW, video emergente, contadores y animación de títulos).
  * Lo llama app/plugins/template.client.js
@@ -77,50 +77,9 @@
     });
   }
 
+  // Preloader, cursor y header fijo ya viven en Vue (Preloader.vue,
+  // CustomCursor.vue y AppHeader.vue).
   function initGlobal() {
-    // Preloader
-    if (document.readyState === "complete") {
-      $(".js-preloader").delay(200).fadeOut(300);
-    } else {
-      $(window).on("load", function () {
-        $(".js-preloader").delay(200).fadeOut(300);
-      });
-    }
-
-    // Custom cursor
-    if ($(".custom-cursor").length) {
-      var cursor = document.querySelector(".custom-cursor__cursor");
-      var cursorinner = document.querySelector(".custom-cursor__cursor-two");
-
-      $(document).on("mousemove", function (e) {
-        cursor.style.transform = `translate3d(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%), 0)`;
-        cursorinner.style.left = e.clientX + "px";
-        cursorinner.style.top = e.clientY + "px";
-      });
-      $(document).on("mousedown", function () {
-        cursor.classList.add("click");
-        cursorinner.classList.add("custom-cursor__innerhover");
-      });
-      $(document).on("mouseup", function () {
-        cursor.classList.remove("click");
-        cursorinner.classList.remove("custom-cursor__innerhover");
-      });
-      $(document).on("mouseover", "a", function () {
-        cursor.classList.add("custom-cursor__hover");
-      });
-      $(document).on("mouseleave", "a", function () {
-        cursor.classList.remove("custom-cursor__hover");
-      });
-    }
-
-    // Sticky header
-    $(window).on("scroll", function () {
-      var stricky = $(".stricked-menu");
-      if (stricky.length) {
-        stricky.toggleClass("stricky-fixed", $(window).scrollTop() > 300);
-      }
-    });
-
     ScrollTrigger.addEventListener("refresh", title_animation);
   }
 

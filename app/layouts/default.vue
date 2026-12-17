@@ -9,8 +9,7 @@ watch(() => route.fullPath, () => ui.closeAll());
 
 <template>
   <div>
-    <div class="custom-cursor__cursor"></div>
-    <div class="custom-cursor__cursor-two"></div>
+    <CustomCursor />
     <Preloader />
 
     <div class="page-wrapper">

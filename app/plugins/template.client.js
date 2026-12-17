@@ -14,16 +14,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     window.FenaDenuncias?.init();
   };
 
-  // Al navegar la página vuelve arriba: el header fijo se oculta de golpe,
-  // sin la animación de salida de 500ms.
-  nuxtApp.hook("page:start", () => {
-    const sticky = document.querySelector(".stricky-header");
-    if (!sticky?.classList.contains("stricky-fixed")) return;
-    sticky.classList.add("no-transition");
-    sticky.classList.remove("stricky-fixed");
-    requestAnimationFrame(() => requestAnimationFrame(() => sticky.classList.remove("no-transition")));
-  });
-
   nuxtApp.hook("page:finish", () => {
     nextTick(() => requestAnimationFrame(run));
   });

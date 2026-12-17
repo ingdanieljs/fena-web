@@ -21,7 +21,14 @@
   visibility: hidden !important;
 }
 
-/* Al cambiar de página el header fijo se oculta sin animación (template.client.js). */
+/* Preloader (Preloader.vue): fundido de 300 ms con la curva "swing" de jQuery
+   (0.5 - cos(p·π) / 2), la misma del fadeOut que usaba la plantilla. */
+.js-preloader.is-hiding {
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
+}
+
+/* Al cambiar de página el header fijo se oculta sin animación (AppHeader.vue). */
 .stricky-header.no-transition {
   transition: none !important;
 }
