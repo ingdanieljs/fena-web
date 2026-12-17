@@ -19,9 +19,10 @@ const loadApi = () => {
 // container), no el iframe, para que los botones propios sigan visibles.
 // En iPhone Safari no hay pantalla completa de elementos (fullscreenEnabled
 // es false) y el botón no se muestra.
-// live: en directo va silenciado, en autoplay y con los botones propios. En
-// la retransmisión (live false) se usan los controles de YouTube, que traen
-// la barra de tiempo para adelantar, y no arranca solo.
+// live: en directo arranca silenciado y con los botones propios. En la
+// retransmisión (live false) se usan los controles de YouTube, que traen la
+// barra de tiempo para adelantar, y arranca con sonido: solo se monta al
+// pulsar "Ver retransmisión", así que ya hubo un clic.
 export const useYouTubePlayer = (container, { videoId, title, live = () => true }) => {
   const muted = ref(true);
   const paused = ref(false);
@@ -44,7 +45,7 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
       host: "https://www.youtube-nocookie.com",
       videoId: toValue(videoId),
       playerVars: {
-        autoplay: isLive ? 1 : 0,
+        autoplay: 1,
         mute: isLive ? 1 : 0,
         controls: isLive ? 0 : 1,
         disablekb: isLive ? 1 : 0,
@@ -56,8 +57,7 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
       events: {
         onReady: (event) => {
           event.target.getIframe().setAttribute("title", toValue(title));
-          if (!isLive) return;
-          event.target.mute();
+          if (isLive) event.target.mute();
           event.target.playVideo();
         },
         onStateChange: (event) => {
@@ -92,10 +92,7 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
     else box()?.requestFullscreen().catch(() => {});
   };
 
-  onMounted(() => {
-    if (!element()) return;
-    canFullscreen.value = document.fullscreenEnabled;
-    document.addEventListener("fullscreenchange", syncFullscreen);
+  const start = (target) => {
     observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -104,7 +101,17 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
       },
       { rootMargin: "200px" },
     );
-    observer.observe(element());
+    observer.observe(target);
+  };
+
+  onMounted(() => {
+    canFullscreen.value = document.fullscreenEnabled;
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    // El contenedor puede aparecer después del montaje (la retransmisión se
+    // muestra al pulsar el botón), así que se espera a que exista.
+    watch(element, (target) => {
+      if (target && !observer) start(target);
+    }, { immediate: true, flush: "post" });
   });
 
   onBeforeUnmount(() => {

@@ -3,8 +3,9 @@
 // calendario además los ordena por fecha).
 // live: true marca el evento en vivo (va en la tarjeta grande de la home);
 // stream: ID del video de YouTube de la transmisión. Cuando el directo
-// termina se quita live y se deja stream: el evento pasa a mostrar
-// "Retransmisión" con el video y los controles de YouTube.
+// termina se quita live y se deja stream: el evento lleva la marca
+// "Retransmisión", conserva su foto y en el detalle el botón "Ver
+// retransmisión" la cambia por el video.
 // position: encuadre de la foto en las tarjetas (object-position).
 // convocatoria: PDF oficial descargable en public/docs/convocatorias.
 // results: slug de data/resultados.js; el detalle enlaza a /resultados/<slug>.

@@ -1,22 +1,21 @@
 <script setup>
 import events from "~/data/events.js";
 
-// La tarjeta grande es para el evento en vivo; si no hay ninguno, para una
-// retransmisión de los 4 más recientes (para que no se quede una vieja), y
-// si tampoco, el primero. El mosaico tiene 4 lugares.
+// El evento en vivo ocupa la tarjeta grande; si no hay ninguno, el primero.
+// El mosaico tiene 4 lugares.
 const ordered = computed(() => {
-  const featured = events.find((event) => event.live) ?? events.slice(0, 4).find((event) => event.stream);
-  return (featured ? [featured, ...events.filter((event) => event !== featured)] : events).slice(0, 4);
+  const live = events.find((event) => event.live);
+  return (live ? [live, ...events.filter((event) => event !== live)] : events).slice(0, 4);
 });
 
-// Video de YouTube en la tarjeta grande (solo si el evento tiene stream): el
-// directo con los botones propios o la retransmisión con los de YouTube.
-const streamEvent = computed(() => (ordered.value[0].stream ? ordered.value[0] : null));
+// Directo de YouTube en la tarjeta grande (solo en vivo: una retransmisión
+// conserva su foto y el video se abre desde el detalle del evento).
+const isStream = (event) => event.live && event.stream;
+const streamEvent = computed(() => (isStream(ordered.value[0]) ? ordered.value[0] : null));
 const playerBox = ref(null);
 const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
   videoId: () => streamEvent.value?.stream,
-  title: () => `${streamEvent.value?.live ? "Transmisión en vivo" : "Retransmisión"}: ${streamEvent.value?.title}`,
-  live: () => Boolean(streamEvent.value?.live),
+  title: () => `Transmisión en vivo: ${streamEvent.value?.title}`,
 });
 </script>
 
@@ -28,14 +27,14 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
         <li
           v-for="(event, index) in ordered"
           :key="event.slug"
-          :class="{ 'home-events__stream-item': index === 0 && event.stream }"
+          :class="{ 'home-events__stream-item': index === 0 && isStream(event) }"
         >
           <!-- Directo: el reproductor no puede ir dentro de un link, así que
                el link queda en la franja de información de abajo. -->
-          <div v-if="index === 0 && event.stream" class="home-events__card home-events__card--stream">
-            <div :class="['home-events__player', { 'home-events__player--replay': !event.live }]">
+          <div v-if="index === 0 && isStream(event)" class="home-events__card home-events__card--stream">
+            <div class="home-events__player">
               <div ref="playerBox" class="home-events__player-frame"></div>
-              <div v-if="event.live" class="home-events__player-controls">
+              <div class="home-events__player-controls">
                 <button
                   type="button"
                   class="home-events__player-btn"
@@ -64,7 +63,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
               </div>
             </div>
             <NuxtLink :to="`/eventos/${event.slug}`" class="home-events__stream-info">
-              <EventBadge :event="event" />
+              <span class="home-events__live">En vivo</span>
               <h3 class="home-events__title">{{ event.title }}</h3>
               <p class="home-events__summary">{{ event.summary }}</p>
             </NuxtLink>

@@ -1,9 +1,11 @@
 <script setup>
 import infoContact from "~/constants/infoContact.js";
 
-// Detalle de un evento (data/events.js). Con stream, arriba va el video: en
-// vivo con los controles propios de la home, y como retransmisión (sin live)
-// con los de YouTube; sin stream, la foto. Debajo de los puntos
+// Detalle de un evento (data/events.js). En vivo (live + stream), arriba va
+// el directo con los controles propios de la home. Con retransmisión (stream
+// sin live) va la foto y la marca amarilla de la esquina es el botón "Ver
+// retransmisión", que la cambia por el video con los controles de YouTube.
+// Sin stream, solo la foto. Debajo de los puntos
 // van las tarjetas de resultados (si el evento tiene results) y de la
 // convocatoria en PDF.
 const props = defineProps({
@@ -21,6 +23,9 @@ const info = computed(() => [
   { icon: "fas fa-flag", label: "Categoría", value: `${props.event.discipline} · ${props.event.category}` },
 ].filter(Boolean));
 
+const replaying = ref(false);
+const showVideo = computed(() => Boolean(props.event.stream) && (props.event.live || replaying.value));
+
 const playerBox = ref(null);
 const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
   videoId: () => props.event.stream,
@@ -32,9 +37,9 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
 <template>
   <section class="event-detail">
     <div class="container">
-      <div :class="['event-detail__media', { 'event-detail__media--stream': event.stream }]">
+      <div :class="['event-detail__media', { 'event-detail__media--stream': showVideo }]">
         <div
-          v-if="event.stream"
+          v-if="showVideo"
           :class="['home-events__player', 'event-detail__player', { 'home-events__player--replay': !event.live }]">
           <div ref="playerBox" class="home-events__player-frame"></div>
           <div v-if="event.live" class="home-events__player-controls">
@@ -62,7 +67,13 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
           <span class="news-card__day">{{ event.day }}</span>
           <span class="news-card__month">{{ event.month }}</span>
         </p>
-        <EventBadge :event="event" corner />
+        <button
+          v-if="event.stream && !showVideo" type="button"
+          class="home-events__live home-events__live--replay home-events__live--corner event-detail__replay"
+          @click="replaying = true">
+          <span class="fas fa-play" aria-hidden="true"></span>Ver retransmisión
+        </button>
+        <EventBadge v-else-if="event.live" :event="event" corner />
       </div>
 
       <div class="row">

@@ -7024,6 +7024,23 @@ html:has(.record-history[open]) {
   z-index: 1;
 }
 
+/* "Ver retransmisión": la marca amarilla de la esquina del banner hecha
+   botón; al pulsarla la foto se cambia por el video. */
+.event-detail__replay {
+  border: 0;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.event-detail__replay:hover {
+  background-color: var(--eduvers-white);
+}
+
+.event-detail__replay:focus-visible {
+  outline: 3px solid var(--eduvers-white);
+  outline-offset: 2px;
+}
+
 .event-detail__title {
   margin: 0 0 18px;
   font-size: 40px;
