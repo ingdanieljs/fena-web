@@ -1,12 +1,8 @@
 <script setup>
 const ui = useUiStore();
 
-const onKeydown = (e) => {
-  if (e.key === "Escape") ui.toggleChat(false);
-};
-
-onMounted(() => window.addEventListener("keydown", onKeydown));
-onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
+// Escape cierra el chat (onKeyStroke quita el listener al desmontar).
+onKeyStroke("Escape", () => ui.toggleChat(false));
 </script>
 
 <template>

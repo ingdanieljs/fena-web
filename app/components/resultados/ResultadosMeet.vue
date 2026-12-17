@@ -83,7 +83,7 @@ const isFiltered = computed(() => session.value !== "all" || gender.value !== "a
   || eventKey.value !== "all" || Boolean(needle.value));
 
 // Las pruebas se van sumando al bajar; al cambiar un filtro vuelve a empezar.
-const { visible: shownEvents, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
+const { visible: shownEvents, hasMore } = useInfiniteList(filtered, { step: STEP });
 
 function reset() {
   session.value = "all";

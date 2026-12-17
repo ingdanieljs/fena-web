@@ -1,44 +1,41 @@
 <script setup>
 import infoContact from "~/constants/infoContact.js";
 
-const items = infoContact.directory;
+// Siempre a la vista los correos featured; el resto, en un <details> nativo
+// ("Ver el resto de correos"): se abre sin JS y la búsqueda del navegador
+// también encuentra lo que está plegado.
+const featured = infoContact.directory.filter((item) => item.featured);
+const others = infoContact.directory.filter((item) => !item.featured);
 
-// Estado del botón copiar por correo: "ok" | "fail" | undefined. El texto del
-// aviso vive aparte porque el globo es la región aria-live: se vacía tras el
-// timeout para no dejar un "Copiado" viejo en el árbol de accesibilidad.
-const state = ref({});
-const messages = ref({});
-const timers = new Map();
+// Aviso del botón copiar: { email, ok, message } del último correo copiado.
+// El globo es la región aria-live: se vacía, se vuelve a llenar un frame
+// después (para que se anuncie otra vez) y se borra a los 2 s, para no dejar
+// un "Copiado" viejo en el árbol de accesibilidad. useClipboard con legacy
+// copia también donde no existe navigator.clipboard.
+const { copy: writeText } = useClipboard({ legacy: true });
+const notice = ref(null);
+const { start, stop } = useTimeoutFn(() => (notice.value = null), 2000, { immediate: false });
 let lastMessage = "";
 
-const report = (email, ok) => {
-  clearTimeout(timers.get(email));
-  state.value[email] = undefined;
-  messages.value[email] = "";
+const copy = async (email) => {
+  stop();
+  notice.value = null;
+  let ok = true;
+  try {
+    await writeText(email);
+  } catch {
+    ok = false;
+  }
   let message = ok ? "Copiado" : "No se pudo copiar";
   // VoiceOver no repite un aviso idéntico al anterior: el espacio duro lo hace distinto.
   if (message === lastMessage) message += " ";
   lastMessage = message;
-  requestAnimationFrame(() => {
-    state.value[email] = ok ? "ok" : "fail";
-    messages.value[email] = message;
-  });
-  timers.set(email, setTimeout(() => {
-    state.value[email] = undefined;
-    messages.value[email] = "";
-  }, 2000));
+  await new Promise(requestAnimationFrame);
+  notice.value = { email, ok, message };
+  start();
 };
-
-const copy = async (email) => {
-  try {
-    await navigator.clipboard.writeText(email);
-    report(email, true);
-  } catch {
-    report(email, false);
-  }
-};
-
-onBeforeUnmount(() => timers.forEach(clearTimeout));
+const stateOf = (email) => (notice.value?.email === email ? (notice.value.ok ? "ok" : "fail") : undefined);
+const messageOf = (email) => (notice.value?.email === email ? notice.value.message : "");
 </script>
 
 <template>
@@ -54,26 +51,22 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
           a la persona indicada.</p>
       </div>
       <ul class="contact-directory__list">
-        <li v-for="item in items" :key="item.email" class="contact-directory__item">
-          <span class="contact-directory__icon"><span :class="item.icon" aria-hidden="true"></span></span>
-          <div class="contact-directory__text">
-            <p class="contact-directory__area">{{ item.area }}</p>
-            <a :href="`mailto:${item.email}`" class="contact-directory__email">{{ item.email }}</a>
-          </div>
-          <span class="contact-directory__copy">
-            <button
-              type="button" class="contact-directory__copy-btn" :aria-label="`Copiar correo de ${item.area}`"
-              :data-copied="state[item.email] === 'ok' || undefined"
-              :data-failed="state[item.email] === 'fail' || undefined"
-              @click="copy(item.email)">
-              <span
-                :class="state[item.email] === 'ok' ? 'fas fa-check' : 'far fa-copy'"
-                aria-hidden="true"></span>
-            </button>
-            <span class="contact-directory__tip" role="status">{{ messages[item.email] }}</span>
-          </span>
-        </li>
+        <ContactoDirectorioItem
+          v-for="item in featured" :key="item.email" :item="item"
+          :state="stateOf(item.email)" :message="messageOf(item.email)" @copy="copy" />
       </ul>
+      <details v-if="others.length" class="contact-directory__more">
+        <summary class="contact-directory__toggle">
+          <span class="contact-directory__toggle-open">Ver el resto de correos ({{ others.length }})</span>
+          <span class="contact-directory__toggle-close">Ocultar el resto de correos</span>
+          <span class="fas fa-chevron-down" aria-hidden="true"></span>
+        </summary>
+        <ul class="contact-directory__list">
+          <ContactoDirectorioItem
+            v-for="item in others" :key="item.email" :item="item"
+            :state="stateOf(item.email)" :message="messageOf(item.email)" @copy="copy" />
+        </ul>
+      </details>
     </div>
   </section>
 </template>

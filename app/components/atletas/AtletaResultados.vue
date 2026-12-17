@@ -3,7 +3,7 @@ import resultados from "~/data/resultados.js";
 
 // Histórico de resultados de un nadador: resumen (pruebas, medallas, mejor
 // puesto) y todas sus pruebas, de la más reciente a la más antigua, con
-// scroll infinito (useInfiniteScroll).
+// scroll infinito (useInfiniteList).
 // Cada fila dice en qué competencia fue y enlaza a sus resultados completos.
 // Si nadó la misma prueba (y piscina) más de una vez, su mejor tiempo se marca.
 // entries: [{ meet, date, number, event, course, place, time?, status?, tie? }]
@@ -52,7 +52,7 @@ const bestKeys = computed(() => {
 const history = computed(() =>
   [...props.entries].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.number - b.number),
 );
-const { visible, sentinel, hasMore } = useInfiniteScroll(history, { step: STEP });
+const { visible, hasMore } = useInfiniteList(history, { step: STEP });
 
 const medals = computed(() =>
   [1, 2, 3].map((place) => swum.value.filter((entry) => entry.place === place).length),

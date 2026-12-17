@@ -35,7 +35,7 @@ const active = computed(() => circuits.find((circuit) => circuit.slug === route.
 const countOf = (slug) => ofYear.value.filter((event) => event.circuit === slug).length;
 const filtered = computed(() => (active.value ? ofYear.value.filter((event) => event.circuit === active.value.slug) : ofYear.value));
 
-const { visible, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
+const { visible, hasMore } = useInfiniteList(filtered, { step: STEP });
 </script>
 
 <template>

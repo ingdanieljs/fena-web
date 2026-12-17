@@ -4672,7 +4672,7 @@ a.athlete-profile__value:hover {
   color: var(--eduvers-gray);
 }
 
-/* Scroll infinito (useInfiniteScroll): marca vacía al final de cada listado
+/* Scroll infinito (useInfiniteList): marca vacía al final de cada listado
    que, al acercarse a la pantalla, carga la siguiente tanda. Lleva un
    círculo girando por si se alcanza a ver mientras se suman las filas. */
 .infinite-sentinel {
@@ -7979,6 +7979,68 @@ a.contact-cards__value:hover {
 .contact-directory__copy-btn[data-failed] + .contact-directory__tip {
   opacity: 1;
   transform: translate(50%, 0);
+}
+
+/* "Ver el resto de correos": <details> nativo. El summary va como botón con
+   borde (sin el triángulo del navegador), centrado bajo los correos
+   principales; abierto cambia el texto y gira la flecha. */
+.contact-directory__more {
+  margin-top: 24px;
+}
+
+.contact-directory__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 12px 22px;
+  border: 1px solid rgba(var(--eduvers-black-rgb), .15);
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--eduvers-black);
+  list-style: none;
+  cursor: pointer;
+  transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease;
+}
+
+.contact-directory__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.contact-directory__toggle:hover {
+  border-color: var(--eduvers-black);
+}
+
+.contact-directory__toggle:focus-visible {
+  outline: 3px solid var(--eduvers-black);
+  outline-offset: 2px;
+}
+
+.contact-directory__toggle .fa-chevron-down {
+  font-size: 12px;
+  color: var(--eduvers-base);
+  transition: transform 300ms ease;
+}
+
+.contact-directory__more[open] .contact-directory__toggle .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.contact-directory__toggle-close,
+.contact-directory__more[open] .contact-directory__toggle-open {
+  display: none;
+}
+
+.contact-directory__more[open] .contact-directory__toggle-close {
+  display: inline;
+}
+
+.contact-directory__more[open] .contact-directory__toggle {
+  margin-bottom: 24px;
 }
 
 @media (max-width: 991px) {

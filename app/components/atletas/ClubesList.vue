@@ -2,7 +2,7 @@
 // Directorio de clubes (pestaña Clubes de /atletas). Datos de ejemplo:
 // app/data/clubes.json (scripts/clubes-from-results.py) hasta que fena-api
 // exponga el directorio (docs/specs/directorio-clubes-atletas.md). Los
-// clubes se van sumando con scroll infinito (useInfiniteScroll).
+// clubes se van sumando con scroll infinito (useInfiniteList).
 import clubes from "~/data/clubes.json";
 
 const STEP = 12;
@@ -15,7 +15,7 @@ const filtered = computed(() => {
   const term = normalize(query.value.trim());
   return term ? clubes.filter((club) => normalize(`${club.name} ${club.short}`).includes(term)) : clubes;
 });
-const { visible, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
+const { visible, hasMore } = useInfiniteList(filtered, { step: STEP });
 const totalAthletes = clubes.reduce((sum, club) => sum + club.athletes.length, 0);
 
 </script>

@@ -127,13 +127,13 @@ const download = () => {
   URL.revokeObjectURL(url);
 };
 
-// Imprime solo esta sección: la clase en <html> activa el CSS de impresión.
+// Imprime solo esta sección: la clase en <html> activa el CSS de impresión
+// y se quita al cerrar el diálogo de impresión.
 const print = () => {
-  const root = document.documentElement;
-  root.classList.add("print-records");
-  window.addEventListener("afterprint", () => root.classList.remove("print-records"), { once: true });
+  document.documentElement.classList.add("print-records");
   window.print();
 };
+useEventListener("afterprint", () => document.documentElement.classList.remove("print-records"));
 </script>
 
 <template>

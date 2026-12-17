@@ -52,7 +52,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   ssr: true,
-  modules: ["@nuxt/eslint", "@pinia/nuxt"],
+  modules: ["@nuxt/eslint", "@pinia/nuxt", "@vueuse/nuxt"],
   // components/layout/AppHeader.vue se usa como <AppHeader>, sin prefijo de carpeta.
   components: [{ path: "~/components", pathPrefix: false }],
   app: {

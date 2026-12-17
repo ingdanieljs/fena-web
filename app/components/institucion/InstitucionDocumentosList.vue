@@ -2,22 +2,19 @@
 import documentos, { documentTypes, documentYears } from "~/data/documentos-institucionales.js";
 
 // Listado de documentos institucionales (/institucion/documentos): buscador
-// por texto, filtros de tipo y año, y scroll infinito (useInfiniteScroll). Cada fila abre la vista del
-// documento. Los filtros viven en la URL (?q=&tipo=&anio=) para poder
-// compartir una búsqueda. Los select llevan .ignore para que el nice-select
-// de la plantilla no los reemplace (duplica la flecha y rompe el v-model).
+// por texto, filtros de tipo y año, y scroll infinito (useInfiniteList). Cada
+// fila abre la vista del documento. Los filtros viven en la URL
+// (?q=&tipo=&anio=, con useRouteQuery) para poder compartir una búsqueda; un
+// valor que no está entre las opciones se ignora. Los select llevan .ignore
+// para que el nice-select de la plantilla no los reemplace (duplica la flecha
+// y rompe el v-model).
 const STEP = 10;
 
-const route = useRoute();
-const router = useRouter();
-const fromQuery = (key, options) => {
-  const value = typeof route.query[key] === "string" ? route.query[key] : "";
-  return !options || options.includes(value) ? value : "";
-};
-
-const query = ref(fromQuery("q"));
-const type = ref(fromQuery("tipo", documentTypes));
-const year = ref(fromQuery("anio", documentYears));
+const allowed = (options) => (value) =>
+  (typeof value === "string" && (!options || options.includes(value)) ? value : "");
+const query = useRouteQuery("q", "", { transform: { get: allowed() } });
+const type = useRouteQuery("tipo", "", { transform: { get: allowed(documentTypes) } });
+const year = useRouteQuery("anio", "", { transform: { get: allowed(documentYears) } });
 
 const normalize = (text) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
@@ -28,7 +25,7 @@ const filtered = computed(() => {
     && (!year.value || doc.published.startsWith(year.value))
     && (!term || normalize(`${doc.title} ${doc.summary ?? ""} ${doc.type} ${doc.date}`).includes(term)));
 });
-const { visible, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
+const { visible, hasMore } = useInfiniteList(filtered, { step: STEP });
 const hasFilters = computed(() => Boolean(query.value.trim() || type.value || year.value));
 
 const clear = () => {
@@ -36,16 +33,6 @@ const clear = () => {
   type.value = "";
   year.value = "";
 };
-
-watch([query, type, year], () => {
-  router.replace({
-    query: {
-      ...(query.value.trim() && { q: query.value.trim() }),
-      ...(type.value && { tipo: type.value }),
-      ...(year.value && { anio: year.value }),
-    },
-  });
-});
 </script>
 
 <template>

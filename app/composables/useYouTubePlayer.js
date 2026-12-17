@@ -15,32 +15,34 @@ const loadApi = () => {
   return apiPromise;
 };
 
-// Pantalla completa: se agranda el contenedor del iframe (el padre de
-// container), no el iframe, para que los botones propios sigan visibles.
-// En iPhone Safari no hay pantalla completa de elementos (fullscreenEnabled
-// es false) y el botón no se muestra.
+// Pantalla completa (useFullscreen): se agranda el contenedor del iframe (el
+// padre de container), no el iframe, para que los botones propios sigan
+// visibles. En iPhone Safari no hay pantalla completa de elementos
+// (fullscreenEnabled es false) y el botón no se muestra.
 // live: en directo arranca silenciado y con los botones propios. En la
 // retransmisión (live false) se usan los controles de YouTube, que traen la
 // barra de tiempo para adelantar, y arranca con sonido: solo se monta al
 // pulsar "Ver retransmisión", así que ya hubo un clic.
+// El reproductor se crea cuando el contenedor se acerca a la pantalla
+// (useIntersectionObserver), aunque aparezca después del montaje.
 export const useYouTubePlayer = (container, { videoId, title, live = () => true }) => {
   const muted = ref(true);
   const paused = ref(false);
-  const canFullscreen = ref(false);
-  const fullscreen = ref(false);
   let player;
-  let observer;
-  const element = () => [container.value].flat()[0];
-  const box = () => element()?.parentElement;
-  const syncFullscreen = () => {
-    fullscreen.value = Boolean(box()) && document.fullscreenElement === box();
-  };
+
+  // container puede ser un ref de v-for (arreglo): se toma el primero.
+  const element = computed(() => [toValue(container)].flat()[0] ?? null);
+  const box = computed(() => element.value?.parentElement ?? null);
+
+  const mounted = useMounted();
+  const { isSupported, isFullscreen: fullscreen, toggle: toggleFullscreen } = useFullscreen(box, { autoExit: true });
+  const canFullscreen = computed(() => mounted.value && isSupported.value && document.fullscreenEnabled !== false);
 
   const create = async () => {
     const YT = await loadApi();
     const isLive = toValue(live);
     const target = document.createElement("div");
-    element().append(target);
+    element.value.append(target);
     player = new YT.Player(target, {
       host: "https://www.youtube-nocookie.com",
       videoId: toValue(videoId),
@@ -68,6 +70,12 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
     });
   };
 
+  const { stop } = useIntersectionObserver(element, (entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    stop();
+    create();
+  }, { rootMargin: "200px" });
+
   const toggleSound = () => {
     if (!player?.unMute) return;
     if (player.isMuted()) {
@@ -87,38 +95,7 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
     else player.pauseVideo();
   };
 
-  const toggleFullscreen = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else box()?.requestFullscreen().catch(() => {});
-  };
-
-  const start = (target) => {
-    observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        create();
-      },
-      { rootMargin: "200px" },
-    );
-    observer.observe(target);
-  };
-
-  onMounted(() => {
-    canFullscreen.value = document.fullscreenEnabled;
-    document.addEventListener("fullscreenchange", syncFullscreen);
-    // El contenedor puede aparecer después del montaje (la retransmisión se
-    // muestra al pulsar el botón), así que se espera a que exista.
-    watch(element, (target) => {
-      if (target && !observer) start(target);
-    }, { immediate: true, flush: "post" });
-  });
-
-  onBeforeUnmount(() => {
-    document.removeEventListener("fullscreenchange", syncFullscreen);
-    observer?.disconnect();
-    player?.destroy?.();
-  });
+  tryOnScopeDispose(() => player?.destroy?.());
 
   return { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen };
 };

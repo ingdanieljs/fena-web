@@ -1,6 +1,6 @@
 <script setup>
 // Página de un club: cabecera con sus cifras y sus nadadores con scroll
-// infinito (useInfiniteScroll), con filtros por género y categoría (los
+// infinito (useInfiniteList), con filtros por género y categoría (los
 // mismos que tendrá la API).
 const props = defineProps({
   club: { type: Object, required: true },
@@ -32,7 +32,7 @@ const filtered = computed(() =>
       (category.value === "all" || athlete.category === category.value),
   ),
 );
-const { visible, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
+const { visible, hasMore } = useInfiniteList(filtered, { step: STEP });
 const range = computed(() =>
   (filtered.value.length ? `Mostrando ${visible.value.length} de ${filtered.value.length}` : ""));
 </script>
