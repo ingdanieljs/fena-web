@@ -9,9 +9,8 @@ const menuItems = [
   {
     label: "Federación",
     children: [
-      { label: "Atletas", to: "/atletas" },
+      { label: "Atletas y Clubes", to: "/atletas" },
       { label: "Licencias FENA", to: "/licencias" },
-      { label: "Preguntas Frecuentes", to: "/preguntas-frecuentes" },
     ],
   },
   {
@@ -26,6 +25,7 @@ const menuItems = [
     to: "/contacto",
     children: [
       { label: "Contacto", to: "/contacto" },
+      { label: "Preguntas Frecuentes", to: "/preguntas-frecuentes" },
       { label: "Canal de Denuncias", to: "/denuncias" },
     ],
   },

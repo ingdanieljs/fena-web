@@ -1,7 +1,7 @@
 const infoContact = {
   email: {
-    label: "secretaria@fena-ecuador.org",
-    url: "mailto:secretaria@fena-ecuador.org",
+    label: "secretaria@ecuadoraquatics.com",
+    url: "mailto:secretaria@ecuadoraquatics.com",
   },
   phone: {
     label: "(593) 04-2295804",
@@ -27,7 +27,7 @@ const infoContact = {
     { area: "Trámites", email: "tramites@ecuadoraquatics.com", icon: "fas fa-folder-open" },
   ],
   city: "Guayaquil, Ecuador",
-  hours: "Lunes a viernes, 08:30 – 16:30",
+  hours: "Martes y Jueves, 09:00 – 16:00",
   address:
     "Av. de las Américas, Plazoleta Olímpica, Edificio de Federaciones, Guayaquil",
   about:

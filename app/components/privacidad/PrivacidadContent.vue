@@ -196,7 +196,7 @@
                   sitio web y servicios tras la publicación de los cambios implica la aceptación de la política
                   actualizada. Si tiene preguntas, comentarios o desea ejercer sus derechos de acceso,
                   rectificación o eliminación de datos, puede contactarnos a través del correo
-                  secretaria@fena-ecuador.org, al teléfono (593) 04-2295804, o de forma presencial en la Av. de
+                  secretaria@ecuadoraquatics.com, al teléfono (593) 04-2295804, o de forma presencial en la Av. de
                   las Américas, Plazoleta Olímpica, Edificio de Federaciones, Guayaquil, Ecuador. Nuestro equipo
                   atenderá su solicitud conforme a la normativa vigente.</p>
           </div>

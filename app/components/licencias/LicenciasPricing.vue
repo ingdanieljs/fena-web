@@ -19,7 +19,7 @@
                           <li>Aguas Abiertas</li>
                           <li>Clavados</li>
                           <li>Polo Acuático</li>
-                          <li>Enero–febrero $35</li>
+                          <li>Enero $35</li>
                       </ul>
                       <div class="pricing-one__btn-box">
                           <NuxtLink to="/licencias" class="thm-btn">Solicitar<span
@@ -33,7 +33,7 @@
                   <div class="pricing-one__single">
                       <h4 class="pricing-one__package-name"><a href="#">Máster</a></h4>
                       <div class="pricing-one__price-box">
-                          <h3>$25</h3>
+                          <h3>$30</h3>
                           <p>Año 2026</p>
                       </div>
                       <ul class="list-unstyled pricing-one__feature">
@@ -77,8 +77,8 @@
                   <div class="pricing-one__single">
                       <h4 class="pricing-one__package-name"><a href="#">Jueces</a></h4>
                       <div class="pricing-one__price-box">
-                          <h3>$35</h3>
-                          <p>Año 2026</p>
+                          <h3>10%</h3>
+                          <p>del SBU</p>
                       </div>
                       <ul class="list-unstyled pricing-one__feature">
                           <li>Habilitación de jueces</li>

@@ -1,13 +1,12 @@
 // Contenido de ejemplo de la home. Cuando exista backend, estos datos vendrán de la API.
 
-import featuredLanding from "~/constants/featuredLanding.js";
-
-// Accesos rápidos bajo el banner. La tercera tarjeta es la landing destacada
-// del momento (constants/featuredLanding.js), la misma que la pestaña del menú.
+// Accesos rápidos bajo el banner. La landing destacada del momento
+// (constants/featuredLanding.js) queda solo en la pestaña del menú; para
+// volver a ponerla aquí: { image, title: label, to, href } de ese objeto.
 export const features = [
   { image: "/assets/images/home-features/licencias.webp", title: "Licencias", to: "/licencias" },
   { image: "/assets/images/home-features/calendario.webp", title: "Calendario", to: "/calendario" },
-  { image: featuredLanding.image, title: featuredLanding.label, to: featuredLanding.to, href: featuredLanding.href },
+  { image: "/assets/images/home-features/atletas.webp", title: "Atletas", to: "/atletas" },
   { image: "/assets/images/home-features/cursos.webp", title: "Cursos", to: "/cursos" },
 ];
 

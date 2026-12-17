@@ -55,6 +55,6 @@ export const faqs = [
   {
     category: "contacto",
     question: "¿Cómo contacto a la FENA?",
-    answer: "Puedes escribirnos al correo secretaria@fena-ecuador.org o llamarnos al (593) 04-2295804. Nuestro equipo te orientará sobre licencias, inscripciones, eventos y afiliación de clubes.",
+    answer: "Puedes escribirnos al correo secretaria@ecuadoraquatics.com o llamarnos al (593) 04-2295804. Nuestro equipo te orientará sobre licencias, inscripciones, eventos y afiliación de clubes.",
   },
 ];

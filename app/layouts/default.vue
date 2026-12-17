@@ -2,7 +2,6 @@
 const route = useRoute();
 const ui = useUiStore();
 
-// La home usa el header blanco; las páginas interiores el header azul.
 const headerVariant = computed(() => (route.path === "/" ? "home" : "page"));
 
 watch(() => route.fullPath, () => ui.closeAll());
@@ -21,7 +20,6 @@ watch(() => route.fullPath, () => ui.closeAll());
     </div>
 
     <MobileNav />
-    <WhatsAppButton />
     <InfoSidebar />
     <ScrollToTop />
   </div>

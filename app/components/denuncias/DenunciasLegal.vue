@@ -5,7 +5,7 @@ const faqs = [
   { question: "¿Puedo denunciar si no soy la persona afectada?", answer: "Sí. Testigos, familiares, entrenadores, compañeros o cualquier persona que conozca los hechos pueden presentar una denuncia o reclamo." },
   { question: "¿Qué pasa si la víctima es menor de edad?", answer: "Se activan medidas reforzadas: el Comité contacta a madre, padre o representante legal en un máximo de 24 horas y, si corresponde, pone los hechos en conocimiento de las autoridades competentes." },
   { question: "¿Cómo sigo mi caso?", answer: "Al enviar tu denuncia recibes un número de caso. Con ese número y tu correo puedes", link: { label: "consultar el estado", to: "/denuncias/seguimiento" }, after: " en cualquier momento." },
-  { question: "¿Puedo escribir directamente por correo?", answer: "Sí, a", link: { label: "comentariosydenuncias@fena-ecuador.org", href: "mailto:comentariosydenuncias@fena-ecuador.org" }, after: ". Recomendamos el formulario porque asigna un número de caso y permite el seguimiento en línea." },
+  { question: "¿Puedo escribir directamente por correo?", answer: "Sí, a", link: { label: "comentariosydenuncias@ecuadoraquatics.com", href: "mailto:comentariosydenuncias@ecuadoraquatics.com" }, after: ". Recomendamos el formulario porque asigna un número de caso y permite el seguimiento en línea." },
 ];
 const open = ref(0);
 </script>

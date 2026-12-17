@@ -29,7 +29,7 @@ id="dnCorreo" class="dn-input" type="email" name="correo"
                       <i class="fas fa-times-circle"></i>
                       <div><strong>No encontramos un caso con esos datos.</strong> Revisa el número y el correo.
                           Si el problema persiste, escribe a <a
-                              href="mailto:comentariosydenuncias@fena-ecuador.org">comentariosydenuncias@fena-ecuador.org</a>.
+                              href="mailto:comentariosydenuncias@ecuadoraquatics.com">comentariosydenuncias@ecuadoraquatics.com</a>.
                       </div>
                   </div>
 

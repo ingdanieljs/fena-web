@@ -177,7 +177,7 @@ export const contacto = [
   {
     icon: "fas fa-envelope-open-text",
     title: "Trámites y denuncias",
-    text: "comentariosydenuncias@fena-ecuador.org"
+    text: "comentariosydenuncias@ecuadoraquatics.com"
   }
 ];
 
