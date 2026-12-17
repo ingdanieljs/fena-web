@@ -85,14 +85,27 @@ export default defineNuxtConfig({
     // Pre-genera .br/.gz de .output/public para que el server de Node (Docker/Dokploy)
     // los sirva según Accept-Encoding. En Netlify no hace falta: comprime al vuelo.
     compressPublicAssets: !process.env.NETLIFY,
-    // Páginas de cada club y de cada nadador: los listados están paginados, así
-    // que el rastreador del build solo vería los de la primera página.
+    // Páginas de cada club y de cada nadador: los listados cargan por tandas
+    // (scroll infinito), así que el rastreador del build solo vería la primera.
     prerender: {
       routes: clubes.flatMap((club) => [
         `/atletas/clubes/${club.slug}`,
         ...club.athletes.map((athlete) => `/atletas/clubes/${club.slug}/${athlete.id}`),
       ]),
     },
+  },
+  // Páginas de demo de la plantilla que se borraron: sus URLs llevan a la
+  // sección real (servidor Node). En Netlify, lo mismo va en public/_redirects.
+  routeRules: {
+    "/modalidades": { redirect: { to: "/calendario", statusCode: 301 } },
+    "/modalidades/**": { redirect: { to: "/calendario", statusCode: 301 } },
+    "/documentos": { redirect: { to: "/institucion/documentos", statusCode: 301 } },
+    "/documentos/**": { redirect: { to: "/institucion/documentos", statusCode: 301 } },
+    "/noticias/boletines": { redirect: { to: "/noticias", statusCode: 301 } },
+    "/noticias/derecha": { redirect: { to: "/noticias", statusCode: 301 } },
+    "/noticias/izquierda": { redirect: { to: "/noticias", statusCode: 301 } },
+    "/testimonios": { redirect: { to: "/", statusCode: 301 } },
+    "/afiliacion": { redirect: { to: "/contacto", statusCode: 301 } },
   },
   // /favicon.ico → /favicon/favicon.ico se redirige en Netlify (public/_redirects):
   // como routeRule, el sitio estático la generaba como una carpeta con HTML.

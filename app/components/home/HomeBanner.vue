@@ -35,7 +35,7 @@ onMounted(() => {
                   aguas abiertas, clavados, polo acuático, natación artística y masters,
                   fortaleciendo la formación deportiva en todo el país.</p>
               <div class="main-slider-two__btn-box">
-                  <NuxtLink to="/modalidades" class="thm-btn">Ver calendario
+                  <NuxtLink to="/calendario" class="thm-btn">Ver calendario
                       <span class="far fa-chevron-right"></span>
                   </NuxtLink>
               </div>

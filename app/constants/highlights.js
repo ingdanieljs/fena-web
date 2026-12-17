@@ -127,42 +127,6 @@ export const noticias = [
   }
 ];
 
-export const documentos = [
-  {
-    icon: "fas fa-laptop",
-    title: "Trámites en línea",
-    text: "Gestiona tus licencias cuando lo necesites"
-  },
-  {
-    icon: "fas fa-tags",
-    title: "Tarifas oficiales",
-    text: "Valores claros y accesibles para todos"
-  },
-  {
-    icon: "fas fa-shield-check",
-    title: "Documentación segura",
-    text: "Tus datos se almacenan de forma segura"
-  }
-];
-
-export const documentoDetalle = [
-  {
-    icon: "fas fa-laptop",
-    title: "Trámite en línea",
-    text: "Gestiona tu licencia cuando quieras"
-  },
-  {
-    icon: "fas fa-tags",
-    title: "Tarifas oficiales",
-    text: "Valores accesibles y transparentes"
-  },
-  {
-    icon: "fas fa-shield-check",
-    title: "Documentación",
-    text: "Tus datos se guardan de forma segura"
-  }
-];
-
 export const contacto = [
   {
     icon: "fas fa-headset",

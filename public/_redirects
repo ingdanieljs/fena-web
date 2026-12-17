@@ -2,3 +2,13 @@
 /favicon.ico  /favicon/favicon.ico  301
 # /eventos ya no tiene listado: el calendario lo reemplaza (los detalles /eventos/[slug] siguen).
 /eventos  /calendario  301
+# Páginas de demo de la plantilla que se borraron (en Node, routeRules de nuxt.config).
+/modalidades  /calendario  301
+/modalidades/*  /calendario  301
+/documentos  /institucion/documentos  301
+/documentos/*  /institucion/documentos  301
+/noticias/boletines  /noticias  301
+/noticias/derecha  /noticias  301
+/noticias/izquierda  /noticias  301
+/testimonios  /  301
+/afiliacion  /contacto  301
