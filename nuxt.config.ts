@@ -21,26 +21,15 @@ const css = [
   "denuncias.css",
 ];
 
-// Orden de carga igual al sitio estático. Se cargan al final del body sin defer
-// para que window.FenaTemplate exista antes de que Nuxt hidrate la app.
+// Solo los scripts de la plantilla que usa fena-template.js (WOW, video
+// emergente, contadores y animación de títulos). Se cargan al final del body
+// sin defer para que window.FenaTemplate exista antes de que Nuxt hidrate la app.
 const js = [
   "jquery-latest.js",
-  "bootstrap.bundle.min.js",
-  "jarallax.min.js",
   "jquery.appear.min.js",
-  "swiper.min.js",
   "jquery.magnific-popup.min.js",
-  "jquery.validate.min.js",
   "odometer.min.js",
   "wow.js",
-  "isotope.js",
-  "owl.carousel.min.js",
-  "jquery-ui.js",
-  "jquery.nice-select.min.js",
-  "marquee.min.js",
-  "twentytwenty.js",
-  "jquery.event.move.js",
-  "aos.js",
   "gsap/gsap.js",
   "gsap/ScrollTrigger.js",
   "gsap/SplitText.js",
