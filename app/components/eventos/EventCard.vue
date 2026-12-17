@@ -2,7 +2,7 @@
 // Tarjeta de evento (Disciplinas y Calendario), con el estilo de las
 // modalidades de la home (.home-modalidades__card): foto arriba, mitad azul
 // marino abajo y la fecha montada sobre la unión. Si el evento está en
-// vivo, lleva la marca "En vivo" en la esquina de la foto.
+// vivo o tiene retransmisión, lleva la marca en la esquina de la foto.
 defineProps({
   event: { type: Object, required: true },
 });
@@ -14,7 +14,7 @@ defineProps({
       <img
         :src="event.image" alt="" width="1024" height="683" loading="lazy" class="home-modalidades__img"
         :style="event.position ? { objectPosition: event.position } : null">
-      <span v-if="event.live" class="home-events__live home-events__live--corner">En vivo</span>
+      <EventBadge :event="event" corner />
     </div>
     <div class="home-modalidades__body">
       <p class="discipline-events__date">

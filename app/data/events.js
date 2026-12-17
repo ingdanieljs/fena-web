@@ -2,7 +2,9 @@
 // Orden: del más nuevo al más antiguo (la home toma los 4 primeros; el
 // calendario además los ordena por fecha).
 // live: true marca el evento en vivo (va en la tarjeta grande de la home);
-// stream: ID del video de YouTube de la transmisión.
+// stream: ID del video de YouTube de la transmisión. Cuando el directo
+// termina se quita live y se deja stream: el evento pasa a mostrar
+// "Retransmisión" con el video y los controles de YouTube.
 // position: encuadre de la foto en las tarjetas (object-position).
 // convocatoria: PDF oficial descargable en public/docs/convocatorias.
 // results: slug de data/resultados.js; el detalle enlaza a /resultados/<slug>.
@@ -59,7 +61,7 @@ const events = [
     circuit: "futuras-promesas",
     convocatoria: "/docs/convocatorias/xvi-campeonato-nacional-interclubes-diana-quintana-noboa.pdf",
     results: "circuito-futuras-promesas-parada-final-2026",
-    live: true,
+    live: false,
     stream: "YTV1BDD3Mew",
     detail: {
       description: "Última parada del Circuito Futuras Promesas 2026, que se nada junto al XVI Campeonato Nacional Interclubes Diana Quintana Noboa en la piscina de 50 m del Club Deportivo Diana Quintana. Cuatro jornadas, del martes 15 al viernes 18 de diciembre, que cierran la clasificación final del circuito.",

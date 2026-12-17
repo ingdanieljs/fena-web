@@ -1,19 +1,22 @@
 <script setup>
 import events from "~/data/events.js";
 
-// El evento en vivo ocupa la tarjeta grande; si no hay ninguno, el primero.
-// El mosaico tiene 4 lugares.
+// La tarjeta grande es para el evento en vivo; si no hay ninguno, para una
+// retransmisión de los 4 más recientes (para que no se quede una vieja), y
+// si tampoco, el primero. El mosaico tiene 4 lugares.
 const ordered = computed(() => {
-  const live = events.find((event) => event.live);
-  return (live ? [live, ...events.filter((event) => event !== live)] : events).slice(0, 4);
+  const featured = events.find((event) => event.live) ?? events.slice(0, 4).find((event) => event.stream);
+  return (featured ? [featured, ...events.filter((event) => event !== featured)] : events).slice(0, 4);
 });
 
-// Directo de YouTube en la tarjeta grande (solo si el evento tiene stream).
+// Video de YouTube en la tarjeta grande (solo si el evento tiene stream): el
+// directo con los botones propios o la retransmisión con los de YouTube.
 const streamEvent = computed(() => (ordered.value[0].stream ? ordered.value[0] : null));
 const playerBox = ref(null);
 const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
   videoId: () => streamEvent.value?.stream,
-  title: () => `Transmisión en vivo: ${streamEvent.value?.title}`,
+  title: () => `${streamEvent.value?.live ? "Transmisión en vivo" : "Retransmisión"}: ${streamEvent.value?.title}`,
+  live: () => Boolean(streamEvent.value?.live),
 });
 </script>
 
@@ -30,9 +33,9 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
           <!-- Directo: el reproductor no puede ir dentro de un link, así que
                el link queda en la franja de información de abajo. -->
           <div v-if="index === 0 && event.stream" class="home-events__card home-events__card--stream">
-            <div class="home-events__player">
+            <div :class="['home-events__player', { 'home-events__player--replay': !event.live }]">
               <div ref="playerBox" class="home-events__player-frame"></div>
-              <div class="home-events__player-controls">
+              <div v-if="event.live" class="home-events__player-controls">
                 <button
                   type="button"
                   class="home-events__player-btn"
@@ -61,7 +64,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
               </div>
             </div>
             <NuxtLink :to="`/eventos/${event.slug}`" class="home-events__stream-info">
-              <span class="home-events__live">En vivo</span>
+              <EventBadge :event="event" />
               <h3 class="home-events__title">{{ event.title }}</h3>
               <p class="home-events__summary">{{ event.summary }}</p>
             </NuxtLink>
@@ -73,7 +76,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
               <span class="home-events__day">{{ event.day }}</span>
               <span class="home-events__month">{{ event.month }}</span>
             </p>
-            <span v-if="event.live" class="home-events__live home-events__live--corner">En vivo</span>
+            <EventBadge :event="event" corner />
             <div class="home-events__content">
               <h3 class="home-events__title">{{ event.title }}</h3>
               <p class="home-events__summary">{{ event.summary }}</p>

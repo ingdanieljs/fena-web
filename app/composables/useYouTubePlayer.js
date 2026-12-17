@@ -19,7 +19,10 @@ const loadApi = () => {
 // container), no el iframe, para que los botones propios sigan visibles.
 // En iPhone Safari no hay pantalla completa de elementos (fullscreenEnabled
 // es false) y el botón no se muestra.
-export const useYouTubePlayer = (container, { videoId, title }) => {
+// live: en directo va silenciado, en autoplay y con los botones propios. En
+// la retransmisión (live false) se usan los controles de YouTube, que traen
+// la barra de tiempo para adelantar, y no arranca solo.
+export const useYouTubePlayer = (container, { videoId, title, live = () => true }) => {
   const muted = ref(true);
   const paused = ref(false);
   const canFullscreen = ref(false);
@@ -34,17 +37,18 @@ export const useYouTubePlayer = (container, { videoId, title }) => {
 
   const create = async () => {
     const YT = await loadApi();
+    const isLive = toValue(live);
     const target = document.createElement("div");
     element().append(target);
     player = new YT.Player(target, {
       host: "https://www.youtube-nocookie.com",
       videoId: toValue(videoId),
       playerVars: {
-        autoplay: 1,
-        mute: 1,
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
+        autoplay: isLive ? 1 : 0,
+        mute: isLive ? 1 : 0,
+        controls: isLive ? 0 : 1,
+        disablekb: isLive ? 1 : 0,
+        fs: isLive ? 0 : 1,
         iv_load_policy: 3,
         rel: 0,
         playsinline: 1,
@@ -52,6 +56,7 @@ export const useYouTubePlayer = (container, { videoId, title }) => {
       events: {
         onReady: (event) => {
           event.target.getIframe().setAttribute("title", toValue(title));
+          if (!isLive) return;
           event.target.mute();
           event.target.playVideo();
         },

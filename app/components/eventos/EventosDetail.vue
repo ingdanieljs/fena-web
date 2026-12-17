@@ -1,8 +1,9 @@
 <script setup>
 import infoContact from "~/constants/infoContact.js";
 
-// Detalle de un evento (data/events.js). Con stream, arriba va el directo con
-// los controles propios de la home; sin stream, la foto. Debajo de los puntos
+// Detalle de un evento (data/events.js). Con stream, arriba va el video: en
+// vivo con los controles propios de la home, y como retransmisión (sin live)
+// con los de YouTube; sin stream, la foto. Debajo de los puntos
 // van las tarjetas de resultados (si el evento tiene results) y de la
 // convocatoria en PDF.
 const props = defineProps({
@@ -23,7 +24,8 @@ const info = computed(() => [
 const playerBox = ref(null);
 const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
   videoId: () => props.event.stream,
-  title: () => `Transmisión en vivo: ${props.event.title}`,
+  title: () => `${props.event.live ? "Transmisión en vivo" : "Retransmisión"}: ${props.event.title}`,
+  live: () => Boolean(props.event.live),
 });
 </script>
 
@@ -31,9 +33,11 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
   <section class="event-detail">
     <div class="container">
       <div :class="['event-detail__media', { 'event-detail__media--stream': event.stream }]">
-        <div v-if="event.stream" class="home-events__player event-detail__player">
+        <div
+          v-if="event.stream"
+          :class="['home-events__player', 'event-detail__player', { 'home-events__player--replay': !event.live }]">
           <div ref="playerBox" class="home-events__player-frame"></div>
-          <div class="home-events__player-controls">
+          <div v-if="event.live" class="home-events__player-controls">
             <button
               type="button" class="home-events__player-btn"
               :aria-label="paused ? 'Reanudar transmisión' : 'Pausar transmisión'" @click="togglePlay">
@@ -58,7 +62,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
           <span class="news-card__day">{{ event.day }}</span>
           <span class="news-card__month">{{ event.month }}</span>
         </p>
-        <span v-if="event.live" class="home-events__live home-events__live--corner">En vivo</span>
+        <EventBadge :event="event" corner />
       </div>
 
       <div class="row">

@@ -753,6 +753,21 @@
   }
 }
 
+/* Retransmisión: amarillo FENA con texto azul marino y un ícono de play en
+   lugar del punto que late (ya no es en directo). */
+.home-events__live--replay {
+  background-color: var(--fena-accent);
+  color: var(--eduvers-black);
+}
+
+.home-events__live--replay::before {
+  content: none;
+}
+
+.home-events__live--replay .fa-play {
+  font-size: 10px;
+}
+
 .home-events__live--corner {
   position: absolute;
   top: 16px;
@@ -790,6 +805,12 @@
   height: 100%;
   border: 0;
   pointer-events: none;
+}
+
+/* La retransmisión usa los controles de YouTube (barra de tiempo, pantalla
+   completa), así que ahí el iframe sí recibe los clics. */
+.home-events__player--replay iframe {
+  pointer-events: auto;
 }
 
 /* En pantalla completa ocupa toda la pantalla (sin la proporción ni el
