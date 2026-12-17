@@ -2,7 +2,7 @@
  * FENA - JS de la plantilla adaptado a Nuxt (solo lo que usan las páginas).
  * initGlobal(): una sola vez (refresco de la animación de títulos).
  * initPage():   en cada navegación, sobre el DOM de la página actual
- *               (WOW, video emergente, contadores y animación de títulos).
+ *               (WOW, video emergente y animación de títulos).
  * Lo llama app/plugins/template.client.js
  */
 (function ($) {
@@ -104,16 +104,6 @@
         preloader: true,
 
         fixedContentPos: false
-      });
-    }
-
-    if ($(".odometer").length) {
-      var odo = $(".odometer");
-      odo.each(function () {
-        $(this).appear(function () {
-          var countNumber = $(this).attr("data-count");
-          $(this).html(countNumber);
-        });
       });
     }
 

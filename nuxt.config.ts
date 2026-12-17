@@ -22,13 +22,11 @@ const css = [
 ];
 
 // Solo los scripts de la plantilla que usa fena-template.js (WOW, video
-// emergente, contadores y animación de títulos). Se cargan al final del body
+// emergente y animación de títulos). Se cargan al final del body
 // sin defer para que window.FenaTemplate exista antes de que Nuxt hidrate la app.
 const js = [
   "jquery-latest.js",
-  "jquery.appear.min.js",
   "jquery.magnific-popup.min.js",
-  "odometer.min.js",
   "wow.js",
   "gsap/gsap.js",
   "gsap/ScrollTrigger.js",

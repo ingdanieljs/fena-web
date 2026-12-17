@@ -23,7 +23,7 @@
                   </div>
                   <div class="about-two__award-content">
                       <div class="about-two__award-count">
-                          <h3 class="odometer" data-count="45">00</h3>
+                          <OdometerCount tag="h3" :value="45" />
                           <span>+</span>
                       </div>
                       <p class="about-two__award-text">Récords nacionales</p>
@@ -31,7 +31,7 @@
               </div>
               <div class="about-two__happy-student">
                   <div class="about-two__happy-student-count">
-                      <h3 class="odometer" data-count="45">00</h3>
+                      <OdometerCount tag="h3" :value="45" />
                       <span>K</span>
                       <span>+</span>
                   </div>

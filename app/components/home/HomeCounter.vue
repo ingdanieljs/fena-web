@@ -17,8 +17,7 @@ import { stats } from "~/data/home.js";
           </div>
           <div>
             <p class="home-stats__value">
-              <!-- odometer lo anima fena-template.js con data-count -->
-              <span class="odometer" :data-count="stat.value">00</span>
+              <OdometerCount :value="stat.value" />
               <span v-if="stat.suffix">{{ stat.suffix }}</span>
             </p>
             <p class="home-stats__label">{{ stat.label }}</p>
