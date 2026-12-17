@@ -7,7 +7,7 @@
           </div>
           <div class="row">
               <!--Pricing One Single Start -->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="100ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="100ms">
                   <div class="pricing-one__single">
                       <h4 class="pricing-one__package-name"><a href="#">Deportistas</a></h4>
                       <div class="pricing-one__price-box">
@@ -29,7 +29,7 @@
               </div>
               <!--Pricing One Single End -->
               <!--Pricing One Single Start -->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="200ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="200ms">
                   <div class="pricing-one__single">
                       <h4 class="pricing-one__package-name"><a href="#">Máster</a></h4>
                       <div class="pricing-one__price-box">
@@ -51,7 +51,7 @@
               </div>
               <!--Pricing One Single End -->
               <!--Pricing One Single Start -->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="300ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="300ms">
                   <div class="pricing-one__single">
                       <h4 class="pricing-one__package-name"><a href="#">Entrenadores</a></h4>
                       <div class="pricing-one__price-box">
@@ -73,7 +73,7 @@
               </div>
               <!--Pricing One Single End -->
               <!--Pricing One Single Start -->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="400ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="400ms">
                   <div class="pricing-one__single">
                       <h4 class="pricing-one__package-name"><a href="#">Jueces</a></h4>
                       <div class="pricing-one__price-box">

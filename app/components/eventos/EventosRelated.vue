@@ -5,7 +5,7 @@
               <h3 class="related-event__title">Eventos relacionados</h3>
               <div class="related-event__carousel owl-theme owl-carousel">
                   <!--Event Two Single Start -->
-                  <div class="item wow fadeInUp" data-wow-delay="100ms">
+                  <div v-wow class="item wow fadeInUp" data-wow-delay="100ms">
                       <div class="events-two__single">
                           <div class="events-two__img">
                               <img src="/assets/images/resources/event-2-1.jpg" alt="">
@@ -33,7 +33,7 @@
                   </div>
                   <!--Event Two Single End -->
                   <!--Event Two Single Start -->
-                  <div class="item wow fadeInUp" data-wow-delay="200ms">
+                  <div v-wow class="item wow fadeInUp" data-wow-delay="200ms">
                       <div class="events-two__single">
                           <div class="events-two__img">
                               <img src="/assets/images/resources/event-2-2.jpg" alt="">
@@ -61,7 +61,7 @@
                   </div>
                   <!--Event Two Single End -->
                   <!--Event Two Single Start -->
-                  <div class="item wow fadeInUp" data-wow-delay="300ms">
+                  <div v-wow class="item wow fadeInUp" data-wow-delay="300ms">
                       <div class="events-two__single">
                           <div class="events-two__img">
                               <img src="/assets/images/resources/event-2-3.jpg" alt="">

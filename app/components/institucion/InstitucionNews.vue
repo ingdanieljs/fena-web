@@ -7,7 +7,7 @@
           </div>
           <div class="row">
               <!-- Blog One Single Start -->
-              <div class="col-xl-4 col-lg-6  wow fadeInLeft" data-wow-delay="100ms">
+              <div v-wow class="col-xl-4 col-lg-6  wow fadeInLeft" data-wow-delay="100ms">
                   <div class="blog-one__single">
                       <div class="blog-one__img">
                           <img src="/assets/images/blog/blog-1-1.jpg" alt="">
@@ -55,7 +55,7 @@
               </div>
               <!-- Blog One Single End -->
               <!-- Blog One Single Start -->
-              <div class="col-xl-4 col-lg-6  wow fadeInUp" data-wow-delay="200ms">
+              <div v-wow class="col-xl-4 col-lg-6  wow fadeInUp" data-wow-delay="200ms">
                   <div class="blog-one__single">
                       <div class="blog-one__img">
                           <img src="/assets/images/blog/blog-1-2.jpg" alt="">
@@ -103,7 +103,7 @@
               </div>
               <!-- Blog One Single End -->
               <!-- Blog One Single Start -->
-              <div class="col-xl-4 col-lg-6  wow fadeInRight" data-wow-delay="300ms">
+              <div v-wow class="col-xl-4 col-lg-6  wow fadeInRight" data-wow-delay="300ms">
                   <div class="blog-one__single">
                       <div class="blog-one__img">
                           <img src="/assets/images/blog/blog-1-3.jpg" alt="">

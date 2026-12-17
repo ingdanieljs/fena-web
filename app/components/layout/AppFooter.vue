@@ -20,7 +20,7 @@ const currentYear = new Date().getFullYear();
       <div class="container">
         <div class="site-footer__top-inner">
           <div class="row">
-            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
+            <div v-wow class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
               <div class="footer-widget__about">
                 <div class="footer-widget__about-logo">
                   <NuxtLink to="/"><img :src="brand.logoWhite" :alt="brand.name"></NuxtLink>
@@ -32,7 +32,7 @@ const currentYear = new Date().getFullYear();
                 </ul>
               </div>
             </div>
-            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
+            <div v-wow class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
               <div class="footer-widget__links">
                 <h4 class="footer-widget__title">Enlaces rápidos</h4>
                 <ul class="footer-widget__links-list list-unstyled">
@@ -42,7 +42,7 @@ const currentYear = new Date().getFullYear();
                 </ul>
               </div>
             </div>
-            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
+            <div v-wow class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
               <div class="footer-widget__contact-info">
                 <h4 class="footer-widget__title">Contacto</h4>
                 <div class="footer-widget__contact-info-box">
@@ -72,7 +72,7 @@ const currentYear = new Date().getFullYear();
               </div>
             </div>
             <!-- Suscripción al boletín: oculta por ahora (con ella las columnas eran col-xl-3).
-            <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
+            <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
               <div class="site-footer__newsletter">
                 <div class="footer-widget__title-box">
                   <h3 class="footer-widget__title">Suscríbete</h3>

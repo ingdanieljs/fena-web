@@ -5,7 +5,7 @@ class="admission-one__bg"
           style="background-image: url(/assets/images/backgrounds/admission-one-bg.jpg);"></div>
       <div class="container">
           <div class="row">
-              <div class="col-xl-6 col-lg-7 wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
+              <div v-wow class="col-xl-6 col-lg-7 wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
                   <div class="admission-one__left">
                       <div class="admission-one__form-inner">
                           <form class="contact-form-validated admission-one__form" method="post" novalidate="novalidate" @submit.prevent>

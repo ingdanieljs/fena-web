@@ -20,12 +20,11 @@ const css = [
   "denuncias.css",
 ];
 
-// Solo los scripts de la plantilla que usa fena-template.js (WOW y animación
-// de títulos). Se cargan al final del body
+// Solo los scripts de la plantilla que usa fena-template.js (animación de
+// títulos). Se cargan al final del body
 // sin defer para que window.FenaTemplate exista antes de que Nuxt hidrate la app.
 const js = [
   "jquery-latest.js",
-  "wow.js",
   "gsap/gsap.js",
   "gsap/ScrollTrigger.js",
   "gsap/SplitText.js",

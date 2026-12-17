@@ -8,7 +8,7 @@
           </div>
           <div class="row">
               <!--Instructors One Single Start-->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="100ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="100ms">
                   <div class="instructors-one__single">
                       <div class="instructors-one__img-box">
                           <div class="instructors-one__img">
@@ -50,7 +50,7 @@
               </div>
               <!--Instructors One Single End-->
               <!--Instructors One Single Start-->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="200ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="200ms">
                   <div class="instructors-one__single">
                       <div class="instructors-one__img-box">
                           <div class="instructors-one__img">
@@ -93,7 +93,7 @@
               </div>
               <!--Instructors One Single End-->
               <!--Instructors One Single Start-->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="300ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="300ms">
                   <div class="instructors-one__single">
                       <div class="instructors-one__img-box">
                           <div class="instructors-one__img">
@@ -135,7 +135,7 @@
               </div>
               <!--Instructors One Single End-->
               <!--Instructors One Single Start-->
-              <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="400ms">
+              <div v-wow class="col-xl-3 col-lg-6 col-md-6 wow fadeInRight" data-wow-delay="400ms">
                   <div class="instructors-one__single">
                       <div class="instructors-one__img-box">
                           <div class="instructors-one__img">

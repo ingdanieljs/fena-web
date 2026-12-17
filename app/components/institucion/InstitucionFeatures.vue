@@ -7,7 +7,7 @@
           </div>
           <div class="row">
               <!--Feature One Single Start-->
-              <div class="col-xl-4 col-lg-4 wow fadeInLeft" data-wow-delay="100ms">
+              <div v-wow class="col-xl-4 col-lg-4 wow fadeInLeft" data-wow-delay="100ms">
                   <div class="feature-one__single">
                       <div class="feature-one__count"></div>
                       <div class="feature-one__icon">
@@ -29,7 +29,7 @@ class="feature-one__content-bg"
               </div>
               <!--Feature One Single End-->
               <!--Feature One Single Start-->
-              <div class="col-xl-4 col-lg-4 wow fadeInUp" data-wow-delay="200ms">
+              <div v-wow class="col-xl-4 col-lg-4 wow fadeInUp" data-wow-delay="200ms">
                   <div class="feature-one__single">
                       <div class="feature-one__count"></div>
                       <div class="feature-one__icon">
@@ -51,7 +51,7 @@ class="feature-one__content-bg"
               </div>
               <!--Feature One Single End-->
               <!--Feature One Single Start-->
-              <div class="col-xl-4 col-lg-4 wow fadeInRight" data-wow-delay="300ms">
+              <div v-wow class="col-xl-4 col-lg-4 wow fadeInRight" data-wow-delay="300ms">
                   <div class="feature-one__single">
                       <div class="feature-one__count"></div>
                       <div class="feature-one__icon">

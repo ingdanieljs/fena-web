@@ -2,7 +2,7 @@
   <section class="about-two">
       <div class="container">
           <div class="row">
-              <div class="col-xl-6 wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
+              <div v-wow class="col-xl-6 wow slideInLeft" data-wow-delay="100ms" data-wow-duration="2500ms">
                   <div class="about-two__left">
                       <div class="about-two__img-box">
                           <div class="about-two__img">
