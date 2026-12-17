@@ -2,7 +2,8 @@
 import resultados from "~/data/resultados.js";
 
 // Histórico de resultados de un nadador: resumen (pruebas, medallas, mejor
-// puesto) y todas sus pruebas, de la más reciente a la más antigua, paginadas.
+// puesto) y todas sus pruebas, de la más reciente a la más antigua, con
+// scroll infinito (useInfiniteScroll).
 // Cada fila dice en qué competencia fue y enlaza a sus resultados completos.
 // Si nadó la misma prueba (y piscina) más de una vez, su mejor tiempo se marca.
 // entries: [{ meet, date, number, event, course, place, time?, status?, tie? }]
@@ -11,12 +12,9 @@ const props = defineProps({
   club: { type: Object, required: true },
 });
 
-const PER_PAGE = 10;
+const STEP = 10;
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const MEDAL_NAMES = ["oro", "plata", "bronce"];
-
-const page = ref(1);
-const list = ref(null);
 
 const meets = Object.fromEntries(resultados.map((meet) => [meet.slug, meet]));
 
@@ -54,7 +52,7 @@ const bestKeys = computed(() => {
 const history = computed(() =>
   [...props.entries].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.number - b.number),
 );
-const visible = computed(() => history.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
+const { visible, sentinel, hasMore } = useInfiniteScroll(history, { step: STEP });
 
 const medals = computed(() =>
   [1, 2, 3].map((place) => swum.value.filter((entry) => entry.place === place).length),
@@ -70,7 +68,6 @@ const stats = computed(() => [
   { label: "Mejor puesto", value: best.value },
 ]);
 
-watch(page, () => scrollToTop(list));
 </script>
 
 <template>
@@ -101,7 +98,7 @@ watch(page, () => scrollToTop(list));
           </div>
         </dl>
 
-        <div ref="list" class="athlete-results__panel">
+        <div class="athlete-results__panel">
           <table class="meet-table athlete-results__table">
             <thead>
               <tr>
@@ -138,7 +135,7 @@ watch(page, () => scrollToTop(list));
           </table>
         </div>
 
-        <AppPagination v-model="page" :total="history.length" :per-page="PER_PAGE" label="Páginas de resultados" />
+        <div v-if="hasMore" ref="sentinel" class="infinite-sentinel" aria-hidden="true"></div>
       </template>
       <p v-else class="directory__empty">Aún no hay resultados publicados de este atleta.</p>
     </div>

@@ -1,16 +1,15 @@
 <script setup>
-// Página de un club: cabecera con sus cifras y sus nadadores paginados, con
-// filtros por género y categoría (los mismos que tendrá la API).
+// Página de un club: cabecera con sus cifras y sus nadadores con scroll
+// infinito (useInfiniteScroll), con filtros por género y categoría (los
+// mismos que tendrá la API).
 const props = defineProps({
   club: { type: Object, required: true },
 });
 
-const PER_PAGE = 12;
+const STEP = 12;
 
 const gender = ref("all");
 const category = ref("all");
-const page = ref(1);
-const list = ref(null);
 
 const genders = [
   { id: "all", label: "Todos" },
@@ -33,16 +32,9 @@ const filtered = computed(() =>
       (category.value === "all" || athlete.category === category.value),
   ),
 );
-const visible = computed(() => filtered.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
-const range = computed(() => {
-  if (!filtered.value.length) return "";
-  const from = (page.value - 1) * PER_PAGE + 1;
-  const to = Math.min(page.value * PER_PAGE, filtered.value.length);
-  return `Mostrando ${from}–${to} de ${filtered.value.length}`;
-});
-
-watch([gender, category], () => (page.value = 1));
-watch(page, () => scrollToTop(list));
+const { visible, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
+const range = computed(() =>
+  (filtered.value.length ? `Mostrando ${visible.value.length} de ${filtered.value.length}` : ""));
 </script>
 
 <template>
@@ -62,7 +54,7 @@ watch(page, () => scrollToTop(list));
         </div>
       </div>
 
-      <div ref="list" class="club-page__list">
+      <div class="club-page__list">
         <div class="club-page__head">
           <h3 class="club-page__title">Atletas del club</h3>
           <p class="club-page__range" aria-live="polite">{{ range }}</p>
@@ -114,7 +106,7 @@ watch(page, () => scrollToTop(list));
         </ul>
         <p v-else class="directory__empty">No hay nadadores con estos filtros.</p>
 
-        <AppPagination v-model="page" :total="filtered.length" :per-page="PER_PAGE" label="Páginas de atletas" />
+        <div v-if="hasMore" ref="sentinel" class="infinite-sentinel" aria-hidden="true"></div>
       </div>
 
       <NuxtLink to="/atletas/clubes" class="club-page__back">

@@ -1,11 +1,14 @@
 <script setup>
+// variant "secondary": versión clara (fondo blanco y texto azul marino) para
+// distinguir una sección de otra, como Noticias Nacionales en la home.
 defineProps({
   post: { type: Object, required: true },
+  variant: { type: String, default: "" },
 });
 </script>
 
 <template>
-  <NuxtLink :to="`/noticias/${post.slug}`" class="news-card">
+  <NuxtLink :to="`/noticias/${post.slug}`" :class="['news-card', { 'news-card--secondary': variant === 'secondary' }]">
     <div class="news-card__media">
       <img
         :src="post.image" alt="" width="1024" height="683" loading="lazy" class="news-card__img"

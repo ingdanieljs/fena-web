@@ -12,7 +12,7 @@ import { nationalNews } from "~/data/news.js";
       </div>
       <ul class="home-news__list">
         <li v-for="post in nationalNews.slice(0, 3)" :key="post.slug">
-          <NewsCard :post="post" />
+          <NewsCard :post="post" variant="secondary" />
         </li>
       </ul>
       <div class="home-news__more">

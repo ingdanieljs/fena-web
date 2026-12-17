@@ -1773,7 +1773,7 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(15px);
-  transition: opacity 200ms linear, visibility 200ms linear, transform 200ms linear;
+  transition: opacity 200ms linear, visibility 200ms linear, transform 200ms linear, color 200ms linear;
 }
 
 .back-to-top.is-visible {
@@ -1792,6 +1792,7 @@
 .back-to-top__ring path {
   fill: none;
   stroke-width: 4;
+  transition: stroke 200ms linear;
 }
 
 .back-to-top__track {
@@ -1814,6 +1815,23 @@
 .back-to-top:focus-visible {
   outline: 3px solid var(--eduvers-black);
   outline-offset: 3px;
+}
+
+/* Sobre el footer azul marino: flecha, anillo y foco en blanco. */
+.back-to-top--light {
+  color: var(--eduvers-white);
+}
+
+.back-to-top--light .back-to-top__track {
+  stroke: rgba(var(--eduvers-white-rgb), .25);
+}
+
+.back-to-top--light .back-to-top__progress {
+  stroke: var(--eduvers-white);
+}
+
+.back-to-top--light:focus-visible {
+  outline-color: var(--eduvers-white);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2036,6 +2054,43 @@
 .news-card:focus-visible {
   outline: 3px solid var(--fena-accent);
   outline-offset: 3px;
+}
+
+/* Variante secundaria (Noticias Nacionales de la home): fondo blanco con
+   borde suave, título azul marino, categoría roja y texto gris. Conserva la
+   foto, la línea roja y la insignia de la fecha (con borde blanco para que
+   se monte sobre la unión). El foco va en azul marino: el amarillo no se ve
+   sobre blanco. */
+.news-card--secondary {
+  border: 1px solid rgba(var(--eduvers-black-rgb), .08);
+  background-color: var(--eduvers-white);
+  box-shadow: 0 10px 28px rgba(var(--eduvers-black-rgb), .08);
+}
+
+.news-card--secondary .news-card__badge {
+  border-color: var(--eduvers-white);
+  box-shadow: 0 4px 12px rgba(var(--eduvers-black-rgb), .18);
+}
+
+.news-card--secondary .news-card__category {
+  color: var(--eduvers-base);
+}
+
+.news-card--secondary .news-card__title,
+.news-card--secondary .news-card__more {
+  color: var(--eduvers-black);
+}
+
+.news-card--secondary .news-card__text {
+  color: var(--eduvers-gray);
+}
+
+.news-card--secondary .news-card__more .far {
+  color: var(--eduvers-base);
+}
+
+.news-card--secondary:focus-visible {
+  outline-color: var(--eduvers-black);
 }
 
 @media (max-width: 991px) {
@@ -4546,7 +4601,51 @@ a.athlete-profile__value:hover {
 }
 
 .calendar-hub__head .section-title {
+  margin-bottom: 0;
+}
+
+/* Título a la izquierda y años a la derecha; en pantallas chicas los años
+   bajan debajo del título. El año activo va en azul marino, como los chips. */
+.calendar-hub__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
   margin-bottom: 24px;
+}
+
+.calendar-hub__years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.calendar-hub__year {
+  padding: 7px 14px;
+  border: 1px solid rgba(var(--eduvers-black-rgb), .12);
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--eduvers-black);
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+
+.calendar-hub__year:hover {
+  border-color: var(--eduvers-black);
+}
+
+.calendar-hub__year.is-active {
+  border-color: var(--eduvers-black);
+  background-color: var(--eduvers-black);
+  color: var(--eduvers-white);
+}
+
+.calendar-hub__year:focus-visible {
+  outline: 3px solid var(--fena-accent);
+  outline-offset: 2px;
 }
 
 .calendar-hub__chips {
@@ -4559,67 +4658,49 @@ a.athlete-profile__value:hover {
   font-size: 14px;
 }
 
-/* Barra inferior: conteo a la izquierda y páginas a la derecha, con los
-   botones cuadrados de la paginación de la plantilla (.pg-pagination). */
+/* Debajo de las tarjetas, el conteo de lo que ya se cargó con el scroll
+   infinito. */
 .calendar-list {
   scroll-margin-top: 120px;
 }
 
-.calendar-pager {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-top: 44px;
-  padding-top: 24px;
+.calendar-list__count {
+  margin: 36px 0 0;
+  padding-top: 20px;
   border-top: 1px dashed var(--eduvers-bdr-color);
-}
-
-.calendar-pager__text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 16px;
-  margin: 0;
   font-size: 15px;
   color: var(--eduvers-gray);
 }
 
-.calendar-pager__list {
+/* Scroll infinito (useInfiniteScroll): marca vacía al final de cada listado
+   que, al acercarse a la pantalla, carga la siguiente tanda. Lleva un
+   círculo girando por si se alcanza a ver mientras se suman las filas. */
+.infinite-sentinel {
   display: flex;
-  gap: 10px;
-  margin: 0;
+  justify-content: center;
+  padding: 28px 0 8px;
 }
 
-.calendar-pager__btn {
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(var(--eduvers-black-rgb), .10);
-  border-radius: 10px;
-  background-color: transparent;
-  font-family: var(--eduvers-font-two);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--eduvers-black);
-  transition: all 500ms ease;
+.infinite-sentinel::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(var(--eduvers-black-rgb), .12);
+  border-top-color: var(--eduvers-base);
+  border-radius: 50%;
+  animation: infinite-sentinel-spin .8s linear infinite;
 }
 
-.calendar-pager__btn:not(:disabled):hover,
-.calendar-pager__btn.is-active {
-  border-color: var(--eduvers-black);
-  background-color: var(--eduvers-black);
-  color: var(--eduvers-white);
+@keyframes infinite-sentinel-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.calendar-pager__btn:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-}
-
-.calendar-pager__btn:focus-visible {
-  outline: 2px solid var(--eduvers-base);
-  outline-offset: 2px;
+@media (prefers-reduced-motion: reduce) {
+  .infinite-sentinel::before {
+    animation: none;
+  }
 }
 
 .calendar-empty {
@@ -6408,15 +6489,6 @@ html:has(.record-history[open]) {
 
 .meet__count strong {
   color: var(--eduvers-black);
-}
-
-.meet__more {
-  margin-top: 28px;
-  text-align: center;
-}
-
-.meet__more .thm-btn {
-  text-transform: none;
 }
 
 .meet__inline-btn {
@@ -8731,71 +8803,6 @@ a.contact-cards__value:hover {
   color: var(--eduvers-base);
 }
 
-/* Paginación */
-
-.pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 40px;
-}
-
-.pager__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pager__page,
-.pager__step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  height: 42px;
-  padding: 0 6px;
-  border: 1px solid var(--eduvers-bdr-color);
-  border-radius: 50%;
-  background-color: var(--eduvers-white);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--eduvers-black);
-  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
-}
-
-.pager__page:hover,
-.pager__step:hover:not(:disabled) {
-  border-color: var(--eduvers-black);
-}
-
-.pager__page.is-active {
-  border-color: var(--eduvers-base);
-  background-color: var(--eduvers-base);
-  color: var(--eduvers-white);
-}
-
-.pager__step:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.pager__page:focus-visible,
-.pager__step:focus-visible {
-  outline: 3px solid var(--eduvers-black);
-  outline-offset: 2px;
-}
-
-.pager__gap {
-  min-width: 20px;
-  font-weight: 700;
-  text-align: center;
-}
-
 @media (max-width: 1199px) {
   .athlete-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -8904,21 +8911,6 @@ a.contact-cards__value:hover {
 
   .club-hero__stat dd {
     font-size: 24px;
-  }
-
-  .pager {
-    gap: 6px;
-  }
-
-  .pager__list {
-    gap: 6px;
-  }
-
-  .pager__page,
-  .pager__step {
-    min-width: 38px;
-    height: 38px;
-    font-size: 15px;
   }
 }
 

@@ -13,12 +13,3 @@ export const genderLabel = (gender) => (gender === "F" ? "Femenino" : "Masculino
 
 // Categoría de edad del acta ("13-14", "18 y más") como etiqueta.
 export const categoryLabel = (category) => (/^\d/.test(category) && !category.includes("más") ? `${category} años` : category.replace(/^(\d+) y más$/, "$1 años y más"));
-
-// Al cambiar de página en un listado, vuelve al inicio del listado (sin
-// animación si el usuario pidió reducir el movimiento).
-export const scrollToTop = (target) => {
-  const element = target?.value;
-  if (!import.meta.client || !element) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  element.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-};

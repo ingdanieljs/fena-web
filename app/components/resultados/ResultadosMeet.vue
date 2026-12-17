@@ -16,7 +16,7 @@ const VIEWS = [
 ];
 const GENDERS = { F: "Mujeres", M: "Varones", X: "Mixto" };
 const PODIUM = 3; // filas visibles de cada prueba antes de "ver todos"
-const PER_PAGE = 12; // pruebas por tanda
+const STEP = 12; // pruebas por tanda del scroll infinito
 
 const view = ref("resultados");
 const session = ref("all");
@@ -24,7 +24,6 @@ const gender = ref("all");
 const group = ref("all");
 const eventKey = ref("all");
 const query = ref("");
-const limit = ref(PER_PAGE);
 const expanded = ref([]);
 
 const views = computed(() => VIEWS.filter((item) =>
@@ -83,9 +82,8 @@ const rowCount = computed(() => filtered.value.reduce((sum, item) => sum + item.
 const isFiltered = computed(() => session.value !== "all" || gender.value !== "all" || group.value !== "all"
   || eventKey.value !== "all" || Boolean(needle.value));
 
-watch([session, gender, group, eventKey, needle], () => {
-  limit.value = PER_PAGE;
-});
+// Las pruebas se van sumando al bajar; al cambiar un filtro vuelve a empezar.
+const { visible: shownEvents, sentinel, hasMore } = useInfiniteScroll(filtered, { step: STEP });
 
 function reset() {
   session.value = "all";
@@ -245,7 +243,7 @@ const pointsByGender = computed(() => ["F", "M"]
           </div>
         </div>
 
-        <article v-for="item in filtered.slice(0, limit)" :key="item.event.key" class="meet-event">
+        <article v-for="item in shownEvents" :key="item.event.key" class="meet-event">
           <header class="meet-event__head">
             <span class="meet-event__number">Prueba {{ item.event.number }}</span>
             <h3 class="meet-event__title">{{ item.event.name }}</h3>
@@ -311,11 +309,7 @@ const pointsByGender = computed(() => ["F", "M"]
           No hay resultados con estos filtros.
           <button type="button" class="meet__inline-btn" @click="reset">Quitar filtros</button>
         </p>
-        <div v-if="filtered.length > limit" class="meet__more">
-          <button type="button" class="thm-btn" @click="limit += PER_PAGE">
-            Ver más pruebas ({{ filtered.length - limit }} restantes)<span class="far fa-chevron-down"></span>
-          </button>
-        </div>
+        <div v-if="hasMore" ref="sentinel" class="infinite-sentinel" aria-hidden="true"></div>
       </div>
 
       <!-- Medallero -->
