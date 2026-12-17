@@ -17,7 +17,7 @@ defineProps({
     <div class="container">
       <div class="event-hub__head">
         <div class="section-title text-left sec-title-animation animation-style2">
-          <h2 id="discipline-events-title" class="section-title__title title-animation">
+          <h2 id="discipline-events-title" v-title-animation class="section-title__title title-animation">
             Eventos de <span>{{ discipline.title }}</span>
           </h2>
         </div>

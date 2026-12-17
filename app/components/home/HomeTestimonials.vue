@@ -28,7 +28,7 @@ const testimonials = [
   <section id="testimonial" class="testimonial-two">
       <div class="container">
           <div class="section-title text-left sec-title-animation animation-style2">
-              <h2 class="section-title__title title-animation">
+              <h2 v-title-animation class="section-title__title title-animation">
                   <!-- Título cambiable: Institución lo usa como "La voz de nuestros clubes". -->
                   <slot name="title">Construyendo una comunidad
                       <br>en torno a la <span>natación</span>.</slot>

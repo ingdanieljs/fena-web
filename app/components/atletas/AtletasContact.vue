@@ -4,7 +4,7 @@
       <div
         class="section-title text-center sec-title-animation animation-style1"
       >
-        <h2 class="section-title__title title-animation">
+        <h2 v-title-animation class="section-title__title title-animation">
           Escríbenos un mensaje
         </h2>
       </div>

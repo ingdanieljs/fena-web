@@ -15,7 +15,7 @@ const stats = [
     <div class="container">
       <div class="inst-story__inner">
         <div class="section-title text-center sec-title-animation animation-style1">
-          <h2 id="inst-story-title" class="section-title__title title-animation">Historia
+          <h2 id="inst-story-title" v-title-animation class="section-title__title title-animation">Historia
             <span>institucional</span></h2>
         </div>
         <p class="inst-story__text">{{ summary }}</p>

@@ -27,7 +27,7 @@ const onKeydown = (event, index) => {
         <div class="col-xl-6">
           <div class="inst-about__content">
             <div class="section-title text-left sec-title-animation animation-style2">
-              <h2 class="section-title__title title-animation">El organismo rector de la natación en
+              <h2 v-title-animation class="section-title__title title-animation">El organismo rector de la natación en
                 <span>Ecuador</span></h2>
             </div>
             <p class="inst-about__text">Planificamos, dirigimos y regulamos las disciplinas acuáticas,

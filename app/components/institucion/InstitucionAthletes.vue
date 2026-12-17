@@ -2,7 +2,7 @@
   <section class="instructors-one">
       <div class="container">
           <div class="section-title text-center sec-title-animation animation-style1">
-              <h2 class="section-title__title title-animation">Conoce a quienes representan<br> a la
+              <h2 v-title-animation class="section-title__title title-animation">Conoce a quienes representan<br> a la
                   <span>Selección</span>
                   Nacional.</h2>
           </div>

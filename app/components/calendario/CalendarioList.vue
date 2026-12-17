@@ -44,7 +44,7 @@ const { visible, hasMore } = useInfiniteList(filtered, { step: STEP });
       <div class="calendar-hub__head">
         <div class="calendar-hub__top">
           <div class="section-title text-left sec-title-animation animation-style2">
-            <h2 id="calendar-hub-title" class="section-title__title title-animation">Calendario <span>FENA</span></h2>
+            <h2 id="calendar-hub-title" v-title-animation class="section-title__title title-animation">Calendario <span>FENA</span></h2>
           </div>
           <nav class="calendar-hub__years" aria-label="Filtrar por año">
             <NuxtLink

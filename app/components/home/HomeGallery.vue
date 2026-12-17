@@ -2,7 +2,7 @@
   <section class="campus-one">
       <div class="container">
           <div class="section-title text-center sec-title-animation animation-style1">
-              <h2 class="section-title__title title-animation">Vive la natación más allá<br> de la
+              <h2 v-title-animation class="section-title__title title-animation">Vive la natación más allá<br> de la
                   <span>competencia</span>
               </h2>
           </div>

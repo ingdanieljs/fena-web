@@ -38,7 +38,7 @@ const openCv = (person) => {
     :aria-labelledby="slots.title ? `${id}-title` : undefined" :aria-label="slots.title ? undefined : label">
     <div class="container">
       <div v-if="slots.title" class="section-title text-center sec-title-animation animation-style1">
-        <h2 :id="`${id}-title`" class="section-title__title title-animation">
+        <h2 :id="`${id}-title`" v-title-animation class="section-title__title title-animation">
           <slot name="title" />
         </h2>
       </div>

@@ -12,7 +12,7 @@ const latest = documentos.slice(0, LATEST);
   <section v-if="latest.length" id="documentos" class="inst-docs" aria-labelledby="inst-docs-title">
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
-        <h2 id="inst-docs-title" class="section-title__title title-animation">Asambleas y
+        <h2 id="inst-docs-title" v-title-animation class="section-title__title title-animation">Asambleas y
           <span>documentos</span></h2>
       </div>
       <p class="inst-docs__intro">

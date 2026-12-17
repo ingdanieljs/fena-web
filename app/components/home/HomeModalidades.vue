@@ -9,7 +9,7 @@ const NuxtLink = resolveComponent("NuxtLink");
   <section id="departments" class="home-modalidades" aria-labelledby="home-modalidades-title">
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
-        <h2 id="home-modalidades-title" class="section-title__title title-animation">Conoce nuestras<br> <span>modalidades</span>
+        <h2 id="home-modalidades-title" v-title-animation class="section-title__title title-animation">Conoce nuestras<br> <span>modalidades</span>
         </h2>
       </div>
       <ul class="home-modalidades__list">

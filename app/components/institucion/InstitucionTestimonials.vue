@@ -2,7 +2,7 @@
   <section class="testimonial-one">
       <div class="container">
           <div class="section-title text-left sec-title-animation animation-style2">
-              <h2 class="section-title__title title-animation">La voz de nuestros <br> <span>clubes</span>
+              <h2 v-title-animation class="section-title__title title-animation">La voz de nuestros <br> <span>clubes</span>
               </h2>
           </div>
           <div class="testimonial-one__inner">

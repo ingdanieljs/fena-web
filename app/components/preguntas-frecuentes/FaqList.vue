@@ -29,7 +29,7 @@ const toggle = (question) => {
         <div class="col-xl-4 col-lg-5">
           <aside class="faq-hub__aside">
             <div class="section-title text-left sec-title-animation animation-style2">
-              <h2 class="section-title__title title-animation">Resolvemos tus <span>dudas</span></h2>
+              <h2 v-title-animation class="section-title__title title-animation">Resolvemos tus <span>dudas</span></h2>
             </div>
             <p class="faq-hub__intro">Encuentra respuestas sobre licencias, competencias y trámites de la
               federación.</p>

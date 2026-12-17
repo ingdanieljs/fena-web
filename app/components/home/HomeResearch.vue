@@ -2,7 +2,7 @@
   <section class="research-one">
       <div class="container">
           <div class="section-title text-center sec-title-animation animation-style1">
-              <h2 class="section-title__title title-animation">Compromiso con el<br> desarrollo de la
+              <h2 v-title-animation class="section-title__title title-animation">Compromiso con el<br> desarrollo de la
                   <span>natación</span>
               </h2>
           </div>

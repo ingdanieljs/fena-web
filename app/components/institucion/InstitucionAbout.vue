@@ -10,7 +10,7 @@
                           <img src="/assets/images/shapes/about-one-right-shape-1.png" alt="">
                       </div>
                       <div class="section-title text-left sec-title-animation animation-style2">
-                          <h2 class="section-title__title title-animation">Impulsamos el desarrollo de la
+                          <h2 v-title-animation class="section-title__title title-animation">Impulsamos el desarrollo de la
                               natación en <span>Ecuador</span>.</h2>
                       </div>
                       <p class="about-one__text">FENA es el organismo rector de la natación en Ecuador.

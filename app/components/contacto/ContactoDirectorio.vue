@@ -43,7 +43,7 @@ const messageOf = (email) => (notice.value?.email === email ? notice.value.messa
     <div class="container">
       <div class="contact-directory__head">
         <div class="section-title text-left sec-title-animation animation-style2">
-          <h2 id="contact-directory-title" class="section-title__title title-animation">
+          <h2 id="contact-directory-title" v-title-animation class="section-title__title title-animation">
             Directorio de <span>correos</span>
           </h2>
         </div>

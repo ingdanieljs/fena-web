@@ -20,16 +20,11 @@ const css = [
   "denuncias.css",
 ];
 
-// Solo los scripts de la plantilla que usa fena-template.js (animación de
-// títulos). Se cargan al final del body
-// sin defer para que window.FenaTemplate exista antes de que Nuxt hidrate la app.
+// Formularios de denuncias (JS propio, sin jQuery). Se carga al final del
+// body sin defer para que window.FenaDenuncias exista antes de que Nuxt
+// hidrate la app; lo inicia app/plugins/denuncias.client.js.
 const js = [
-  "jquery-latest.js",
-  "gsap/gsap.js",
-  "gsap/ScrollTrigger.js",
-  "gsap/SplitText.js",
   "denuncias.js",
-  "fena-template.js",
 ];
 
 export default defineNuxtConfig({

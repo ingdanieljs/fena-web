@@ -27,7 +27,7 @@ const facts = [
           <div class="story-founding__content">
             <p class="story-founding__kicker">Fundación</p>
             <div class="section-title text-left sec-title-animation animation-style2">
-              <h2 id="story-founding-title" class="section-title__title title-animation">Nace la
+              <h2 id="story-founding-title" v-title-animation class="section-title__title title-animation">Nace la
                 <span>federación</span></h2>
             </div>
             <p v-for="paragraph in foundation.text" :key="paragraph" class="story-founding__text">{{ paragraph }}</p>

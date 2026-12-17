@@ -2,7 +2,7 @@
   <section class="pricing-one">
       <div class="container">
           <div class="section-title text-center sec-title-animation animation-style1">
-              <h2 class="section-title__title title-animation">Habilita tu temporada, <br>compite
+              <h2 v-title-animation class="section-title__title title-animation">Habilita tu temporada, <br>compite
                   <span>avalado</span></h2>
           </div>
           <div class="row">

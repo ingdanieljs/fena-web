@@ -45,7 +45,7 @@
               <div class="col-xl-6">
                   <div class="about-two__right">
                       <div class="section-title text-left sec-title-animation animation-style2">
-                          <h2 class="section-title__title title-animation">Comprometidos con el desarrollo y la
+                          <h2 v-title-animation class="section-title__title title-animation">Comprometidos con el desarrollo y la
                               <span>excelencia</span></h2>
                       </div>
                       <p class="about-two__text">Organizamos, regulamos y promovemos la natación, aguas abiertas,

@@ -2,7 +2,7 @@
   <section class="blog-one">
       <div class="container">
           <div class="section-title text-center sec-title-animation animation-style1">
-              <h2 class="section-title__title title-animation">Noticias y novedades de<br> la
+              <h2 v-title-animation class="section-title__title title-animation">Noticias y novedades de<br> la
                   <span>natación</span>.</h2>
           </div>
           <div class="row">

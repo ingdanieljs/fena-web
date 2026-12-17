@@ -2,7 +2,7 @@
   <section class="feature-one">
       <div class="container">
           <div class="section-title text-center sec-title-animation animation-style1">
-              <h2 class="section-title__title title-animation">La natación al servicio <br>de <span>todos</span>
+              <h2 v-title-animation class="section-title__title title-animation">La natación al servicio <br>de <span>todos</span>
               </h2>
           </div>
           <div class="row">

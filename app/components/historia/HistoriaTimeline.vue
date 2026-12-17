@@ -10,7 +10,7 @@ import { milestones } from "~/data/historia.js";
   <section class="story-timeline" aria-labelledby="story-timeline-title">
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
-        <h2 id="story-timeline-title" class="section-title__title title-animation">
+        <h2 id="story-timeline-title" v-title-animation class="section-title__title title-animation">
           Nuestra <span>trayectoria</span>
         </h2>
       </div>

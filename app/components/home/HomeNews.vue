@@ -6,7 +6,7 @@ import { nationalNews } from "~/data/news.js";
   <section id="blog" class="home-news" aria-labelledby="home-news-title">
     <div class="container">
       <div class="section-title text-center sec-title-animation animation-style1">
-        <h2 id="home-news-title" class="section-title__title title-animation">
+        <h2 id="home-news-title" v-title-animation class="section-title__title title-animation">
           Noticias <span>Nacionales</span>
         </h2>
       </div>

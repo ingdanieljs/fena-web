@@ -289,7 +289,7 @@
     }
   }
 
-  // Nuxt llama init() después de cada navegación (app/plugins/template.client.js).
+  // Nuxt llama init() después de cada navegación (app/plugins/denuncias.client.js).
   // data-dn-ready evita enlazar dos veces el mismo formulario.
   function init() {
     var den = document.getElementById("dnForm");

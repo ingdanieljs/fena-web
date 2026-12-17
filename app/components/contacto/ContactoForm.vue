@@ -16,7 +16,7 @@ const fields = [
         <div class="col-xl-7 col-lg-7">
           <div class="contact-hub__form-card">
             <div class="section-title text-left sec-title-animation animation-style2">
-              <h2 class="section-title__title title-animation">Envíanos un <span>mensaje</span></h2>
+              <h2 v-title-animation class="section-title__title title-animation">Envíanos un <span>mensaje</span></h2>
             </div>
             <p class="contact-hub__intro">Cuéntanos tu consulta y te responderemos lo antes posible.</p>
             <!-- Sin backend todavía: el envío no hace nada. -->

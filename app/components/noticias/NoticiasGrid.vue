@@ -20,7 +20,7 @@ const filtered = computed(() => news.filter((post) =>
     <div class="container">
       <div class="event-hub__head">
         <div class="section-title text-left sec-title-animation animation-style2">
-          <h2 id="news-hub-title" class="section-title__title title-animation">Noticias y <span>novedades</span></h2>
+          <h2 id="news-hub-title" v-title-animation class="section-title__title title-animation">Noticias y <span>novedades</span></h2>
         </div>
         <nav class="faq-hub__filters event-hub__filters" aria-label="Filtrar por categoría">
           <NuxtLink
