@@ -1,7 +1,7 @@
 <script setup>
-// Marca de transmisión de un evento: "En vivo" (live + stream, con el punto
-// que late) o "Retransmisión" (stream sin live: el directo ya terminó y queda
-// el video). Sin stream ni live no muestra nada.
+// Marca "En vivo" de un evento (live, con el punto que late). Los eventos con
+// retransmisión no llevan marca en las tarjetas: los videos se ven en el
+// detalle.
 defineProps({
   event: { type: Object, required: true },
   corner: { type: Boolean, default: false },
@@ -13,8 +13,4 @@ defineProps({
     v-if="event.live"
     :class="['home-events__live', { 'home-events__live--corner': corner }]"
   >En vivo</span>
-  <span
-    v-else-if="event.stream"
-    :class="['home-events__live', 'home-events__live--replay', { 'home-events__live--corner': corner }]"
-  ><span class="fas fa-play" aria-hidden="true"></span>Retransmisión</span>
 </template>

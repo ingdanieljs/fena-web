@@ -10,11 +10,11 @@ const ordered = computed(() => {
 
 // Directo de YouTube en la tarjeta grande (solo en vivo: una retransmisión
 // conserva su foto y el video se abre desde el detalle del evento).
-const isStream = (event) => event.live && event.stream;
+const isStream = (event) => Boolean(event.live && eventLatestStream(event));
 const streamEvent = computed(() => (isStream(ordered.value[0]) ? ordered.value[0] : null));
 const playerBox = ref(null);
-const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
-  videoId: () => streamEvent.value?.stream,
+const { muted, paused, idle, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
+  videoId: () => (streamEvent.value ? eventLatestStream(streamEvent.value)?.id : undefined),
   title: () => `Transmisión en vivo: ${streamEvent.value?.title}`,
 });
 </script>
@@ -32,7 +32,7 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
           <!-- Directo: el reproductor no puede ir dentro de un link, así que
                el link queda en la franja de información de abajo. -->
           <div v-if="index === 0 && isStream(event)" class="home-events__card home-events__card--stream">
-            <div class="home-events__player">
+            <div :class="['home-events__player', { 'is-idle': idle }]">
               <div ref="playerBox" class="home-events__player-frame"></div>
               <div class="home-events__player-controls">
                 <button

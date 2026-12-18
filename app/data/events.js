@@ -1,11 +1,18 @@
 // Eventos de la home (/), el calendario (/calendario) y el detalle (/eventos/[slug]).
 // Orden: del más nuevo al más antiguo (la home toma los 4 primeros; el
 // calendario además los ordena por fecha).
-// live: true marca el evento en vivo (va en la tarjeta grande de la home);
-// stream: ID del video de YouTube de la transmisión. Cuando el directo
-// termina se quita live y se deja stream: el evento lleva la marca
-// "Retransmisión", conserva su foto y en el detalle el botón "Ver
-// retransmisión" la cambia por el video.
+// streams: videos de YouTube del evento, uno por fila y en orden:
+//   { date: "AAAA-MM-DD", video: ID o link de YouTube, title: opcional }.
+//   Sin title se nombra solo: "Jornada N" según el día del evento, y si hay
+//   varios sin título el mismo día, "Jornada N · Parte 1", "Parte 2"…
+//   (utils/eventStreams.js). Con más de uno, el detalle muestra la lista.
+// stream: un solo video (forma corta, equivale a streams con uno del día de
+//   inicio).
+// live: true marca el evento en vivo (va en la tarjeta grande de la home) y
+// el último video de la lista es el directo: cada día se agrega una fila.
+// Cuando termina se pone live: false y quedan los videos: el evento lleva
+// la marca "Retransmisión", conserva su foto y en el detalle el botón "Ver
+// retransmisión" la cambia por el último video.
 // start / end: desde y hasta (AAAA-MM-DD). end solo en los de varios días.
 // Ordenan el calendario, dan el año del filtro y el recuadro de fecha:
 // antes del evento marca el inicio, mientras dura el día en curso y al
@@ -68,7 +75,11 @@ const events = [
     convocatoria: "/docs/convocatorias/xvi-campeonato-nacional-interclubes-diana-quintana-noboa.pdf",
     results: "circuito-futuras-promesas-parada-final-2026",
     live: false,
-    stream: "pDjIGQvC0G4",
+    streams: [
+      { date: "2026-12-16", video: "7Lj4fY3j8BI" },
+      { date: "2026-12-16", video: "YTV1BDD3Mew" },
+      { date: "2026-12-17", video: "pDjIGQvC0G4" },
+    ],
     detail: {
       description: "Última parada del Circuito Futuras Promesas 2026, que se nada junto al XVI Campeonato Nacional Interclubes Diana Quintana Noboa en la piscina de 50 m del Club Deportivo Diana Quintana. Cuatro jornadas, del martes 15 al viernes 18 de diciembre, que cierran la clasificación final del circuito.",
       fee: "$35.00 por nadador · $6.00 por relevo",

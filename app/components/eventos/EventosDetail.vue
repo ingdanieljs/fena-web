@@ -1,11 +1,14 @@
 <script setup>
 import infoContact from "~/constants/infoContact.js";
 
-// Detalle de un evento (data/events.js). En vivo (live + stream), arriba va
-// el directo con los controles propios de la home. Con retransmisión (stream
-// sin live) va la foto y la marca amarilla de la esquina es el botón "Ver
-// retransmisión", que la cambia por el video con los controles de YouTube.
-// Sin stream, solo la foto. Debajo de los puntos
+// Detalle de un evento (data/events.js). En vivo, arriba va el directo con
+// los controles propios de la home. Con retransmisiones (videos sin live)
+// va la foto, y debajo la lista de retransmisiones (streams,
+// utils/eventStreams.js), de la más nueva a la más vieja, con su miniatura,
+// fecha (el mismo recuadro que la foto del evento) y nombre: al elegir una,
+// la foto se cambia por ese video, con los mismos botones del directo más
+// la barra de tiempo; un clic en el video lo pausa o reanuda. Sin videos,
+// solo la foto. Debajo de los puntos
 // van las tarjetas de resultados (si el evento tiene results) y de la
 // convocatoria en PDF.
 const props = defineProps({
@@ -23,29 +26,66 @@ const info = computed(() => [
   { icon: "fas fa-flag", label: "Categoría", value: `${props.event.discipline} · ${props.event.category}` },
 ].filter(Boolean));
 
-const replaying = ref(false);
-const showVideo = computed(() => Boolean(props.event.stream) && (props.event.live || replaying.value));
+const streams = computed(() => eventStreams(props.event));
+// selected: índice del video elegido; null mientras no se elige ninguno (en
+// vivo se ve el directo, que es el último; si no, la foto).
+const selected = ref(null);
+const currentIndex = computed(() => selected.value ?? streams.value.length - 1);
+const current = computed(() => streams.value[currentIndex.value] ?? null);
+const showVideo = computed(() => Boolean(current.value) && (Boolean(props.event.live) || selected.value !== null));
+const playingLive = computed(() => Boolean(current.value?.live));
+// La lista se muestra de la más nueva a la más vieja; index es su lugar en
+// streams.
+const listed = computed(() => streams.value.map((stream, index) => ({ ...stream, index })).reverse());
+
+const media = useTemplateRef("media");
+const play = (index) => {
+  selected.value = index;
+  // En celular la lista puede quedar debajo del reproductor fuera de vista.
+  media.value?.scrollIntoView({ block: "nearest" });
+};
 
 const playerBox = ref(null);
-const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggleFullscreen } = useYouTubePlayer(playerBox, {
-  videoId: () => props.event.stream,
-  title: () => `${props.event.live ? "Transmisión en vivo" : "Retransmisión"}: ${props.event.title}`,
-  live: () => Boolean(props.event.live),
+const {
+  muted, paused, idle, currentTime, duration, canFullscreen, fullscreen,
+  toggleSound, togglePlay, tapToggle, toggleFullscreen, seek,
+} = useYouTubePlayer(playerBox, {
+  videoId: () => current.value?.id,
+  title: () => `${playingLive.value ? "Transmisión en vivo" : "Retransmisión"}: ${props.event.title} · ${current.value?.label}`,
+  live: () => playingLive.value,
 });
+const what = computed(() => (playingLive.value ? "transmisión" : "video"));
+const progress = computed(() => (duration.value ? (currentTime.value / duration.value) * 100 : 0));
 </script>
 
 <template>
   <section class="event-detail">
     <div class="container">
-      <div :class="['event-detail__media', { 'event-detail__media--stream': showVideo }]">
+      <div ref="media" :class="['event-detail__media', { 'event-detail__media--stream': showVideo }]">
         <div
           v-if="showVideo"
-          :class="['home-events__player', 'event-detail__player', { 'home-events__player--replay': !event.live }]">
-          <div ref="playerBox" class="home-events__player-frame"></div>
-          <div v-if="event.live" class="home-events__player-controls">
+          :class="['home-events__player', 'event-detail__player', { 'is-idle': idle }]">
+          <div ref="playerBox" class="home-events__player-frame" @click="playingLive || tapToggle()"></div>
+          <div :class="['home-events__player-controls', { 'home-events__player-controls--replay': !playingLive }]">
+            <template v-if="!playingLive">
+              <span class="home-events__player-seek" :style="{ '--seek': progress / 100 }">
+                <input
+                  type="range" class="home-events__player-range" min="0" :max="Math.floor(duration)" step="1"
+                  :value="Math.floor(currentTime)" aria-label="Posición del video"
+                  :aria-valuetext="`${formatClock(currentTime)} de ${formatClock(duration)}`"
+                  @input="seek($event.target.valueAsNumber, false)"
+                  @change="seek($event.target.valueAsNumber, true)">
+                <span class="home-events__player-swimmer" aria-hidden="true">
+                  <span class="fas fa-swimmer"></span>
+                </span>
+              </span>
+              <span class="home-events__player-time" aria-hidden="true">
+                {{ formatClock(currentTime) }} / {{ formatClock(duration) }}
+              </span>
+            </template>
             <button
               type="button" class="home-events__player-btn"
-              :aria-label="paused ? 'Reanudar transmisión' : 'Pausar transmisión'" @click="togglePlay">
+              :aria-label="paused ? `Reanudar ${what}` : `Pausar ${what}`" @click="togglePlay">
               <span :class="['fas', paused ? 'fa-play' : 'fa-pause']" aria-hidden="true"></span>
             </button>
             <button
@@ -66,13 +106,35 @@ const { muted, paused, canFullscreen, fullscreen, toggleSound, togglePlay, toggl
         <p class="news-card__date event-detail__date">
           <EventDate :event="event" />
         </p>
-        <button
-          v-if="event.stream && !showVideo" type="button"
-          class="home-events__live home-events__live--replay home-events__live--corner event-detail__replay"
-          @click="replaying = true">
-          <span class="fas fa-play" aria-hidden="true"></span>Ver retransmisión
-        </button>
-        <EventBadge v-else-if="event.live" :event="event" corner />
+        <EventBadge v-if="playingLive" :event="event" corner />
+      </div>
+
+      <div v-if="streams.length" class="event-streams" role="group" aria-labelledby="event-streams-title">
+        <p id="event-streams-title" class="event-streams__title">Retransmisiones del evento</p>
+        <ul class="event-streams__list">
+          <li v-for="stream in listed" :key="`${stream.id}-${stream.index}`">
+            <button
+              type="button" class="event-streams__item"
+              :aria-current="showVideo && stream.index === currentIndex ? 'true' : undefined"
+              @click="play(stream.index)">
+              <span class="event-streams__thumb">
+                <img
+                  :src="`https://i.ytimg.com/vi/${stream.id}/mqdefault.jpg`" alt=""
+                  width="320" height="180" loading="lazy">
+                <span class="event-streams__play" aria-hidden="true"><span class="fas fa-play"></span></span>
+                <span class="news-card__date event-streams__date">
+                  <span class="news-card__day">{{ stream.day }}</span>
+                  <span class="news-card__month">{{ stream.month }}</span>
+                </span>
+                <span v-if="stream.live" class="home-events__live event-streams__live">En vivo</span>
+                <span v-if="showVideo && stream.index === currentIndex" class="event-streams__now">
+                  <span class="fas fa-play" aria-hidden="true"></span>Reproduciendo
+                </span>
+              </span>
+              <span class="event-streams__body">{{ stream.label }}</span>
+            </button>
+          </li>
+        </ul>
       </div>
 
       <div class="row">
