@@ -39,7 +39,8 @@ const loadApi = () => {
 // (useIntersectionObserver), aunque aparezca después del montaje. Si cambia
 // el video o el modo (directo / retransmisión) se vuelve a crear, porque los
 // controles se fijan al crearlo; así se pasa de una jornada a otra.
-// Controles que se esconden (idle), como en YouTube: mientras el video corre,
+// Controles que se esconden (idle), solo en la retransmisión (el directo los
+// deja siempre a la vista), como en YouTube: mientras el video corre,
 // a los 3 s sin mover el mouse (o al salir de él) se ocultan con el
 // cursor; vuelven al mover el mouse, tocar o usar el teclado dentro, y en
 // pausa o con el foco dentro quedan siempre. En pantalla táctil el toque
@@ -67,7 +68,7 @@ export const useYouTubePlayer = (container, { videoId, title, live = () => true 
   const idle = ref(false);
   const isPlaying = () => player?.getPlayerState?.() === 1;
   const hide = () => {
-    if (isPlaying() && !box.value?.matches(":focus-within")) idle.value = true;
+    if (!toValue(live) && isPlaying() && !box.value?.matches(":focus-within")) idle.value = true;
   };
   const { start: hideLater, stop: keepShown } = useTimeoutFn(hide, 3000, { immediate: false });
   const wake = () => {
