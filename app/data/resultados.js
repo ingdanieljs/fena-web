@@ -5,6 +5,8 @@
 // en su página, para no cargarlo en el resto del sitio.
 // docs: los PDF originales, en public/docs/resultados/<slug>/. Con el evento en
 // curso se publica cada jornada al cerrarla (se suma un --session y su PDF).
+// Si las actas escriben distinto un club o traen mal un nombre, las
+// correcciones van en scripts/resultados-alias/<slug>.json (--aliases).
 const DOCS = "/docs/resultados";
 
 const resultados = [
@@ -19,6 +21,8 @@ const resultados = [
     image: "/assets/images/img_bank/img_32.webp",
     docs: [
       { label: "Resultados · Jornada 1", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-1.pdf` },
+      { label: "Resultados · Jornada 2", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-2.pdf` },
+      { label: "Resultados · Jornada 3", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-3.pdf` },
     ],
     load: () => import("./resultados/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026.json"),
   },
@@ -33,6 +37,7 @@ const resultados = [
     image: "/assets/images/img_bank/img_48.webp",
     docs: [
       { label: "Resultados · Jornada 1", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/jornada-1.pdf` },
+      { label: "Resultados · Jornada 2", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/jornada-2.pdf` },
     ],
     load: () => import("./resultados/circuito-futuras-promesas-parada-final-2026.json"),
   },

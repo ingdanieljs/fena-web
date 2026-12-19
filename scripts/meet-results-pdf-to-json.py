@@ -12,7 +12,14 @@ Uso:
       --name "V Copa Delfines Swim Club" \
       --session jornada1.pdf --session jornada2.pdf ... \
       [--medals medallero.pdf] [--points marca-tecnica.pdf] \
+      [--aliases scripts/resultados-alias/<slug>.json] \
       --out app/data/resultados/v-copa-delfines-swim-club-2026.json
+
+--aliases: correcciones de la competencia en un JSON {"teams": {...},
+"names": {...}} (texto leído -> texto final). Sirve para unificar el nombre
+de un club cuando las actas de distintas jornadas lo escriben distinto (las
+de solo podio traen el nombre completo) y para arreglar un nombre que el PDF
+trae mal. Cada corrección que no se usa sale en el informe.
 
 Al terminar imprime un informe: líneas que no se pudieron interpretar, saltos en
 los puestos y la comparación del medallero calculado con el del PDF.
@@ -28,6 +35,14 @@ from collections import defaultdict
 TIME = r"\d{1,2}:\d{2}[.,]\d{2}|\d{1,2}[.,]\d{2}"
 TIME_RE = re.compile(rf"^[Xx]?(?:{TIME})$")
 STATUSES = {"DQ", "NS", "DNF", "SCR", "DFS", "DNS"}
+NO_SEED = {"NT", "NP"}
+
+
+def drop_seed(tokens):
+    """Quita el tiempo de inscripción (columna "Seed Time"), si la acta lo trae."""
+    if tokens and (TIME_RE.match(tokens[-1]) or tokens[-1] in NO_SEED):
+        return tokens[:-1]
+    return tokens
 PLACE_RE = re.compile(r"^(\*?\d+|-{2,3})$")
 EVENT_RE = re.compile(
     r"^\(?Event\s+(\d+)\s+(Girls|Boys|Mixed|Women|Men)\s+(.+?)\s+(\d+)\s+(SC|LC)\s+Meter\s+(.+?)\)?$")
@@ -53,11 +68,12 @@ def pdf_words(path):
     return pages
 
 
-def group_lines(words, tolerance=0.45):
+def group_lines(words, tolerance=0.3):
     """Agrupa palabras en líneas por su coordenada Y exacta.
 
     La tolerancia es pequeña a propósito: en los PDF pasados por Word el resto de
-    un nombre partido queda a menos de 1 pt de la fila siguiente.
+    un nombre partido queda a menos de 1 pt de la fila siguiente, y en las
+    actas de solo podio la edad partida de un relevista queda a 0,4 pt.
     """
     lines = []
     for word in sorted(words, key=lambda w: (w[1], w[0])):
@@ -105,6 +121,13 @@ def team_name(text):
     return "Sin club" if name == "Unattached" else name
 
 
+def relay_starts(chunks):
+    """Posición de "1)".."4)" si los cuatro relevistas van en una misma fila."""
+    return next((sorted(w[0] for w in words if w[4] in {"1)", "2)", "3)", "4)"})
+                 for _key, words in chunks
+                 if {w[4] for w in words} >= {"1)", "2)", "3)", "4)"}), None)
+
+
 def parse_session(path, session_id, report):
     """Devuelve (info de la reunión, lista de pruebas) de un PDF de resultados."""
     pages = pdf_words(path)
@@ -128,7 +151,13 @@ def parse_session(path, session_id, report):
             continue
         body = [w for w in words if w[1] > cut + 1]
         mid = width / 2
-        for col, column in enumerate(([w for w in body if w[0] < mid], [w for w in body if w[0] >= mid])):
+        # Meet Manager exporta a dos columnas, pero las actas con la columna
+        # "Seed Time" (las de solo podio) van a una: ahí solo hay segunda
+        # columna si algún título de prueba o encabezado empieza a la derecha.
+        two_columns = not any(w[4] == "Seed" for w in body) or any(
+            w[4] in {"Event", "(Event", "Name"} and w[0] >= mid - 10 for w in body)
+        columns = ([w for w in body if w[0] < mid], [w for w in body if w[0] >= mid]) if two_columns else (body,)
+        for col, column in enumerate(columns):
             for line in group_lines(column):
                 stream.append(((number, col), line))
 
@@ -159,15 +188,33 @@ def parse_session(path, session_id, report):
         if not relay:
             return
         result, chunks = relay
-        # Nadadores 1 y 3 en la celda izquierda, 2 y 4 en la derecha. La línea se
-        # parte en su propio "2)"/"4)"; si es el resto de un nombre partido, por
-        # la posición de la celda derecha en esa columna de la página.
-        left, right = [], []
-        for key, words in chunks:
-            marks = [w[0] for w in words if w[4] in {"2)", "4)"}]
-            edge = marks[0] if marks else cell2.get(key, 1e9) - 1
-            left.extend(w[4] for w in words if w[0] < edge)
-            right.extend(w[4] for w in words if w[0] >= edge)
+        if result["relayTeam"] is None:
+            report.append(f"{path}: relevo sin letra de equipo: {result['_row']!r}")
+        # Cuatro celdas en fila (actas de solo podio): cada palabra va a la
+        # celda cuyo "N)" tiene a su izquierda; lo que queda antes de la
+        # primera es el resto del nombre del club.
+        starts = relay_starts(chunks)
+        if starts:
+            cells = [[] for _ in starts]
+            for _key, words in chunks:
+                for word in words:
+                    if word[0] < starts[0] - 3:
+                        result["team"] = team_name(result["team"] + " " + word[4])
+                        continue
+                    index = max(i for i, start in enumerate(starts) if word[0] >= start - 3 or i == 0)
+                    cells[index].append(word[4])
+            left, right = [w for cell in cells for w in cell], []
+        else:
+            # Dos celdas: nadadores 1 y 3 a la izquierda, 2 y 4 a la derecha.
+            # La línea se parte en su propio "2)"/"4)"; si es el resto de un
+            # nombre partido, por la posición de la celda derecha en esa
+            # columna de la página.
+            left, right = [], []
+            for key, words in chunks:
+                marks = [w[0] for w in words if w[4] in {"2)", "4)"}]
+                edge = marks[0] if marks else cell2.get(key, 1e9) - 1
+                left.extend(w[4] for w in words if w[0] < edge)
+                right.extend(w[4] for w in words if w[0] >= edge)
         text = clean(" ".join(left + right))
         swimmers = {}
         for num, body in re.findall(r"(\d)\)\s*(.*?)(?=\s*\d\)|$)", text):
@@ -206,13 +253,29 @@ def parse_session(path, session_id, report):
             }
             events.append(current)
             continue
-        if tokens[0] in {"Name", "Team"}:
+        if tokens[0] in {"Name", "Team", "Seed"}:
             continue
         if tokens[0] == "RNC:":
             continue  # récord nacional de la categoría, de referencia bajo el título de la prueba
         if current is None:
             report.append(f"{path}: línea fuera de prueba: {text!r}")
             continue
+        if (not current["results"] and not re.search(r"[a-zñáéíóú]", text)
+                and not any(TIME_RE.match(t) for t in tokens)):
+            continue  # integrantes del récord de relevo ("A. SALAZAR, K. CRUZ, ..."), bajo el RNC
+
+        # En las actas de solo podio, la edad partida de un relevista queda a
+        # la misma altura que la fila del equipo siguiente: los números sueltos
+        # en la zona de las celdas de nadadores vuelven al relevo anterior.
+        if current["relay"] and relay and PLACE_RE.match(tokens[0]):
+            starts = relay_starts(relay[1])
+            if starts:
+                stray = [w for w in line[1:] if re.fullmatch(r"\d{1,2}", w[4]) and w[0] >= starts[1] - 10]
+                if stray:
+                    relay[1].append((key, stray))
+                    line = [w for w in line if w not in stray]
+                    tokens = [w[4] for w in line]
+                    text = " ".join(tokens)
 
         last = tokens[-1]
         is_result = PLACE_RE.match(tokens[0]) and len(tokens) >= 4 and (TIME_RE.match(last) or last in STATUSES)
@@ -232,12 +295,11 @@ def parse_session(path, session_id, report):
 
             if current["relay"]:
                 close_relay()
-                middle = tokens[1:-1]
+                middle = drop_seed(tokens[1:-1])
                 letter = middle.pop() if middle and re.fullmatch(r"[A-F]", middle[-1]) else None
                 result = {**base, "team": team_name(" ".join(middle)), "relayTeam": letter,
                           "time": time, "status": status, "swimmers": []}
-                if letter is None:
-                    report.append(f"{path}: relevo sin letra de equipo: {text!r}")
+                result["_row"] = text
                 current["results"].append(result)
                 relay = (result, [])
                 continue
@@ -257,7 +319,7 @@ def parse_session(path, session_id, report):
                 report.append(f"{path}: resultado sin edad: {text!r}")
                 continue
             entry = {**base, "name": fix_case(clean(" ".join(middle[:age_at]))), "age": int(middle[age_at]),
-                     "team": team_name(" ".join(middle[age_at + 1:])), "time": time, "status": status,
+                     "team": team_name(" ".join(drop_seed(middle[age_at + 1:]))), "time": time, "status": status,
                      "_ageX": line[1 + age_at][0] if 1 + age_at < len(line) else None}
             current["results"].append(entry)
             continue
@@ -266,6 +328,9 @@ def parse_session(path, session_id, report):
         if all(TIME_RE.match(t) or t in STATUSES for t in tokens):
             continue
         if current["relay"] and relay:
+            if len(tokens) == 1 and re.fullmatch(r"[A-F]", tokens[0]) and relay[0]["relayTeam"] is None:
+                relay[0]["relayTeam"] = tokens[0]  # letra del equipo un poco más abajo que su fila
+                continue
             words = []
             for word in line:
                 glued = re.fullmatch(r"(.+?)([1-4]\))", word[4])
@@ -288,6 +353,7 @@ def parse_session(path, session_id, report):
         event.pop("_id")
         for result in event["results"]:
             result.pop("_ageX", None)
+            result.pop("_row", None)
             for field in ("time", "status", "relayTeam"):
                 if field in result and result[field] is None:
                     del result[field]
@@ -357,6 +423,26 @@ def parse_points(path, report):
     return rows
 
 
+def apply_aliases(events, path, report):
+    with open(path, encoding="utf-8") as handle:
+        aliases = json.load(handle)
+    teams, names = aliases.get("teams", {}), aliases.get("names", {})
+    used = set()
+    for event in events:
+        for result in event["results"]:
+            if result["team"] in teams:
+                used.add(("teams", result["team"]))
+                result["team"] = teams[result["team"]]
+            for person in [result, *result.get("swimmers", [])]:
+                if person.get("name") in names:
+                    used.add(("names", person["name"]))
+                    person["name"] = names[person["name"]]
+    for kind, table in (("teams", teams), ("names", names)):
+        for key in table:
+            if (kind, key) not in used:
+                report.append(f"{path}: corrección sin usar ({kind}): {key!r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--slug", required=True)
@@ -364,6 +450,7 @@ def main():
     parser.add_argument("--session", action="append", required=True, help="PDF de resultados de una reunión (en orden)")
     parser.add_argument("--medals")
     parser.add_argument("--points")
+    parser.add_argument("--aliases", help="JSON con correcciones de clubes y nombres")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
@@ -374,6 +461,8 @@ def main():
         sessions.append(info)
         events.extend(session_events)
     events = merge_events(events)
+    if args.aliases:
+        apply_aliases(events, args.aliases, report)
     check_events(events, report)
 
     data = {"slug": args.slug, "name": args.name, "sessions": sessions, "events": events}
