@@ -74,7 +74,7 @@ const events = [
     circuit: "futuras-promesas",
     convocatoria: "/docs/convocatorias/xvi-campeonato-nacional-interclubes-diana-quintana-noboa.pdf",
     results: "circuito-futuras-promesas-parada-final-2026",
-    live: true,
+    live: false,
     streams: [
       { date: "2026-12-16", video: "7Lj4fY3j8BI" },
       { date: "2026-12-16", video: "YTV1BDD3Mew" },
