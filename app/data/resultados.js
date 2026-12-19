@@ -23,6 +23,7 @@ const resultados = [
       { label: "Resultados · Jornada 1", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-1.pdf` },
       { label: "Resultados · Jornada 2", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-2.pdf` },
       { label: "Resultados · Jornada 3", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-3.pdf` },
+      { label: "Resultados · Jornada 4", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-4.pdf` },
     ],
     load: () => import("./resultados/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026.json"),
   },
