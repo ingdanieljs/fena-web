@@ -30,6 +30,33 @@
 // XVI Interclubes Diana Quintana Noboa.
 const events = [
   {
+    slug: "fenita-swimming-fest-round-12",
+    title: "Fenita Swimming Fest · Round 12",
+    summary: "Samborondón · Dic 2026 · Festival",
+    image: "/assets/images/img_bank/img_47.webp",
+    position: "center 40%",
+    start: "2026-12-19",
+    date: "19 de diciembre, 2026",
+    city: "Samborondón",
+    category: "Festival",
+    discipline: "Natación",
+    circuit: "fenita",
+    convocatoria: "/docs/convocatorias/fenita-swimming-fest-round-12.pdf",
+    detail: {
+      description: "La FENA, en colaboración con el Club Deportivo Diana Quintana, organiza el Round 12 del Fenita Swimming Fest, el festival para niños y niñas de 4 a 12 años que dan sus primeros pasos en la competencia. Una sola jornada el sábado 19 de diciembre en la piscina de 25 m del club, abierta a clubes, escuelas, federaciones y ligas del Ecuador y del exterior.",
+      fee: "$25.00 por nadador",
+      venue: "Club Deportivo Diana Quintana · Piscina de 25 m, Km 2.5 vía a Samborondón",
+      mapQuery: "Club Deportivo Diana Quintana, Samborondón, Ecuador",
+      points: [
+        { icon: "fas fa-users", title: "Categorías", text: "4 a 6 años (2019 y menores), 7 y 8 años (2018 y 2017), 9 (2016), 10 (2015), 11 (2014) y 12 años (2013), en damas y varones." },
+        { icon: "fas fa-swimmer", title: "Pruebas", text: "4 a 6 años: 25 patada libre con tabla gigante, 25 libre y 25 espalda; 7 y 8 años suman 25 mariposa con aleta. 9 a 12 años: libre, espalda, pecho y mariposa con aleta, con 50 libre para 11 y 12 años." },
+        { icon: "fas fa-calendar-alt", title: "Jornada", text: "Única jornada el sábado 19 de diciembre: calentamiento de 14h30 a 15h00 y competencias desde las 15h00, con 30 pruebas." },
+        { icon: "fas fa-clipboard-list", title: "Inscripciones", text: "Por club en fenainscripciones.controlkd.com, con los deportistas registrados antes en el portal de afiliaciones. La plataforma se cerró el jueves 17 de diciembre." },
+        { icon: "fas fa-medal", title: "Premiación", text: "Medalla de participación para cada nadador. En la premiación se usa el uniforme completo del club, sin banderas ni prendas que dejen al descubierto rodillas u hombros." },
+      ],
+    },
+  },
+  {
     slug: "xvi-campeonato-nacional-interclubes-diana-quintana-noboa",
     title: "XVI Campeonato Nacional Interclubes Diana Quintana Noboa",
     summary: "Samborondón · Dic 2026 · Nacional",
