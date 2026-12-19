@@ -13,12 +13,15 @@
     "Escuela Natacion Pichincha": "ENP",
     "Guayaquil Sporting Club": "GSC",
     "Inv Zamora": "IZC",
+    "Lineacinco Nadadores": "Linea5",
     "Portoviejo Swimming Team": "Portoviejo",
-    "Quito Tennis y Golf Club": "Quito Tennis"
+    "Quito Tennis y Golf Club": "Quito Tennis",
+    "Titanes Swim Club": "TIT"
   },
   "names": {
     "Espinosa, Elvira de Los ngele": "Espinosa, Elvira de Los Angele",
     "Espinosa, Elvira de Los": "Espinosa, Elvira de Los Angele",
-    "Angele Peñafiel, Arantxa Denisse": "Peñafiel, Arantxa Denisse"
+    "Angele Peñafiel, Arantxa Denisse": "Peñafiel, Arantxa Denisse",
+    "Peñafiel, Angele Arantxa Denisse": "Peñafiel, Arantxa Denisse"
   }
 }
