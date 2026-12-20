@@ -9,7 +9,14 @@ const last = { x: null, y: null };
 // del CSS) y un punto que va pegado. Al hacer clic se encoge y sobre los
 // enlaces cambia de estilo. Replica lo que hacía jQuery: mouseover delegado en
 // <a> y mouseleave delegado (mouseout cuando el mouse sale del enlace).
-// El body lleva la clase custom-cursor (app.vue), que oculta el cursor nativo.
+// Solo existe con un mouse o trackpad (puntero fino que puede pasar por
+// encima): en celulares y tablets no hay mouse que seguir y el aro solo
+// saltaría al punto del toque. Se decide por la capacidad del dispositivo
+// (media query), no por el user agent; así una laptop con pantalla táctil lo
+// conserva y un iPad con mouse conectado también. useMediaQuery da false en el
+// servidor y hasta montar, así que no hay desajuste de hidratación.
+const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+const target = computed(() => (finePointer.value ? document : null));
 const ring = useTemplateRef("ring");
 const dot = useTemplateRef("dot");
 const pressed = ref(false);
@@ -23,27 +30,30 @@ const place = (x, y) => {
   }
 };
 
-onMounted(() => {
-  if (last.x !== null) place(last.x, last.y);
+// Los elementos aparecen después de montar (cuando la media query responde).
+watch(ring, (el) => {
+  if (el && last.x !== null) place(last.x, last.y);
 });
 
-useEventListener(document, "mousemove", (event) => {
+useEventListener(target, "mousemove", (event) => {
   last.x = event.clientX;
   last.y = event.clientY;
   place(event.clientX, event.clientY);
 });
-useEventListener(document, "mousedown", () => (pressed.value = true));
-useEventListener(document, "mouseup", () => (pressed.value = false));
-useEventListener(document, "mouseover", (event) => {
+useEventListener(target, "mousedown", () => (pressed.value = true));
+useEventListener(target, "mouseup", () => (pressed.value = false));
+useEventListener(target, "mouseover", (event) => {
   if (event.target.closest?.("a")) overLink.value = true;
 });
-useEventListener(document, "mouseout", (event) => {
+useEventListener(target, "mouseout", (event) => {
   const link = event.target.closest?.("a");
   if (link && !link.contains(event.relatedTarget)) overLink.value = false;
 });
 </script>
 
 <template>
-  <div ref="ring" :class="['custom-cursor__cursor', { click: pressed, 'custom-cursor__hover': overLink }]"></div>
-  <div ref="dot" :class="['custom-cursor__cursor-two', { 'custom-cursor__innerhover': pressed }]"></div>
+  <template v-if="finePointer">
+    <div ref="ring" :class="['custom-cursor__cursor', { click: pressed, 'custom-cursor__hover': overLink }]"></div>
+    <div ref="dot" :class="['custom-cursor__cursor-two', { 'custom-cursor__innerhover': pressed }]"></div>
+  </template>
 </template>
