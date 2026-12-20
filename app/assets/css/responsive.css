@@ -1,0 +1,787 @@
+@media only screen and (min-width: 1200px) and (max-width: 1319px) {
+
+    .about-two__right .section-title__title {
+        font-size: 30px;
+    }
+
+    .about-two__btg-text {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .about-two__left {
+        margin-right: 268px;
+    }
+
+    .about-two__happy-student {
+        bottom: -70px;
+    }
+
+    .admission-one__right {
+        margin-left: 0;
+    }
+
+    .research-one__title {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .research-one__content {
+        padding: 35px 20px 30px;
+    }
+
+    .newsletter-one__form-box {
+        max-width: 575px;
+    }
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Medium screen  */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+
+    .cta-one__inner {
+        padding: 60px 25px 60px;
+    }
+
+    .footer-widget__links {
+        margin-left: 0;
+    }
+
+    .footer-widget__contact-info {
+        margin-right: 0;
+        margin-top: 36px;
+    }
+
+    .site-footer__newsletter {
+        margin-top: 36px;
+    }
+
+    .about-two__right {
+        max-width: 600px;
+        margin: 50px auto 0;
+    }
+
+    .about-two__left {
+        margin-top: 131px;
+        max-width: 330px;
+        margin-left: 166px;
+    }
+
+    .admission-one__right {
+        margin-left: 0;
+    }
+
+    .admission-one__big-title {
+        font-size: 33px;
+        line-height: 43px;
+    }
+
+    .admission-one__text br {
+        display: none;
+    }
+
+    .newsletter-one__inner {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .privacy-policy-page__list ul {
+        margin-top: 8px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+/* Tablet Layout: 768px. */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+
+    .cta-one__single {
+        margin-bottom: 30px;
+    }
+
+    .cta-one__inner {
+        padding: 60px 60px 30px;
+    }
+
+    .footer-widget__links {
+        margin-left: 0;
+    }
+
+    .footer-widget__contact-info {
+        margin-right: 0;
+        margin-top: 36px;
+    }
+
+    .site-footer__newsletter {
+        margin-top: 36px;
+    }
+
+    .site-footer__bottom-inner {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .about-two__right {
+        max-width: 600px;
+        margin: 50px auto 0;
+    }
+
+    .about-two__left {
+        margin-top: 131px;
+        max-width: 330px;
+        width: 100%;
+        margin-left: 45px;
+    }
+
+    .campus-one .row {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .admission-one__right {
+        margin-top: 50px;
+        margin-left: 0;
+    }
+
+    .research-one__title {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .research-one__content {
+        padding: 35px 15px 30px;
+    }
+
+    .testimonial-two__single-inner {
+        padding: 40px 20px 40px;
+    }
+
+    .newsletter-one__inner {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .sidebar {
+        max-width: 550px;
+        margin: 50px auto 0;
+    }
+
+    .privacy-policy-page__list ul {
+        margin-top: 8px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+/* Mobile Layout: 320px. */
+@media only screen and (max-width: 767px) {
+    .section-title__title {
+        font-size: 25px;
+    }
+
+    .section-title__title br {
+        display: none;
+    }
+
+    .cta-one__single {
+        margin-bottom: 30px;
+        gap: 10px;
+    }
+
+    .cta-one__inner {
+        padding: 60px 20px 30px;
+    }
+
+    .cta-one__content h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .footer-widget__links {
+        margin-left: 0;
+        margin-top: 36px;
+    }
+
+    .footer-widget__contact-info {
+        margin-right: 0;
+        margin-top: 36px;
+    }
+
+    .site-footer__newsletter {
+        margin-top: 36px;
+    }
+
+    .site-footer__bottom-inner {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .site-footer__top-inner {
+        padding: 164px 0 80px;
+    }
+
+    .site-footer__bottom-menu {
+        flex-direction: column;
+    }
+
+    .site-footer__bottom-menu li+li {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .about-two__left {
+        margin-right: 0;
+        margin-top: 0;
+    }
+
+    .about-two__img-2 {
+        position: relative;
+        top: inherit;
+        right: inherit;
+        max-width: 100%;
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .about-two__video-link {
+        top: 180px;
+        right: inherit;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .about-two__award-box {
+        position: relative;
+        top: inherit;
+        left: inherit;
+        max-width: 100%;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+
+    .about-two__happy-student {
+        position: relative;
+        bottom: inherit;
+        right: inherit;
+        max-width: 100%;
+    }
+
+    .about-two {
+        padding: 80px 0 80px;
+    }
+
+    .about-two__right {
+        margin-top: 50px;
+    }
+
+    .about-two__btg-text {
+        font-size: 20px;
+        line-height: 30px;
+    }
+
+    .campus-one {
+        padding: 80px 0 50px;
+    }
+
+    .admission-one__form-inner {
+        padding: 50px 20px 50px;
+    }
+
+    .admission-one__right {
+        margin-top: 40px;
+        margin-left: 0;
+    }
+
+    .admission-one__big-title {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .admission-one__text br {
+        display: none;
+    }
+
+    .admission-one {
+        padding: 80px 0 72px;
+    }
+
+    .counter-one {
+        padding: 70px 0 50px;
+    }
+
+    .research-one {
+        padding: 80px 0 80px;
+    }
+
+    .testimonial-two__single-inner {
+        padding: 40px 10px 40px;
+    }
+
+    .testimonial-two {
+        padding: 80px 0 80px;
+    }
+
+    .newsletter-one__inner {
+        justify-content: center;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .newsletter-one__title {
+        font-size: 24px;
+        line-height: 34px;
+    }
+
+    .newsletter-one__btn {
+        position: relative;
+        display: block;
+        top: inherit;
+        right: inherit;
+        bottom: inherit;
+        border-radius: var(--eduvers-bdr-radius);
+        margin: 20px auto 0;
+    }
+
+    .newsletter-one__input input[type="email"] {
+        padding: 0 25px 0;
+    }
+
+    .page-header__inner h3 {
+        font-size: 28px;
+    }
+
+    .page-header__inner {
+        padding: 191px 0 93px;
+    }
+
+    .sidebar {
+        margin-top: 50px;
+    }
+
+    .pricing-one {
+        padding: 80px 0 50px;
+    }
+
+    .error-page {
+        padding: 75px 0px 80px;
+    }
+
+    .error-page__content h2 {
+        font-size: 80px;
+    }
+
+    .error-page__content h3 {
+        font-size: 24px;
+        margin-bottom: 13px;
+    }
+
+    .error-page__form {
+        margin: 25px auto 30px;
+    }
+
+    .privacy-policy-page__list ul {
+        margin-top: 8px;
+    }
+
+    .privacy-policy-page__text3 h2 {
+        font-size: 20px;
+    }
+
+    .privacy-policy-page__text1 h2 {
+        font-size: 20px;
+    }
+
+    .privacy-policy-page__text2 h2 {
+        font-size: 20px;
+    }
+
+    .privacy-policy-page__text4 h2 {
+        font-size: 20px;
+    }
+
+    .privacy-policy-page {
+        padding: 72px 0px 72px;
+    }
+
+
+
+
+
+
+}
+
+
+
+
+/*--------------------------------------------------------------
+# Slider All Responsive Css
+--------------------------------------------------------------*/
+
+
+
+
+
+
+
+
+
+
+
+/*--------------------------------------------------------------
+# Main Menu All Responsive Css
+--------------------------------------------------------------*/
+
+
+
+
+
+
+
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .main-menu__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu__contact-list li:last-child {
+        display: none;
+    }
+
+    .main-menu__wrapper-inner {
+        padding: 0 20px;
+    }
+
+
+
+
+
+
+    .main-menu-two__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu-two__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu-two__contact-list li:last-child {
+        display: none;
+    }
+
+    .main-menu-two__wrapper-inner {
+        padding: 0 20px;
+    }
+
+    .main-menu-two .mobile-nav__toggler:hover {
+        color: var(--eduvers-black);
+    }
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    .main-menu__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu__contact-list li+li {
+        margin-left: 25px;
+    }
+
+    .main-menu__contact-list li:before {
+        left: -13px;
+    }
+
+    .main-menu__contact-list li:last-child {
+        display: none;
+    }
+
+    .main-menu__wrapper-inner {
+        padding: 0 20px;
+    }
+
+    .main-menu__category-box {
+        display: none;
+    }
+
+
+
+
+
+
+
+
+    .main-menu-two__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu-two__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu-two__contact-list li+li {
+        margin-left: 25px;
+    }
+
+    .main-menu-two__contact-list li:before {
+        left: -13px;
+    }
+
+    .main-menu-two__contact-list li:last-child {
+        display: none;
+    }
+
+    .main-menu-two__wrapper-inner {
+        padding: 0 20px;
+    }
+
+    .main-menu-two__category-box {
+        display: none;
+    }
+
+    .main-menu-two .mobile-nav__toggler:hover {
+        color: var(--eduvers-black);
+    }
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+@media (max-width: 767px) {
+    .main-menu__top {
+        display: none;
+    }
+
+    .main-menu__right {
+        display: none;
+    }
+
+    .main-menu__wrapper-inner {
+        padding: 0 15px;
+    }
+
+
+
+
+
+
+    .main-menu-two__top {
+        display: none;
+    }
+
+    .main-menu-two__right {
+        display: none;
+    }
+
+    .main-menu-two__wrapper-inner {
+        padding: 0 15px;
+    }
+
+    .main-menu-two .mobile-nav__toggler:hover {
+        color: var(--eduvers-black);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+@media only screen and (min-width: 1400px) and (max-width: 1700px) {
+    .main-menu__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu__wrapper-inner {
+        padding: 0 20px;
+    }
+
+    .main-menu__category-box {
+        display: none;
+    }
+
+
+
+}
+
+
+
+
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+    .main-menu__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu__wrapper-inner {
+        padding: 0 20px;
+    }
+
+    .main-menu__category-box,
+    .main-menu__search-cart-box,
+    .main-menu__nav-sidebar-icon,
+    .main-menu-two__search-cart-box,
+    .main-menu-two__nav-sidebar-icon {
+        display: none;
+    }
+
+
+
+    .main-menu-two__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu-two__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu-two__wrapper-inner {
+        padding: 0 20px;
+    }
+
+
+
+}
+
+
+
+
+@media only screen and (min-width: 1400px) and (max-width: 1600px) {
+    .main-menu-two__top-inner {
+        padding: 5px 20px 5px;
+    }
+
+    .main-menu-two__top-welcome-text {
+        display: none;
+    }
+
+    .main-menu-two__wrapper-inner {
+        padding: 0 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* The End */

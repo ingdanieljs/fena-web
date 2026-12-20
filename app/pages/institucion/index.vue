@@ -1,6 +1,12 @@
 <script setup>
 import { institucion as highlights } from "~/constants/highlights.js";
 import { directiva, equipo } from "~/data/institucion.js";
+
+usePageSeo({
+  title: "Institución",
+  description: "La Federación Ecuatoriana de Natación: organismo rector de la natación en Ecuador, su directiva, su equipo, su historia y sus documentos.",
+});
+useSchemaOrg([defineWebPage({ "@type": "AboutPage" })]);
 </script>
 
 <template>

@@ -16,6 +16,14 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 
 COPY . .
 
+# Dominio público del sitio, sin barra final (ej. https://midominio.ec): lo usan
+# la URL canónica, las etiquetas para compartir, robots.txt, el sitemap y los
+# datos estructurados (módulo @nuxtjs/seo). Las páginas pre-generadas lo toman
+# al compilar, así que se pasa como build arg; el servidor lo lee también al
+# arrancar (variable de entorno del contenedor).
+ARG NUXT_SITE_URL=""
+ENV NUXT_SITE_URL=$NUXT_SITE_URL
+
 # nuxt.config.ts precompresses .output/public (.br/.gz) outside Netlify, so
 # the Node server serves those files without compressing on every request.
 RUN pnpm build

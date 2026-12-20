@@ -4,10 +4,13 @@
 // animación de animate.css de su clase y la clase "animated".
 // Al navegar espera a que la página termine de subir (usePageSettled), para no
 // gastar la animación en elementos que pasan de largo durante el scroll.
+// En la primera carga, lo que ya está en pantalla se queda como llegó en el
+// HTML del servidor: ocultarlo para animarlo sería un parpadeo.
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.directive("wow", {
     getSSRProps: () => ({}),
     mounted(el) {
+      if (nuxtApp.isHydrating && isOnScreen(el)) return;
       const settled = usePageSettled();
       const name = getComputedStyle(el).animationName;
       const { wowDuration, wowDelay, wowIteration } = el.dataset;

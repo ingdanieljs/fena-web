@@ -18,7 +18,7 @@ const ui = useUiStore();
           <div class="sidebar-info-contents">
             <div class="content-inner">
               <div class="logo">
-                <NuxtLink to="/"><img :src="brand.logoWhite" :alt="brand.name"></NuxtLink>
+                <NuxtLink to="/"><img :src="brand.logoWhite" :alt="brand.name" v-bind="brand.logoWhiteSize" loading="lazy"></NuxtLink>
               </div>
               <div class="content-box">
                 <h4>Sobre FENA</h4>

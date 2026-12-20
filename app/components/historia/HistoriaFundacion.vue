@@ -16,7 +16,7 @@ const facts = [
       <div class="row align-items-center">
         <div class="col-lg-5">
           <div class="story-founding__media">
-            <img :src="foundation.image" alt="" width="1024" height="683" class="story-founding__img">
+            <img :src="foundation.image" :srcset="imageSrcset(foundation.image)" sizes="(max-width: 991px) calc(100vw - 45px), 490px" alt="" width="1024" height="683" class="story-founding__img">
             <p class="story-founding__badge">
               <span class="story-founding__badge-label">Desde</span>
               <span class="story-founding__badge-year">{{ foundation.year }}</span>

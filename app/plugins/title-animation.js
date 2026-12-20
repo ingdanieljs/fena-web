@@ -8,6 +8,8 @@
 //    aparecen; style4 no se anima.
 // Las transiciones están en main.css (.title-split). El título conserva su
 // texto para lectores de pantalla en aria-label (las letras sueltas se ocultan).
+// En la primera carga, un título que ya está en pantalla se queda como llegó
+// en el HTML del servidor: partirlo y ocultarlo para animarlo sería un parpadeo.
 const STYLES = ["style1", "style2", "style3"];
 
 const split = (el) => {
@@ -48,6 +50,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       const box = el.closest(".sec-title-animation");
       const style = box?.className.match(/animation-(style\d)/)?.[1];
       if (!STYLES.includes(style)) return;
+      if (nuxtApp.isHydrating && isOnScreen(el)) return;
 
       const label = el.textContent.replace(/\s+/g, " ").trim();
       if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", label);

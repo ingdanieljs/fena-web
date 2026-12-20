@@ -8,3 +8,6 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # El demo no se indexa en buscadores (robots.txt y meta robots lo bloquean):
+  # el sitio que debe posicionar es el de producción.
+  NUXT_SITE_INDEXABLE = "false"

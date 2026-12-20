@@ -10,11 +10,12 @@ watch(() => route.fullPath, () => ui.closeAll());
 <template>
   <div>
     <CustomCursor />
-    <Preloader />
 
     <div class="page-wrapper">
       <AppHeader :variant="headerVariant" />
-      <slot />
+      <main>
+        <slot />
+      </main>
       <AppFooter :variant="headerVariant" />
     </div>
 

@@ -29,12 +29,17 @@ const profile = {
     ],
   },
 };
+
+usePageSeo({
+  title: `${athlete.name} · ${club.name}`,
+  description: profile.profile.bio,
+});
 </script>
 
 <template>
   <div>
     <PageHeader
-      title="Perfil de Atleta" group="atletas" :current="athlete.name"
+      title="Perfil de Atleta" title-tag="p" group="atletas" :current="athlete.name"
       :crumbs="[
         { label: 'Atletas', to: '/atletas' },
         { label: 'Clubes', to: '/atletas/clubes' },

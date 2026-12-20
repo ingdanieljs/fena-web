@@ -22,7 +22,7 @@ const others = computed(() => documentos.filter((item) => item.slug !== props.do
       <div class="row">
         <div class="col-xl-8 col-lg-7">
           <article>
-            <h2 class="event-detail__title doc-detail__title">{{ doc.title }}</h2>
+            <h1 class="event-detail__title doc-detail__title">{{ doc.title }}</h1>
             <p v-if="doc.summary" class="doc-detail__summary">{{ doc.summary }}</p>
 
             <div class="doc-detail__viewer">
@@ -37,7 +37,7 @@ const others = computed(() => documentos.filter((item) => item.slug !== props.do
 
         <div class="col-xl-4 col-lg-5">
           <aside class="faq-hub__help event-detail__info doc-detail__info">
-            <h3 class="faq-hub__help-title">Información del documento</h3>
+            <h2 class="faq-hub__help-title">Información del documento</h2>
             <ul class="event-detail__info-list">
               <li v-for="item in info" :key="item.label">
                 <span class="event-detail__info-icon"><span :class="item.icon" aria-hidden="true"></span></span>
@@ -59,7 +59,7 @@ const others = computed(() => documentos.filter((item) => item.slug !== props.do
           </aside>
 
           <aside v-if="others.length" class="doc-detail__others" aria-labelledby="doc-others-title">
-            <h3 id="doc-others-title" class="doc-detail__others-title">Otros documentos</h3>
+            <h2 id="doc-others-title" class="doc-detail__others-title">Otros documentos</h2>
             <ul>
               <li v-for="item in others" :key="item.slug">
                 <NuxtLink :to="`/institucion/documentos/${item.slug}`">

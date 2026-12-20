@@ -12,7 +12,7 @@ defineProps({
   <NuxtLink :to="`/eventos/${event.slug}`" class="home-modalidades__card">
     <div class="home-modalidades__media discipline-events__media">
       <img
-        :src="event.image" alt="" width="1024" height="683" loading="lazy" class="home-modalidades__img"
+        :src="event.image" :srcset="imageSrcset(event.image)" sizes="(max-width: 767px) calc(100vw - 45px), (max-width: 1199px) 50vw, 415px" alt="" width="1024" height="683" loading="lazy" class="home-modalidades__img"
         :style="event.position ? { objectPosition: event.position } : null">
       <EventBadge :event="event" corner />
     </div>

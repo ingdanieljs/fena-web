@@ -8,7 +8,7 @@
   <div class="about-two__left">
       <div class="about-two__img-box">
           <div class="about-two__img">
-              <img src="/assets/images/img_bank/santiago.webp" alt="" width="768" height="1024">
+              <img src="/assets/images/img_bank/santiago.webp" :srcset="imageSrcset('/assets/images/img_bank/santiago.webp')" sizes="(max-width: 991px) calc(100vw - 45px), 330px" alt="" width="768" height="1024">
               <div class="about-two__video-link">
                   <VideoPopup href="https://www.youtube.com/watch?v=Get7rqXYrbQ" label="Ver video de la federación">
                       <div class="about-two__video-icon">
@@ -39,7 +39,7 @@
               </div>
           </div>
           <div class="about-two__img-2">
-              <img src="/assets/images/img_bank/img_33.webp" alt="" width="1024" height="683">
+              <img src="/assets/images/img_bank/img_33.webp" :srcset="imageSrcset('/assets/images/img_bank/img_33.webp')" sizes="(max-width: 991px) calc(100vw - 45px), 330px" alt="" width="1024" height="683">
           </div>
       </div>
   </div>

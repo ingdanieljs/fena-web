@@ -17,7 +17,7 @@ import { lifePresidents } from "~/data/historia.js";
       <ul class="story-honor__list">
         <li v-for="person in lifePresidents" :key="person.name">
           <div class="inst-team__card">
-            <img v-if="person.image" :src="person.image" alt="" width="683" height="1024" loading="lazy" class="inst-team__img">
+            <img v-if="person.image" :src="person.image" :srcset="imageSrcset(person.image)" sizes="(max-width: 767px) calc(100vw - 45px), 300px" alt="" width="683" height="1024" loading="lazy" class="inst-team__img">
             <span v-else class="inst-team__placeholder" aria-hidden="true">
               <span class="fas fa-user"></span>
             </span>

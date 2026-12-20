@@ -23,7 +23,7 @@ const currentYear = new Date().getFullYear();
             <div v-wow class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
               <div class="footer-widget__about">
                 <div class="footer-widget__about-logo">
-                  <NuxtLink to="/"><img :src="brand.logoWhite" :alt="brand.name"></NuxtLink>
+                  <NuxtLink to="/"><img :src="brand.logoWhite" :alt="brand.name" v-bind="brand.logoWhiteSize" loading="lazy"></NuxtLink>
                 </div>
                 <p class="footer-widget__about-text">{{ infoContact.about }}</p>
                 <ul class="footer-widget__app-box">

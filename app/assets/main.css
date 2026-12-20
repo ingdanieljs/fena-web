@@ -1,12 +1,64 @@
-/* Estilos propios del proyecto Nuxt. Los de la plantilla viven en public/assets/css. */
-.loader {
-  position: fixed;
-  inset: 0;
-  background: #ffffff;
-  z-index: 9999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Estilos propios del proyecto Nuxt. Los de la plantilla viven en
+   app/assets/css. Nuxt los empaqueta todos en un solo archivo minificado
+   (nuxt.config.ts → css). */
+
+/* Fuentes del sitio, servidas desde public/assets/fonts (antes desde Google
+   Fonts, que sumaba dos hojas de estilo y dos conexiones antes de pintar).
+   Son los mismos archivos variables: Afacad Flux (títulos, 400–700) y DM Sans
+   (texto, 100–1000, redonda y cursiva), en latin y latin-ext. El navegador
+   solo descarga los que la página usa. */
+@font-face {
+  font-family: "Afacad Flux";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/afacad-flux-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Afacad Flux";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/afacad-flux-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-latin-ext-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/assets/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Dropdown cerrado tras elegir una opción (ver HeaderNav.vue). */
@@ -28,6 +80,15 @@
 .title-char {
   position: relative;
   display: inline-block;
+}
+
+/* Las palabras y letras que crea la animación son <span>, y la plantilla
+   pinta de rojo (o de amarillo sobre azul) cualquier <span> de un título: sin
+   esto el título entero cambiaba de color al animarse. Heredan el color de
+   donde están: el del título, o el del <span> resaltado. */
+.title-animation.title-split .title-word,
+.title-animation.title-split .title-char {
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -107,13 +168,6 @@
 .video-dialog__close:hover,
 .video-dialog__close:focus {
   opacity: 1;
-}
-
-/* Preloader (Preloader.vue): fundido de 300 ms con la curva "swing" de jQuery
-   (0.5 - cos(p·π) / 2), la misma del fadeOut que usaba la plantilla. */
-.js-preloader.is-hiding {
-  opacity: 0;
-  transition: opacity 300ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
 }
 
 /* Al cambiar de página el header fijo se oculta sin animación (AppHeader.vue). */
@@ -341,6 +395,15 @@
     padding-top: 12px;
     padding-bottom: 12px;
   }
+}
+
+/* El botón del menú móvil es un <button> (antes un <a href="#">): se le
+   quita el aspecto de botón para que se vea igual. */
+button.mobile-nav__toggler {
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: inherit;
 }
 
 /* Accesos rápidos bajo el banner de la home: tarjetas verticales con foto
@@ -2397,6 +2460,33 @@ body:has(.home-events__player.is-idle:hover) .custom-cursor__cursor-two {
 
 .page-header__inner {
   padding: 170px 0;
+}
+
+/* La foto del banner es un <img> (PageHeader.vue), no un fondo de CSS: así
+   va en el HTML y el navegador la pide de inmediato. Se ve igual que el
+   background-size: cover de la plantilla. */
+img.page-header__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Título del banner: mismas medidas que el .page-header__inner h3 de la
+   plantilla, por clase, porque la etiqueta cambia según la página (<h1>, o
+   <p> cuando el <h1> está en el contenido). */
+.page-header__inner .page-header__title {
+  margin: 0 0 14px;
+  font-family: var(--eduvers-font-two);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1em;
+  color: var(--eduvers-white);
+}
+
+@media only screen and (max-width: 767px) {
+  .page-header__inner .page-header__title {
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 1199px) {

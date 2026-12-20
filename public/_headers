@@ -1,0 +1,10 @@
+# Netlify (demo): caché del navegador para lo que no lleva hash en el nombre.
+# En el servidor Node (Docker/Dokploy) lo mismo va en routeRules de nuxt.config.
+/assets/images/*
+  Cache-Control: public, max-age=2592000
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+/assets/videos/*
+  Cache-Control: public, max-age=2592000
+/favicon/*
+  Cache-Control: public, max-age=2592000

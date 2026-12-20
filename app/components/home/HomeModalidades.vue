@@ -18,7 +18,7 @@ const NuxtLink = resolveComponent("NuxtLink");
             :is="modalidad.disabled ? 'div' : NuxtLink" :to="modalidad.disabled ? undefined : modalidad.to"
             :class="['home-modalidades__card', { 'is-disabled': modalidad.disabled }]">
             <div class="home-modalidades__media">
-              <img :src="modalidad.image" alt="" width="1024" height="683" loading="lazy" class="home-modalidades__img">
+              <img :src="modalidad.image" :srcset="imageSrcset(modalidad.image)" sizes="(max-width: 767px) calc(100vw - 45px), (max-width: 1199px) 50vw, 415px" alt="" width="1024" height="683" loading="lazy" class="home-modalidades__img">
             </div>
             <div class="home-modalidades__body">
               <span class="home-modalidades__icon">

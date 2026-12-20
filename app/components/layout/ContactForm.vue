@@ -1,5 +1,5 @@
 <script setup>
-// Formulario corto (nombre, correo, mensaje) usado en el sidebar y en el chat.
+// Formulario corto (nombre, correo, mensaje) usado en el sidebar.
 // Sin backend todavía: onSubmit solo muestra un aviso.
 defineProps({
   buttonText: { type: String, default: "Enviar" },

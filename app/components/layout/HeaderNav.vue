@@ -10,6 +10,7 @@ const props = defineProps({
 const ui = useUiStore();
 const { menuItems, isActive } = useMenu();
 const p = (name) => `${props.prefix}__${name}`;
+const logoSize = computed(() => (props.logo === brand.logo ? brand.logoSize : brand.logoWhiteSize));
 
 // El dropdown se abre con :hover. Al elegir una opción se cierra aunque el cursor
 // siga encima, y vuelve a abrirse recién cuando el mouse sale del ítem.
@@ -22,14 +23,16 @@ const closedItem = ref(null);
       <div :class="p('left')">
         <div :class="p('logo')">
           <NuxtLink to="/">
-            <img :src="logo" :alt="brand.name">
+            <img :src="logo" :alt="brand.name" v-bind="logoSize">
           </NuxtLink>
         </div>
       </div>
       <div :class="p('main-menu-box')">
-        <a href="#" class="mobile-nav__toggler" @click.prevent="ui.toggleMobileNav()">
-          <i class="fa fa-bars"></i>
-        </a>
+        <button
+          type="button" class="mobile-nav__toggler" aria-label="Abrir menú"
+          :aria-expanded="ui.mobileNavOpen" @click="ui.toggleMobileNav()">
+          <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
         <ul class="main-menu__list">
           <li
             v-for="item in menuItems"

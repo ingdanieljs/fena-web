@@ -32,6 +32,12 @@ const sections = computed(() => {
   }));
 });
 const tone = (id) => sections.value.find((section) => section.id === id)?.tone;
+
+usePageSeo(() => ({
+  title: discipline.value.title,
+  description: `${discipline.value.title} en la Federación Ecuatoriana de Natación. ${discipline.value.text}`,
+  image: discipline.value.image,
+}));
 </script>
 
 <template>

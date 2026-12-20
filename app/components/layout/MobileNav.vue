@@ -20,7 +20,7 @@ const toggle = (label) => {
 
       <div class="logo-box">
         <NuxtLink to="/" aria-label="logo image">
-          <img :src="brand.logoWhite" width="150" :alt="brand.name">
+          <img :src="brand.logoWhite" width="150" height="52" :alt="brand.name" loading="lazy">
         </NuxtLink>
       </div>
 

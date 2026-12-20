@@ -101,7 +101,7 @@ const progress = computed(() => (duration.value ? (currentTime.value / duration.
           </div>
         </div>
         <img
-          v-else :src="event.image" alt="" width="1024" height="683" class="event-detail__img"
+          v-else :src="event.image" alt="" width="1024" height="683" class="event-detail__img" :srcset="imageSrcset(event.image)" sizes="(max-width: 767px) calc(100vw - 45px), 1290px"
           :style="event.position ? { objectPosition: event.position } : null">
         <p class="news-card__date event-detail__date">
           <EventDate :event="event" />
@@ -140,7 +140,7 @@ const progress = computed(() => (duration.value ? (currentTime.value / duration.
       <div class="row">
         <div class="col-xl-8 col-lg-7">
           <p class="news-card__category">{{ event.discipline }} · {{ event.category }}</p>
-          <h2 class="event-detail__title">{{ event.title }}</h2>
+          <h1 class="event-detail__title">{{ event.title }}</h1>
           <p v-if="detail.description" class="event-detail__text">{{ detail.description }}</p>
           <ul v-if="detail.points" class="event-detail__points">
             <li v-for="point in detail.points" :key="point.title">
@@ -148,7 +148,7 @@ const progress = computed(() => (duration.value ? (currentTime.value / duration.
                 <span :class="point.icon" aria-hidden="true"></span>
               </span>
               <div>
-                <h3 class="event-detail__point-title">{{ point.title }}</h3>
+                <h2 class="event-detail__point-title">{{ point.title }}</h2>
                 <p class="event-detail__point-text">{{ point.text }}</p>
               </div>
             </li>
@@ -156,7 +156,7 @@ const progress = computed(() => (duration.value ? (currentTime.value / duration.
           <div v-if="event.results" class="event-doc">
             <span class="event-doc__icon" aria-hidden="true"><span class="fas fa-list-ol"></span></span>
             <div class="event-doc__body">
-              <h3 class="event-doc__title">Resultados</h3>
+              <h2 class="event-doc__title">Resultados</h2>
               <p class="event-doc__text">Puestos y tiempos de cada prueba, medallero por clubes y marca técnica.</p>
             </div>
             <div class="event-doc__actions">
@@ -168,7 +168,7 @@ const progress = computed(() => (duration.value ? (currentTime.value / duration.
           <div v-if="event.convocatoria" class="event-doc">
             <span class="event-doc__icon" aria-hidden="true"><span class="fas fa-file-pdf"></span></span>
             <div class="event-doc__body">
-              <h3 class="event-doc__title">Convocatoria</h3>
+              <h2 class="event-doc__title">Convocatoria</h2>
               <p class="event-doc__text">Bases, requisitos, programa de pruebas y plazos de inscripción del evento.</p>
             </div>
             <div class="event-doc__actions">
@@ -181,7 +181,7 @@ const progress = computed(() => (duration.value ? (currentTime.value / duration.
         </div>
         <div class="col-xl-4 col-lg-5">
           <aside class="faq-hub__help event-detail__info">
-            <h3 class="faq-hub__help-title">Información del evento</h3>
+            <h2 class="faq-hub__help-title">Información del evento</h2>
             <ul class="event-detail__info-list">
               <li v-for="item in info" :key="item.label">
                 <span class="event-detail__info-icon"><span :class="item.icon" aria-hidden="true"></span></span>

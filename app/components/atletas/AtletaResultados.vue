@@ -74,7 +74,7 @@ const stats = computed(() => [
   <section class="athlete-results" aria-labelledby="athlete-results-title">
     <div class="container">
       <div class="athlete-results__head">
-        <h3 id="athlete-results-title" class="athlete-career__title">Resultados en competencias</h3>
+        <h2 id="athlete-results-title" class="athlete-career__title">Resultados en competencias</h2>
         <NuxtLink :to="`/atletas/clubes/${club.slug}`" class="athlete-results__back">
           <span class="fas fa-arrow-left" aria-hidden="true"></span> Atletas de {{ club.name }}
         </NuxtLink>

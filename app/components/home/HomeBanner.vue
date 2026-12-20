@@ -1,45 +1,31 @@
 <script setup>
-// Mientras el video carga se ve el fondo blanco con el degradado azul
-// (.video-banner__overlay); con el primer cuadro listo (loadeddata) el video
-// aparece con un fundido. El video puede cargar antes de que Vue hidrate la
-// página: por eso también se revisa readyState al montar.
-const video = ref(null);
-const ready = ref(false);
-const show = () => (ready.value = true);
-onMounted(() => {
-  if (video.value?.readyState >= 2) show();
+// El video arranca solo. Mientras llega se ve su primer cuadro (poster): es la
+// imagen más grande de la primera pantalla (LCP), así que se pide con
+// prioridad alta desde el <head>. El poster es el fotograma 0 del video, por
+// eso no se nota el cambio cuando empieza a reproducirse. Si se cambia el
+// video, hay que volver a sacarlo, y también el recorte para teléfonos:
+//   ffmpeg -i banner.webm -frames:v 1 -c:v libwebp -quality 72 banner-poster.webp
+//   ffmpeg -i banner.webm -vf "crop=752:720:(in_w-752)/2:0" -c:v libvpx-vp9 -b:v 600k -an banner-mobile.webm
+const poster = "/assets/images/backgrounds/banner-poster.webp";
+useHead({
+  link: [{ rel: "preload", as: "image", type: "image/webp", href: poster, fetchpriority: "high" }],
 });
 </script>
 
 <template>
-  <section id="home" class="main-slider-two video-banner" aria-label="Federación Ecuatoriana de Natación">
+  <!-- Solo el video. El <h1> es el título de la home para buscadores y
+       lectores de pantalla; no se ve. -->
+  <section id="home" class="main-slider-two video-banner" aria-labelledby="home-title">
+      <h1 id="home-title" class="visually-hidden">Federación Ecuatoriana de Natación</h1>
       <div class="video-banner__media" aria-hidden="true">
-          <video
-            ref="video" :class="{ 'is-ready': ready }" autoplay muted loop playsinline preload="auto"
-            @loadeddata="show">
-              <source src="/assets/videos/banner.webm" type="video/webm">
+          <video autoplay muted loop playsinline preload="auto" :poster="poster" width="1280" height="720">
+              <!-- En teléfonos (≤ 480 px) va un recorte del centro, que es lo
+                   único que se ve ahí: 2,2 MB en vez de 3,7. El de escritorio va
+                   primero para que un navegador que no entiende `media` lo tome. -->
+              <source src="/assets/videos/banner.webm" type="video/webm" media="(min-width: 481px)">
+              <source src="/assets/videos/banner-mobile.webm" type="video/webm">
           </video>
       </div>
       <div class="video-banner__overlay"></div>
-      <div class="container video-banner__content">
-          <div class="main-slider-two__content">
-              <div class="main-slider-two__sub-title-box">
-                  <div class="main-slider-two__sub-title-shape"></div>
-                  <p class="main-slider-two__sub-title">Organismo rector de la natación</p>
-                  <div class="main-slider-two__sub-title-shape"></div>
-              </div>
-              <h1 class="main-slider-two__title">Impulsamos el desarrollo de la<br>
-                  natación y las <span>disciplinas acuáticas</span>
-              </h1>
-              <p class="main-slider-two__text">Organizamos, regulamos y promovemos la natación,
-                  aguas abiertas, clavados, polo acuático, natación artística y masters,
-                  fortaleciendo la formación deportiva en todo el país.</p>
-              <div class="main-slider-two__btn-box">
-                  <NuxtLink to="/calendario" class="thm-btn">Ver calendario
-                      <span class="far fa-chevron-right"></span>
-                  </NuxtLink>
-              </div>
-          </div>
-      </div>
   </section>
 </template>

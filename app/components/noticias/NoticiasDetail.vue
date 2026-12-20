@@ -30,7 +30,7 @@ const share = computed(() => {
           <article>
             <div class="event-detail__media news-detail__media">
               <img
-                :src="post.image" alt="" width="1024" height="683" class="event-detail__img"
+                :src="post.image" :srcset="imageSrcset(post.image)" sizes="(max-width: 991px) calc(100vw - 45px), 850px" alt="" width="1024" height="683" class="event-detail__img"
                 :style="post.position ? { objectPosition: post.position } : null">
               <p class="news-card__date">
                 <span class="news-card__day">{{ post.day }}</span>
@@ -38,7 +38,7 @@ const share = computed(() => {
               </p>
             </div>
             <p class="news-card__category">{{ post.category }}</p>
-            <h2 class="event-detail__title">{{ post.title }}</h2>
+            <h1 class="event-detail__title">{{ post.title }}</h1>
             <ul class="news-detail__meta">
               <li><span class="fas fa-user" aria-hidden="true"></span>{{ post.author }}</li>
               <li><span class="fas fa-calendar-alt" aria-hidden="true"></span>{{ post.date }}</li>
@@ -48,14 +48,15 @@ const share = computed(() => {
             <div class="news-detail__body">
               <template v-for="(block, index) in post.body" :key="index">
                 <p v-if="block.type === 'p'">{{ block.text }}</p>
-                <h3 v-else-if="block.type === 'h'" class="news-detail__subtitle">{{ block.text }}</h3>
+                <h2 v-else-if="block.type === 'h'" class="news-detail__subtitle">{{ block.text }}</h2>
                 <blockquote v-else-if="block.type === 'quote'" class="news-detail__quote">
                   <p>“{{ block.text }}”</p>
                   <footer><strong>{{ block.author }}</strong> · {{ block.role }}</footer>
                 </blockquote>
                 <div v-else-if="block.type === 'images'" class="news-detail__images">
                   <img
-                    v-for="image in block.images" :key="image" :src="image" alt="" width="1024" height="683"
+                    v-for="image in block.images" :key="image" :src="image" :srcset="imageSrcset(image)"
+                    sizes="(max-width: 575px) calc(100vw - 45px), 415px" alt="" width="1024" height="683"
                     loading="lazy">
                 </div>
                 <ul v-else-if="block.type === 'points'" class="about-two__points news-detail__points">
@@ -67,7 +68,7 @@ const share = computed(() => {
                 <div v-else-if="block.type === 'file'" class="event-doc news-detail__file">
                   <span class="event-doc__icon" aria-hidden="true"><span class="fas fa-file-pdf"></span></span>
                   <div class="event-doc__body">
-                    <h3 class="event-doc__title">{{ block.title }}</h3>
+                    <h2 class="event-doc__title">{{ block.title }}</h2>
                     <p v-if="block.text" class="event-doc__text">{{ block.text }}</p>
                   </div>
                   <div class="event-doc__actions">
@@ -94,7 +95,7 @@ const share = computed(() => {
         <div class="col-xl-4 col-lg-5">
           <aside class="news-detail__aside">
             <div class="news-detail__widget">
-              <h3 class="news-detail__widget-title">Categorías</h3>
+              <h2 class="news-detail__widget-title">Categorías</h2>
               <ul class="news-detail__categories">
                 <li v-for="category in categories" :key="category">
                   <NuxtLink
@@ -106,12 +107,13 @@ const share = computed(() => {
               </ul>
             </div>
             <div class="news-detail__widget">
-              <h3 class="news-detail__widget-title">Noticias recientes</h3>
+              <h2 class="news-detail__widget-title">Noticias recientes</h2>
               <ul class="news-detail__recent">
                 <li v-for="item in recent" :key="item.slug">
                   <NuxtLink :to="`/noticias/${item.slug}`">
                     <img
-                      :src="item.image" alt="" width="1024" height="683" loading="lazy"
+                      :src="item.image" :srcset="imageSrcset(item.image)" sizes="84px" alt="" width="1024"
+                      height="683" loading="lazy"
                       :style="item.position ? { objectPosition: item.position } : null">
                     <span>
                       <span class="news-detail__recent-date">{{ item.date }}</span>

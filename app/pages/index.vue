@@ -1,5 +1,7 @@
 <script setup>
-useHead({ title: "" });
+usePageSeo({
+  description: "Federación Ecuatoriana de Natación (FENA): organismo rector de la natación, aguas abiertas, clavados, polo acuático, natación artística y masters en Ecuador.",
+});
 </script>
 
 <template>

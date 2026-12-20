@@ -11,7 +11,7 @@ defineProps({
   <NuxtLink :to="`/noticias/${post.slug}`" :class="['news-card', { 'news-card--secondary': variant === 'secondary' }]">
     <div class="news-card__media">
       <img
-        :src="post.image" alt="" width="1024" height="683" loading="lazy" class="news-card__img"
+        :src="post.image" :srcset="imageSrcset(post.image)" sizes="(max-width: 767px) calc(100vw - 45px), (max-width: 1199px) 50vw, 415px" alt="" width="1024" height="683" loading="lazy" class="news-card__img"
         :style="post.position ? { objectPosition: post.position } : null">
     </div>
     <div class="news-card__body">

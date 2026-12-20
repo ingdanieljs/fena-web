@@ -70,7 +70,7 @@ const { muted, paused, idle, canFullscreen, fullscreen, toggleSound, togglePlay,
           </div>
 
           <NuxtLink v-else :to="`/eventos/${event.slug}`" class="home-events__card">
-            <img :src="event.image" alt="" width="1024" height="683" loading="lazy" class="home-events__img">
+            <img :src="event.image" :srcset="imageSrcset(event.image)" sizes="(max-width: 767px) calc(100vw - 45px), (max-width: 1199px) 50vw, 640px" alt="" width="1024" height="683" loading="lazy" class="home-events__img">
             <p class="home-events__date">
               <EventDate :event="event" prefix="home-events" />
             </p>

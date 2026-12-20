@@ -17,6 +17,12 @@ const crumbs = [
   ...(event ? [{ label: event.title, to: `/eventos/${event.slug}` }] : []),
 ];
 const { default: data } = await meet.load();
+
+usePageSeo({
+  title: `Resultados · ${meet.title}`,
+  description: `Resultados oficiales del ${meet.title} (${[meet.city, meet.dates].filter(Boolean).join(", ")}): pruebas, medallero por clubes y mejores marcas técnicas.`,
+  image: meet.image,
+});
 </script>
 
 <template>
