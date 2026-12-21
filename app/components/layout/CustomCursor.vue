@@ -13,10 +13,13 @@ const last = { x: null, y: null };
 // encima): en celulares y tablets no hay mouse que seguir y el aro solo
 // saltaría al punto del toque. Se decide por la capacidad del dispositivo
 // (media query), no por el user agent; así una laptop con pantalla táctil lo
-// conserva y un iPad con mouse conectado también. useMediaQuery da false en el
-// servidor y hasta montar, así que no hay desajuste de hidratación.
+// conserva y un iPad con mouse conectado también. El servidor no sabe qué
+// puntero hay y en el navegador useMediaQuery ya responde al hidratar: el
+// cursor aparece recién al montar para que el HTML coincida con el servidor.
+const mounted = useMounted();
 const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
-const target = computed(() => (finePointer.value ? document : null));
+const active = computed(() => mounted.value && finePointer.value);
+const target = computed(() => (active.value ? document : null));
 const ring = useTemplateRef("ring");
 const dot = useTemplateRef("dot");
 const pressed = ref(false);
@@ -52,7 +55,7 @@ useEventListener(target, "mouseout", (event) => {
 </script>
 
 <template>
-  <template v-if="finePointer">
+  <template v-if="active">
     <div ref="ring" :class="['custom-cursor__cursor', { click: pressed, 'custom-cursor__hover': overLink }]"></div>
     <div ref="dot" :class="['custom-cursor__cursor-two', { 'custom-cursor__innerhover': pressed }]"></div>
   </template>
