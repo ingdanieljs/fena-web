@@ -66,9 +66,11 @@ export default defineNuxtConfig({
   css: [...css, "~/assets/main.css"],
   // Google Tag Manager (app/plugins/google-tag.js): se cambia con la variable
   // NUXT_PUBLIC_GTM_ID al compilar o al arrancar; vacía no carga nada.
+  // Microsoft Clarity (app/plugins/clarity.js): igual, con NUXT_PUBLIC_CLARITY_ID.
   runtimeConfig: {
     public: {
       gtmId: "GTM-TGFWD4CD",
+      clarityId: "zwqlgr9tjt",
     },
   },
   // SEO (@nuxtjs/seo). `site` es la ficha del sitio que comparten todos sus
