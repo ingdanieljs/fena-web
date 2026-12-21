@@ -31,6 +31,26 @@
 // final con un mínimo de 3; la Parada Final comparte convocatoria con el
 // XVI Interclubes Diana Quintana Noboa.
 const events = [
+  // PRUEBA de la cuenta regresiva de la home (para mostrarla): borrar
+  // cuando se cargue el próximo evento real.
+  {
+    slug: "evento-de-prueba-cuenta-regresiva",
+    title: "Evento de prueba · Cuenta regresiva",
+    summary: "Guayaquil · Dic 2026 · Nacional",
+    image: "/assets/images/img_bank/img_10.webp",
+    start: "2026-12-23",
+    time: "09:00",
+    date: "23 de diciembre, 2026",
+    city: "Guayaquil",
+    category: "Nacional",
+    discipline: "Natación",
+    detail: {
+      description: "Evento de prueba para ver la cuenta regresiva de la home.",
+      venue: "Complejo Acuático Alberto Vallarino y Ab. Jorge Garay, Guayaquil",
+      mapQuery: "Complejo Acuático Alberto Vallarino, Guayaquil, Ecuador",
+      points: [],
+    },
+  },
   {
     slug: "fenita-swimming-fest-round-12",
     title: "Fenita Swimming Fest · Round 12",
