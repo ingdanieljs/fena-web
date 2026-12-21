@@ -1,0 +1,40 @@
+{
+  "teams": {
+    "AQSP": "Aqua Speed",
+    "AQUA": "Aquaro Ecole",
+    "ATLA": "Atlantis",
+    "BAJ": "Bajaña",
+    "C4": "Carril 4",
+    "CDDQ": "Diana Quintana",
+    "CEO": "Club El Oro",
+    "DSC": "Delfines",
+    "EDUCO": "Swim y More",
+    "EFDT": "Escuela Fdt",
+    "EFG": "Escuela Fedeguay",
+    "ENP": "Pichincha",
+    "ESNAT": "Esnat",
+    "GSC": "Guayaquil",
+    "HEND": "Enderica Salgado",
+    "INDMO": "Morona Indep",
+    "JARA": "Jara Team",
+    "JIP": "Jipijapa",
+    "JMS": "Jmswim",
+    "LCA": "La Candelaria",
+    "LDE": "Ldecc",
+    "NAU": "Nautico",
+    "NCROE": "Natacion Croe",
+    "OYG": "Oyg Quito",
+    "POSEI": "Poseidon",
+    "PST": "Portoviejo",
+    "QTGC": "Quito Tennis",
+    "REGA": "Regatas",
+    "RHN": "RH Natacion",
+    "TIT": "Titanes",
+    "TRITO": "Tritones",
+    "UNAT": "Sin club",
+    "VAR": "Varadero"
+  },
+  "names": {
+    "Larreategui, Sebastian lejandro": "Larreategui, Sebastian Alejandro"
+  }
+}

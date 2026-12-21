@@ -4,27 +4,33 @@
 Meet Manager exporta los resultados a dos columnas, con los nombres largos y
 los relevos partidos en varias líneas. Aquí se lee la posición de cada palabra
 (pdftotext -bbox, de poppler-utils) para reconstruir las filas sin depender del
-texto "aplanado", y se deja una estructura por prueba y categoría.
+texto "aplanado", y se deja una estructura por prueba y categoría. Lee las
+actas en inglés y en español, a dos o tres columnas, también las que pasaron
+por Word. Si una jornada tiene varias actas (infantil y juvenil), van en el
+mismo --session separadas por comas.
 
 Uso:
   python3 scripts/meet-results-pdf-to-json.py \
       --slug v-copa-delfines-swim-club-2026 \
       --name "V Copa Delfines Swim Club" \
       --session jornada1.pdf --session jornada2.pdf ... \
-      [--medals medallero.pdf] [--points marca-tecnica.pdf] \
-      [--aliases scripts/resultados-alias/<slug>.json] \
+      [--medals medallero.pdf] [--points marca-tecnica.pdf[,otra.pdf]] \
+      [--aliases scripts/resultados-alias/<slug>.json] [--course 25m] \
       --out app/data/resultados/v-copa-delfines-swim-club-2026.json
 
 --aliases: correcciones de la competencia en un JSON {"teams": {...},
-"names": {...}} (texto leído -> texto final). Sirve para unificar el nombre
+"names": {...}, "events": [...]} (texto leído -> texto final). Sirve para unificar el nombre
 de un club cuando las actas de distintas jornadas lo escriben distinto (las
 de solo podio traen el nombre completo) y para arreglar un nombre que el PDF
-trae mal. Cada corrección que no se usa sale en el informe.
+trae mal. Cada corrección que no se usa sale en el informe. "events" reemplaza
+los resultados de una prueba ({"session", "number", "gender", "ageGroup",
+"results"}) cuando el acta la trae tan revuelta que no se puede leer.
 
 Al terminar imprime un informe: líneas que no se pudieron interpretar, saltos en
 los puestos y la comparación del medallero calculado con el del PDF.
 """
 import argparse
+import datetime
 import html
 import json
 import re
@@ -44,17 +50,74 @@ def drop_seed(tokens):
         return tokens[:-1]
     return tokens
 PLACE_RE = re.compile(r"^(\*?\d+|-{2,3})$")
+# Título de prueba de Meet Manager, en inglés ("Event 1 Girls 11 Year Olds 200
+# SC Meter IM"), en su forma corta ("#1 Girls 13 50 Meter Back", sin piscina)
+# o en español ("Evento 1 Niñas 9 Años de Edad 50 CC Metro Estilo Libre"). Las
+# actas pasadas por Word pegan palabras ("9Year Olds", "SCMeter"), y en las
+# pruebas abiertas no hay categoría ("Event 1 Girls 100 LC Meter Freestyle").
 EVENT_RE = re.compile(
-    r"^\(?Event\s+(\d+)\s+(Girls|Boys|Mixed|Women|Men)\s+(.+?)\s+(\d+)\s+(SC|LC)\s+Meter\s+(.+?)\)?$")
+    r"^\(?(?:Event\s*|#)(\d+)\s*(Girls|Boys|Mixed|Women|Men)\s*(.*?)\s*(?<!\d)(\d+)\s*(SC|LC)?\s*Meter\s*(.+?)\)?$")
+EVENT_ES_RE = re.compile(
+    r"^\(?(?:Evento\s*|#)(\d+)\s*(Niñas|Niños|Mixto|Damas|Varones|Mujeres|Hombres)\s*(.*?)\s*(?<!\d)(\d+)\s*(CC|CL)?\s*Metros?\s*(.+?)\)?$")
+TITLE_START_RE = re.compile(r"^\(?(?:Event|Evento|#\d+)$")
 
 STROKES = {
     "Freestyle": "Libre", "Backstroke": "Espalda", "Breaststroke": "Pecho",
     "Butterfly": "Mariposa", "IM": "Combinado Individual",
     "Freestyle Relay": "Relevo Libre", "Medley Relay": "Relevo Combinado",
+    # Forma corta de Meet Manager.
+    "Free": "Libre", "Back": "Espalda", "Breast": "Pecho", "Fly": "Mariposa",
+    # Meet Manager en español.
+    "Estilo Libre": "Libre", "Estilo de Espalda": "Espalda", "Estilo de Pecho": "Pecho",
+    "Estilo de Mariposa": "Mariposa", "CI": "Combinado Individual", "Combinado": "Combinado Individual",
+    "Libre": "Libre", "Espalda": "Espalda", "Pecho": "Pecho", "Mariposa": "Mariposa",
+    "Libre Relevo": "Relevo Libre", "Estilo Libre Relevo": "Relevo Libre", "Combinado Relevo": "Relevo Combinado",
+    # Pruebas propias de los circuitos (Futuras Promesas): el acta las nombra a mano.
+    "MARIP-ESP": "Mariposa-Espalda", "ESP-PECHO": "Espalda-Pecho", "SUB-MARIP": "Subacuático Mariposa",
+    "LIBRE KO": "Libre K.O.", "CI LPEM": "Combinado JPCH", "CI LMPE": "Combinado JPCH", "CI PEML": "Combinado JPCH",
 }
-GENDERS = {"Girls": "F", "Women": "F", "Boys": "M", "Men": "M", "Mixed": "X"}
+GENDERS = {"Girls": "F", "Women": "F", "Boys": "M", "Men": "M", "Mixed": "X",
+           "Niñas": "F", "Damas": "F", "Mujeres": "F", "Niños": "M", "Varones": "M", "Hombres": "M", "Mixto": "X"}
 MONTHS = {"ENERO": 1, "FEBRERO": 2, "MARZO": 3, "ABRIL": 4, "MAYO": 5, "JUNIO": 6, "JULIO": 7,
           "AGOSTO": 8, "SEPTIEMBRE": 9, "OCTUBRE": 10, "NOVIEMBRE": 11, "DICIEMBRE": 12}
+WEEKDAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+# Encabezados de columna y restos del título "Tiempo de Finales" que las
+# actas en español dejan sueltos en la fila del primer resultado.
+HEADER_WORDS = {"Finales", "Finals"}
+
+
+def parse_title(text):
+    """(número, género, categoría, distancia, piscina, estilo, relevo) de un título de prueba."""
+    match = EVENT_RE.match(text) or EVENT_ES_RE.match(text)
+    if not match:
+        return None
+    number, gender, group, distance, course, stroke = match.groups()
+    group = group.replace("& Over", "y más").replace("&O", "y más")
+    group = re.sub(r"\s*(?:Year\s*Olds|Años\s+de\s+Edad|Años)$", "", group).strip()
+    group = re.sub(r"(\d)\s*(?:&|y)\s*(?:Over|Mayores|más)$|(\d)y más$", r"\1\2 y más", group)
+    stroke = re.sub(r"\s+P[CLE]$", "", stroke.replace("MedleyRelay", "Medley Relay"))
+    stroke = re.sub(r"^\d+\s*", "", stroke)  # "200 ESP-PECHO": la distancia repetida
+    relay = "Relay" in stroke or "Relevo" in stroke
+    course = {"SC": "25m", "CC": "25m", "LC": "50m", "CL": "50m"}.get(course)
+    return int(number), GENDERS[gender], group or "Absoluto", int(distance), course, stroke, relay
+
+
+def column_starts(pages):
+    """Inicio de cada columna de la página según dónde empiezan los títulos de prueba.
+
+    Las actas pasadas por Word no parten la página justo por la mitad y
+    algunas van a tres columnas (Word junta dos páginas de Meet Manager en
+    una). Sin títulos en dos columnas o más, se parte la página por la mitad.
+    """
+    xs = sorted(w[0] for _w, _h, words in pages for w in words if TITLE_START_RE.match(w[4]))
+    clusters = []
+    for x in xs:
+        if clusters and x - clusters[-1][-1] < 15:
+            clusters[-1].append(x)
+        else:
+            clusters.append([x])
+    starts = [min(c) for c in clusters if len(c) >= 2]
+    return starts if len(starts) >= 2 else None
 
 
 def pdf_words(path):
@@ -128,19 +191,87 @@ def relay_starts(chunks):
                  if {w[4] for w in words} >= {"1)", "2)", "3)", "4)"}), None)
 
 
-def parse_session(path, session_id, report):
+PARTICLES = {"De", "DE", "Del", "DEL", "La", "Las", "Los", "Van", "Von", "Da", "Do", "Dos", "Di"}
+GENDER_AGE_RE = re.compile(r"^([WM])?(\d{1,2})$")
+
+
+def unnumbered_relay(result, chunks):
+    """Relevistas de las actas sin "1)".."4)" (Meet Manager en español pasado por Word).
+
+    Van en dos celdas: 1 y 3 a la izquierda, 2 y 4 a la derecha, cada uno como
+    "Apellido, Nombres" con su edad ("W13", "M14" o solo "14") donde quepa. La
+    celda derecha empieza en el apellido más a la izquierda de los que quedan
+    lejos del margen; en cada celda cada apellido abre un nadador y las edades
+    se reparten en orden.
+    """
+    words = []
+    for _key, line in chunks:
+        for word in line:
+            text = word[4]
+            glued = re.fullmatch(r"(.+,)([WM]\d{1,2})", text)  # "Hernandez,W13"
+            if glued:
+                words += [(word[0], word[1], glued.group(1)), (word[2], word[1], glued.group(2))]
+            else:
+                words.append((word[0], word[1], text))
+    surnames = sorted(w[0] for w in words if w[2].endswith(","))
+    if not surnames:
+        result["swimmers"] = []
+        return
+    left_edge = surnames[0]
+    right = [x for x in surnames if x > left_edge + 60]
+    edge = (min(right) - 3) if right else 1e9
+    cells = ([w for w in words if w[0] < edge], [w for w in words if w[0] >= edge])
+    found = []
+    for cell in cells:
+        names, ages = [], []
+        for _x, _y, text in sorted(cell, key=lambda w: (round(w[1]), w[0])):
+            age = GENDER_AGE_RE.match(text)
+            if age:
+                ages.append(age.groups())
+            elif text.endswith(",") and names and not any(part.endswith(",") for part in names[-1]):
+                names[-1].append(text)  # "De" / "Icaza,": el apellido empezó en la palabra anterior
+            elif text.endswith(",") or not names:
+                # Partícula del apellido ("De Icaza,") que quedó al final del nadador anterior.
+                lead = []
+                if names and len(names[-1]) > 2 and names[-1][-1] in PARTICLES:
+                    lead = [names[-1].pop()]
+                names.append(lead + [text])
+            else:
+                names[-1].append(text)
+        people = []
+        for i, parts in enumerate(names):
+            person = {"name": fix_case(clean(" ".join(parts)))}
+            if i < len(ages):
+                gender, age = ages[i]
+                if gender:
+                    person["gender"] = "F" if gender == "W" else "M"
+                person["age"] = int(age)
+            people.append(person)
+        found.append(people)
+    left, right_people = found
+    ordered = []
+    for i in range(max(len(left), len(right_people))):
+        ordered += left[i:i + 1] + right_people[i:i + 1]
+    result["swimmers"] = ordered
+
+
+def parse_session(path, session_id, report, course=None):
     """Devuelve (info de la reunión, lista de pruebas) de un PDF de resultados."""
     pages = pdf_words(path)
     stream = []  # (clave de columna, línea)
     header = None
     meet_lines = []
+    starts = column_starts(pages)
     for number, (width, _height, words) in enumerate(pages, 1):
+        if not words:
+            continue  # página en blanco al final del acta
         lines = group_lines(words)
-        # Cabecera de página: todo lo que queda hasta la línea "Results - ...".
+        # Cabecera de página: todo lo que queda hasta la línea "Results - ..."
+        # ("Resultados - ..." en las actas en español).
         cut = None
         for line in lines:
             text = " ".join(w[4] for w in line)
-            if "Results" in text and cut is None:
+            if re.search(r"\bResult(?:s|ados)\b", text) and cut is None:
                 cut = line[0][1]
                 if header is None:
                     header = text
@@ -150,6 +281,14 @@ def parse_session(path, session_id, report):
             report.append(f"{path} p{number}: sin cabecera 'Results', página omitida")
             continue
         body = [w for w in words if w[1] > cut + 1]
+        if starts:
+            columns = [[w for w in body if (i == 0 or w[0] >= start - 10)
+                        and (i == len(starts) - 1 or w[0] < starts[i + 1] - 10)]
+                       for i, start in enumerate(starts)]
+            for col, column in enumerate(columns):
+                for line in group_lines(column):
+                    stream.append(((number, col), line))
+            continue
         mid = width / 2
         # Meet Manager exporta a dos columnas, pero las actas con la columna
         # "Seed Time" (las de solo podio) van a una: ahí solo hay segunda
@@ -162,12 +301,16 @@ def parse_session(path, session_id, report):
                 stream.append(((number, col), line))
 
     info = {"id": session_id}
-    match = re.search(r"Results\s*-\s*(.+?)\s*-\s*(\w+)\s+(\d{1,2})\s+(?:DE\s+)?(\w+)\s+(\d{4})", header or "", re.I)
-    if match:
-        label, weekday, day, month, year = match.groups()
-        info["label"] = label.capitalize()
-        info["weekday"] = weekday.capitalize()
-        info["date"] = f"{year}-{MONTHS.get(month.upper(), 0):02d}-{int(day):02d}"
+    # "Results - PRIMERA REUNIÓN - JUEVES 9 DE ABRIL 2026", también sin el
+    # guion ni el día de la semana ("PRIMERA JORNADA - 15 JULIO 2026").
+    match = re.search(r"Result(?:s|ados)\s*-\s*(.+?)\s*-?\s*(?:(?:LUNES|MARTES|MI[EÉ]RCOLES|JUEVES|VIERNES|S[AÁ]BADO|DOMINGO)\s+)?"
+                      r"(\d{1,2})\s+(?:DE\s+)?(\w+)\s+(?:DE\s+|DEL\s+)?(\d{4})", header or "", re.I)
+    if match and match.group(3).upper() in MONTHS:
+        label, day, month, year = match.groups()
+        when = datetime.date(int(year), MONTHS[month.upper()], int(day))
+        info["label"] = label.strip(" -").capitalize()
+        info["weekday"] = WEEKDAYS[when.weekday()]
+        info["date"] = when.isoformat()
     else:
         report.append(f"{path}: no se pudo leer la fecha de la reunión en '{header}'")
 
@@ -177,6 +320,10 @@ def parse_session(path, session_id, report):
         for word in line:
             if word[4] in {"2)", "4)"}:
                 cell2[key] = min(cell2.get(key, 1e9), word[0])
+
+    # Piscina de la reunión, para los títulos que no la dicen ("#1 Girls 13 50 Meter Back").
+    pool = re.search(r"(25|50)\s*M", " ".join(meet_lines), re.I)
+    default_course = f"{pool.group(1)}m" if pool else course
 
     events = []
     current = None       # prueba abierta
@@ -194,6 +341,10 @@ def parse_session(path, session_id, report):
         # celda cuyo "N)" tiene a su izquierda; lo que queda antes de la
         # primera es el resto del nombre del club.
         starts = relay_starts(chunks)
+        if not any(w[4] in {"1)", "2)", "3)", "4)"} for _key, words in chunks for w in words):
+            unnumbered_relay(result, chunks)
+            relay = None
+            return
         if starts:
             cells = [[] for _ in starts]
             for _key, words in chunks:
@@ -235,26 +386,38 @@ def parse_session(path, session_id, report):
         tokens = [w[4] for w in line]
         text = " ".join(tokens)
 
-        match = EVENT_RE.match(clean(text))
-        if match:
+        title = parse_title(clean(text))
+        if title:
             close_relay()
             entry = None
-            number, gender, group, distance, course, stroke = match.groups()
-            ident = (int(number), gender, group)
+            number, gender, group, distance, course, stroke, is_relay = title
+            ident = (number, gender, group)
             if text.startswith("(") and current and current["_id"] == ident:
                 continue  # misma prueba, sigue en la columna siguiente
             if stroke not in STROKES:
                 report.append(f"{path}: estilo desconocido '{stroke}'")
+            if not (course or default_course):
+                report.append(f"{path}: prueba {number} sin piscina (usa --course)")
             current = {
-                "_id": ident, "number": int(number), "session": session_id,
-                "gender": GENDERS[gender], "ageGroup": group.replace("& Over", "y más").replace("&O", "y más").replace(" Year Olds", ""),
-                "distance": int(distance), "stroke": STROKES.get(stroke, stroke),
-                "relay": "Relay" in stroke, "course": "25m" if course == "SC" else "50m", "results": [],
+                "_id": ident, "_raw": stroke, "number": number, "session": session_id,
+                "gender": gender, "ageGroup": group, "distance": distance, "stroke": STROKES.get(stroke, stroke),
+                "relay": is_relay, "course": course or default_course, "results": [],
             }
             events.append(current)
             continue
-        if tokens[0] in {"Name", "Team", "Seed"}:
+        # Título partido en dos líneas: "... 400 Metro Combinado" / "Relevo PC".
+        if current and not current["results"] and tokens[0] == "Relevo" and set(tokens) <= {"Relevo", "PC", "PE", "PL"}:
+            current["_raw"] += " Relevo"
+            current["stroke"] = STROKES.get(current["_raw"], current["_raw"])
+            current["relay"] = True
             continue
+        if (tokens[0] in {"Name", "Team", "Seed", "Nombre", "Equipo", "Edad"} or set(tokens) <= HEADER_WORDS | {"Tiempo", "de"}
+                or (len(tokens) > 1 and tokens[1] == "Equipo")):
+            continue
+        if tokens[-1] in HEADER_WORDS and len(tokens) > 1:
+            line = [w for w in line if w[4] not in HEADER_WORDS]
+            tokens = [w[4] for w in line]
+            text = " ".join(tokens)
         if tokens[0] == "RNC:":
             continue  # récord nacional de la categoría, de referencia bajo el título de la prueba
         if current is None:
@@ -287,6 +450,12 @@ def parse_session(path, session_id, report):
                 status = None
             else:
                 time, exhibition, status = None, False, last
+            # "--- Lozada, Martin 12 DSC DQ 43,16" o "... ICHI DQ DQ": el estado
+            # repetido o con el tiempo que nadó; manda el estado.
+            while len(tokens) > 4 and tokens[-2].lstrip("Xx") in STATUSES:
+                if status is None:
+                    time, exhibition, status = None, False, tokens[-2].lstrip("Xx")
+                del tokens[-2]
             base = {"place": place}
             if tie:
                 base["tie"] = True
@@ -351,6 +520,7 @@ def parse_session(path, session_id, report):
 
     for event in events:
         event.pop("_id")
+        event.pop("_raw")
         for result in event["results"]:
             result.pop("_ageX", None)
             result.pop("_row", None)
@@ -391,8 +561,8 @@ def check_events(events, report):
 def parse_medals(path, report):
     rows = []
     for _w, _h, words in pdf_words(path):
-        # El número de puesto queda 2 pt más abajo que el resto de su fila.
-        for line in group_lines(words, tolerance=2.5):
+        # El número de puesto queda 2 a 4 pt más abajo que el resto de su fila.
+        for line in group_lines(words, tolerance=4.5):
             tokens = [w[4] for w in line]
             if len(tokens) >= 6 and tokens[0].isdigit() and all(t.isdigit() for t in tokens[-4:]):
                 gold, silver, bronze, total = map(int, tokens[-4:])
@@ -404,23 +574,57 @@ def parse_medals(path, report):
     return rows
 
 
-def parse_points(path, report):
+POINT_STROKES = {"Free": "Libre", "Freestyle": "Libre", "Back": "Espalda", "Backstroke": "Espalda",
+                 "Breast": "Pecho", "Breaststroke": "Pecho", "Fly": "Mariposa", "Butterfly": "Mariposa",
+                 "IM": "Combinado Individual", "LIBRE": "Libre", "ESPALDA": "Espalda", "PECHO": "Pecho",
+                 "MARIPOSA": "Mariposa", "COMB. IND.": "Combinado Individual"}
+
+
+def parse_points(paths, report):
+    """Marca técnica (puntos World Aquatics): la mejor marca de cada categoría.
+
+    Lee el listado de Meet Manager ("1 Arias, Scarlet 13 CA4 Girls 13-14 100
+    Back F 1:08.22 587", con o sin la ronda y con el título largo de la
+    prueba) y el cuadro de Excel de algunas competencias ("1 Torres, Ariel
+    David 15-17 CDDQ 400 LIBRE 4:10.73 676", bajo DAMAS o VARONES, sin edad).
+    Si el acta trae todas las marcas, queda la de más puntos por categoría.
+    """
     rows = []
-    for _w, _h, words in pdf_words(path):
-        for line in group_lines(words, tolerance=1.5):
-            text = clean(" ".join(w[4] for w in line))
-            match = re.match(
-                rf"^\d+\s+(.+?)\s+([FM])\s+(\d{{1,2}})\s+(\S+)\s+(Girls|Boys)\s+(\S+)\s+(\d+)\s+(\w+)\s+\w\s+({TIME})\s+(\d+)$", text)
-            if not match:
-                continue
-            name, gender, age, code, _g, group, distance, stroke, time, points = match.groups()
-            stroke = {"Free": "Libre", "Back": "Espalda", "Breast": "Pecho", "Fly": "Mariposa", "IM": "Combinado Individual"}.get(stroke, stroke)
-            rows.append({"name": fix_case(name), "gender": gender, "age": int(age), "teamCode": code,
-                         "ageGroup": group.replace("18&O", "18 y más"), "distance": int(distance), "stroke": stroke,
-                         "time": time.replace(",", "."), "points": int(points)})
-    if not rows:
-        report.append(f"{path}: no se encontraron filas de puntos")
-    return rows
+    for path in paths.split(","):
+        found = 0
+        gender_section = None
+        for _w, _h, words in pdf_words(path):
+            for line in group_lines(words, tolerance=1.5):
+                text = clean(" ".join(w[4] for w in line))
+                if text in {"DAMAS", "VARONES"}:
+                    gender_section = "F" if text == "DAMAS" else "M"
+                match = re.match(
+                    rf"^\d+\s+(.+?)\s+([FM])\s+(\d{{1,2}})\s+(\S+)\s+(Girls|Boys)\s+(\S+)\s+(\d+)\s+(?:[LS]C\s+Meter\s+)?(\w+)"
+                    rf"(?:\s+P[CLE]?)?(?:\s+[A-Z])?\s+({TIME})\s+(\d+)$", text)
+                if match:
+                    name, gender, age, code, _g, group, distance, stroke, time, points = match.groups()
+                    row = {"name": fix_case(name), "gender": gender, "age": int(age), "teamCode": code,
+                           "ageGroup": group.replace("18&O", "18 y más")}
+                else:
+                    match = re.match(rf"^\d+\s+(.+?)\s+(\d+-\d+|\d+|MAYORES)\s+(\S+)\s+(\d+)\s+(LIBRE|ESPALDA|PECHO|MARIPOSA|COMB\. IND\.)"
+                                     rf"\s+({TIME})\s+(\d+)$", text)
+                    if not match or not gender_section:
+                        continue
+                    name, group, code, distance, stroke, time, points = match.groups()
+                    row = {"name": name, "gender": gender_section, "teamCode": code,
+                           "ageGroup": "18 y más" if group == "MAYORES" else group, "_lookup": True}
+                row.update({"distance": int(distance), "stroke": POINT_STROKES.get(stroke, stroke),
+                            "time": time.replace(",", "."), "points": int(points)})
+                rows.append(row)
+                found += 1
+        if not found:
+            report.append(f"{path}: no se encontraron filas de puntos")
+    best = {}
+    for row in rows:
+        key = (row["gender"], row["ageGroup"])
+        if key not in best or row["points"] > best[key]["points"]:
+            best[key] = row
+    return [row for row in rows if best[(row["gender"], row["ageGroup"])] is row]
 
 
 def apply_aliases(events, path, report):
@@ -428,6 +632,15 @@ def apply_aliases(events, path, report):
         aliases = json.load(handle)
     teams, names = aliases.get("teams", {}), aliases.get("names", {})
     used = set()
+    # Pruebas que el acta trae revueltas (Word parte una fila y no hay forma
+    # de rearmarla): sus resultados se escriben a mano, tomados del PDF.
+    for fix in aliases.get("events", []):
+        key = (fix["session"], fix["number"], fix["gender"], fix["ageGroup"])
+        targets = [e for e in events if (e["session"], e["number"], e["gender"], e["ageGroup"]) == key]
+        if len(targets) != 1:
+            report.append(f"{path}: prueba a corregir no encontrada: {key}")
+            continue
+        targets[0]["results"] = fix["results"]
     for event in events:
         for result in event["results"]:
             if result["team"] in teams:
@@ -447,19 +660,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--slug", required=True)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--session", action="append", required=True, help="PDF de resultados de una reunión (en orden)")
+    parser.add_argument("--session", action="append", required=True,
+                        help="PDF de resultados de una reunión (en orden); varios de la misma jornada, separados por comas")
+    parser.add_argument("--course", choices=["25m", "50m"], help="piscina, si el acta no la dice en la cabecera ni en las pruebas")
     parser.add_argument("--medals")
-    parser.add_argument("--points")
+    parser.add_argument("--points", help="PDF de marca técnica; si son varios (damas y varones), separados por comas")
     parser.add_argument("--aliases", help="JSON con correcciones de clubes y nombres")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
     report = []
     sessions, events = [], []
-    for index, path in enumerate(args.session, 1):
-        info, session_events = parse_session(path, index, report)
-        sessions.append(info)
-        events.extend(session_events)
+    for index, paths in enumerate(args.session, 1):
+        # Varias actas de una misma jornada (por ejemplo, infantil y juvenil)
+        # van separadas por comas: la jornada toma la fecha de la primera.
+        infos = []
+        for path in paths.split(","):
+            info, session_events = parse_session(path, index, report, args.course)
+            infos.append(info)
+            events.extend(session_events)
+        if len({i.get("date") for i in infos}) > 1:
+            report.append(f"Jornada {index}: las actas {paths} tienen fechas distintas")
+        sessions.append(infos[0])
     events = merge_events(events)
     if args.aliases:
         apply_aliases(events, args.aliases, report)
@@ -472,8 +694,24 @@ def main():
         data["points"] = parse_points(args.points, report)
         # El PDF de puntos solo trae la sigla del club: se toma el nombre de los resultados.
         for row in data["points"]:
+            if row.pop("_lookup", False):
+                # Cuadro sin edad y con el nombre escrito a mano: se busca la
+                # marca en los resultados por prueba, género y tiempo.
+                hits = [(r, e) for e in events if not e["relay"] and e["gender"] == row["gender"]
+                        and e["distance"] == row["distance"] and e["stroke"] == row["stroke"]
+                        for r in e["results"] if r.get("time") == row["time"]]
+                if len({r["name"] for r, _e in hits}) == 1:
+                    row["name"], row["age"] = hits[0][0]["name"], hits[0][0]["age"]
             teams = {r["team"] for e in events if not e["relay"] for r in e["results"]
                      if r["name"] == row["name"] and r.get("time") == row["time"]}
+            if not teams:
+                # El listado corta los nombres largos ("Perez de Arce, Daniel"): se
+                # completa con el de los resultados que empieza igual y tiene ese tiempo.
+                hits = {(r["name"], r["team"]) for e in events if not e["relay"] for r in e["results"]
+                        if r.get("time") == row["time"] and r["name"].lower().startswith(row["name"].lower())}
+                if len(hits) == 1:
+                    row["name"], team = hits.pop()
+                    teams = {team}
             if len(teams) == 1:
                 row["team"] = teams.pop()
             else:

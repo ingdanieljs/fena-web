@@ -44,7 +44,12 @@ const sessions = props.data.sessions.map((item) => {
 const eventName = (event) => (event.relay
   ? `Relevo 4×${event.distance / 4} m ${event.stroke.replace("Relevo ", "")}`
   : `${event.distance} m ${event.stroke}`);
-const groupLabel = (value) => (value.includes("más") ? value.replace("18", "18 años") : `${value.replace("-", "–")} años`);
+// "13-14" → "13–14 años", "18 y más" → "18 años y más"; las pruebas abiertas, sin
+// categoría por edad, llevan "Absoluto" tal cual.
+const groupLabel = (value) => {
+  if (!/^\d/.test(value)) return value;
+  return value.includes("más") ? value.replace(/^(\d+)/, "$1 años") : `${value.replace("-", "–")} años`;
+};
 const keyOf = (event) => `${event.number}-${event.gender}-${event.ageGroup}`;
 
 const events = props.data.events.map((event) => ({ ...event, key: keyOf(event), name: eventName(event) }));

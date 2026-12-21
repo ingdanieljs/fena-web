@@ -1,0 +1,200 @@
+{
+  "teams": {
+    "AQUA": "Aquaro Ecole",
+    "ATAM": "Atlantis Ambato",
+    "ATLA": "Atlantis",
+    "BAJ": "Bajaña",
+    "BIB": "Ldc Biblian",
+    "C4": "Carril 4",
+    "CDDQ": "Diana Quintana",
+    "CEO": "Club El Oro",
+    "CHF": "Fonseca",
+    "CJL": "Cesar Jimenez",
+    "CMW": "Mas Waterpolo",
+    "COELL": "Coello",
+    "CTI": "Tiburones",
+    "DSC": "Delfines",
+    "EDUCO": "Swim y More",
+    "EFDT": "Escuela Fdt",
+    "EFG": "Escuela Fedeguay",
+    "END": "Enderica Salgado",
+    "ENP": "Pichincha",
+    "EVO": "Evora",
+    "FDG": "Fedeguayas",
+    "GSC": "Guayaquil",
+    "INDMO": "Morona Indep",
+    "ISL": "Isl Swim",
+    "JDP": "Jorge Delgado",
+    "JJSW": "Inv JJ Swimming",
+    "L5": "Linea5",
+    "LCSR": "Inv Lcsr",
+    "LDE": "Ldecc",
+    "NAU": "Nautico",
+    "OSC": "Orense Sporting",
+    "OYG": "Oyg Quito",
+    "POS": "Poseidon",
+    "PST": "Portoviejo",
+    "QTGC": "Quito Tennis",
+    "REG": "Regatas",
+    "TDIAZ": "Team Diaz",
+    "TIT": "Titanes",
+    "TOME": "Tomebamba",
+    "WLOPE": "Inv Wlopez"
+  },
+  "names": {
+    "MACANCELA, Nicolas Arturo": "Macancela, Nicolas Arturo",
+    "MACANCELA, Joaquin Andres": "Macancela, Joaquin Andres",
+    "Espinosa, Elvira de Los ngele": "Espinosa, Elvira de Los Angele",
+    "Guachamin, Emilio lejandro": "Guachamin, Emilio Alejandro"
+  },
+  "events": [
+    {
+      "session": 2,
+      "number": 21,
+      "gender": "X",
+      "ageGroup": "15-17",
+      "results": [
+        {
+          "place": 1,
+          "team": "CDDQ",
+          "relayTeam": "A",
+          "time": "1:46.71",
+          "swimmers": [
+            {
+              "name": "Blumenthal, Anthony Francesco",
+              "gender": "M",
+              "age": 17
+            },
+            {
+              "name": "Guarderas, Pedro David",
+              "gender": "M",
+              "age": 16
+            },
+            {
+              "name": "Peñafiel, Arantxa Denisse",
+              "gender": "F",
+              "age": 15
+            },
+            {
+              "name": "Espinosa, Elvira de Los Angele",
+              "gender": "F",
+              "age": 16
+            }
+          ]
+        },
+        {
+          "place": 2,
+          "team": "POS",
+          "relayTeam": "A",
+          "time": "1:51.83",
+          "swimmers": [
+            {
+              "name": "Castillo, Yuri Israel",
+              "gender": "M",
+              "age": 15
+            },
+            {
+              "name": "Arias, Camila Damaris",
+              "gender": "F",
+              "age": 16
+            },
+            {
+              "name": "Paltan, Jose Daniel",
+              "gender": "M",
+              "age": 17
+            },
+            {
+              "name": "Guaman, Karla Estefania",
+              "gender": "F",
+              "age": 15
+            }
+          ]
+        },
+        {
+          "place": 3,
+          "team": "OYG",
+          "relayTeam": "A",
+          "time": "1:52.78",
+          "swimmers": [
+            {
+              "name": "Pazmiño, Guillermo Israel",
+              "gender": "M",
+              "age": 16
+            },
+            {
+              "name": "Espinoza, Domenica Solange",
+              "gender": "F",
+              "age": 16
+            },
+            {
+              "name": "Reinoso, Rafael Mateo",
+              "gender": "M",
+              "age": 17
+            },
+            {
+              "name": "Perez, Kerly Michelle",
+              "gender": "F",
+              "age": 15
+            }
+          ]
+        },
+        {
+          "place": 4,
+          "team": "ENP",
+          "relayTeam": "A",
+          "time": "1:53.25",
+          "swimmers": [
+            {
+              "name": "Dominguez, Camilo Sebastian",
+              "gender": "M",
+              "age": 17
+            },
+            {
+              "name": "Toscano, Laura Emilia",
+              "gender": "F",
+              "age": 16
+            },
+            {
+              "name": "Dominguez, Maria Paz",
+              "gender": "F",
+              "age": 15
+            },
+            {
+              "name": "Aguirre, Juan Diego",
+              "gender": "M",
+              "age": 16
+            }
+          ]
+        },
+        {
+          "place": 5,
+          "team": "BAJ",
+          "relayTeam": "A",
+          "time": "1:55.27",
+          "swimmers": [
+            {
+              "name": "Aspiazu, Jennifer Zuleyka",
+              "gender": "F",
+              "age": 17
+            },
+            {
+              "name": "Bustamante, Pablo Andres",
+              "gender": "M",
+              "age": 17
+            },
+            {
+              "name": "Navarro, Ana Maria",
+              "gender": "F",
+              "age": 17
+            },
+            {
+              "name": "Garcia, Oscar Adrian",
+              "gender": "M",
+              "age": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

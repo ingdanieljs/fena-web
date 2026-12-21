@@ -1,0 +1,39 @@
+{
+  "teams": {
+    "AQSP": "Aqua Speed",
+    "ATAM": "Atlantis Ambato",
+    "ATLA": "Atlantis",
+    "BAJ": "Bajaña",
+    "BIBLI": "Ldc Biblian",
+    "CA4": "Carril 4",
+    "CDQ": "Diana Quintana",
+    "CEO": "Club El Oro",
+    "DSC": "Delfines",
+    "EDUCO": "Swim y More",
+    "EFDT": "Escuela Fdt",
+    "EFG": "Escuela Fedeguay",
+    "END": "Enderica Salgado",
+    "GSC": "Guayaquil",
+    "ICHI": "Ind Chimborazo",
+    "INDMO": "Morona Indep",
+    "JJSW": "Inv JJ Swimming",
+    "JMS": "Jmswim",
+    "LCA": "La Candelaria",
+    "NAU": "Nautico",
+    "OYG": "Oyg Quito",
+    "POS": "Poseidon",
+    "PST": "Portoviejo",
+    "QTC": "Quito Tennis",
+    "REG": "Regatas",
+    "RHN": "RH Natacion",
+    "SWTUL": "Swimming Tulcan",
+    "TDIAZ": "Team Diaz",
+    "TITA": "Titanes",
+    "UNAT": "Sin club",
+    "VAR": "Varadero",
+    "WLOPE": "Inv Wlopez"
+  },
+  "names": {
+    "MACANCELA Romero, Joaquin": "Macancela Romero, Joaquin"
+  }
+}
