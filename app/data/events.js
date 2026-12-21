@@ -17,6 +17,8 @@
 // Ordenan el calendario, dan el año del filtro y el recuadro de fecha:
 // antes del evento marca el inicio, mientras dura el día en curso y al
 // terminar se queda en el último día.
+// time: hora de inicio en Ecuador (HH:MM), para la cuenta regresiva de la
+// home al próximo evento; sin time cuenta hasta las 00h00 de start.
 // date: la fecha en texto que se lee en el detalle ("15 al 18 de diciembre, 2026").
 // position: encuadre de la foto en las tarjetas (object-position).
 // convocatoria: PDF oficial descargable en public/docs/convocatorias.

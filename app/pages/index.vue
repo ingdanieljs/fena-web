@@ -9,6 +9,7 @@ usePageSeo({
     <HomeBanner />
     <HomeFeatures />
     <HomeCounter />
+    <HomeCountdown />
     <HomeEvents />
     <HomeTournaments />
     <HomeInternationalNews />
