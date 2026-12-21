@@ -10779,3 +10779,256 @@ a.contact-cards__value:hover {
     display: none;
   }
 }
+
+/* Aviso de cookies (CookieConsent.vue): caja abajo a la izquierda que no
+   bloquea la página. En celular ocupa el ancho y "volver arriba" se oculta
+   mientras está, porque quedaría encima. */
+.cookie-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1001;
+  width: min(460px, calc(100vw - 40px));
+  padding: 20px 22px;
+  border-left: 5px solid var(--fena-accent);
+  border-radius: 10px;
+  background-color: var(--eduvers-white);
+  box-shadow: 0 12px 40px rgba(var(--eduvers-black-rgb), .30);
+}
+
+/* Al avanzar con Tab, el elemento enfocado no queda tapado por el aviso. */
+html:has(.cookie-bar) {
+  scroll-padding-bottom: 240px;
+}
+
+.cookie-bar__title {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cookie-bar__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cookie-bar__text a,
+.cookie-settings__more {
+  font-weight: 600;
+  color: var(--eduvers-black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cookie-bar__actions .thm-btn,
+.cookie-settings__foot .thm-btn {
+  justify-content: center;
+  padding: 14px 22px;
+  border: 0;
+  text-transform: none;
+}
+
+.cookie-bar__settings {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--eduvers-black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* .thm-btn quita el contorno con !important. */
+.cookie-bar :is(a, button):focus-visible,
+.cookie-settings :is(a, button, input):focus-visible {
+  outline: 3px solid var(--eduvers-base) !important;
+  outline-offset: 2px;
+}
+
+.cookie-bar-enter-active,
+.cookie-bar-leave-active {
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.cookie-bar-enter-from,
+.cookie-bar-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Modal de preferencias: usa la caja y la cabecera de .record-history. */
+@media (min-width: 576px) {
+  .cookie-settings {
+    width: min(600px, calc(100vw - 32px));
+  }
+}
+
+.cookie-settings__item {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(var(--eduvers-black-rgb), .10);
+}
+
+.cookie-settings__item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cookie-settings__item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+
+.cookie-settings__name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cookie-settings__name label {
+  cursor: pointer;
+}
+
+.cookie-settings__fixed {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--eduvers-gray);
+}
+
+.cookie-settings__switch {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border-radius: 15px;
+  background-color: #7b8190;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.cookie-settings__switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--eduvers-white);
+  transition: transform .2s ease;
+}
+
+.cookie-settings__switch:checked {
+  background-color: var(--eduvers-black);
+}
+
+.cookie-settings__switch:checked::before {
+  background-color: var(--fena-accent);
+  transform: translateX(22px);
+}
+
+.cookie-settings__more {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.cookie-settings__foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(var(--eduvers-black-rgb), .10);
+}
+
+.cookie-settings__save {
+  margin-left: auto;
+}
+
+.privacy-policy-page__cookies-btn {
+  margin-top: 26px;
+  border: 0;
+}
+
+.privacy-policy-page__text3 .text2 {
+  margin-top: 16px;
+}
+
+.privacy-policy-page__text3 code {
+  color: inherit;
+}
+
+/* El ancla /privacidad#cookies no queda debajo del header fijo. */
+#cookies {
+  scroll-margin-top: 120px;
+}
+
+/* "Preferencias de cookies" es un botón con el aspecto de los enlaces. */
+.site-footer__bottom-menu li button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(var(--eduvers-white-rgb), .80);
+  transition: color .5s ease;
+}
+
+.site-footer__bottom-menu li button:hover {
+  color: var(--fena-accent);
+}
+
+@media (max-width: 575px) {
+  .cookie-bar {
+    bottom: 10px;
+    left: 10px;
+    width: calc(100vw - 20px);
+    padding: 16px;
+  }
+
+  body:has(.cookie-bar) .back-to-top {
+    visibility: hidden;
+  }
+
+  .cookie-bar__actions .thm-btn {
+    flex: 1;
+  }
+
+  .cookie-settings__foot {
+    padding: 14px 16px;
+  }
+
+  .cookie-settings__foot .thm-btn {
+    flex: 1 1 40%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-bar-enter-from,
+  .cookie-bar-leave-to {
+    transform: none;
+  }
+
+  .cookie-settings__switch,
+  .cookie-settings__switch::before {
+    transition: none;
+  }
+}

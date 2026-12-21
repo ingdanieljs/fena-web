@@ -10,6 +10,7 @@ watch(() => route.fullPath, () => ui.closeAll());
 <template>
   <div>
     <CustomCursor />
+    <CookieConsent />
 
     <div class="page-wrapper">
       <AppHeader :variant="headerVariant" />

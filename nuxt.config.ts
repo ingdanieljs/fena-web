@@ -64,9 +64,9 @@ export default defineNuxtConfig({
     },
   },
   css: [...css, "~/assets/main.css"],
-  // Google Tag Manager (app/plugins/google-tag.js): se cambia con la variable
-  // NUXT_PUBLIC_GTM_ID al compilar o al arrancar; vacía no carga nada.
-  // Microsoft Clarity (app/plugins/clarity.js): igual, con NUXT_PUBLIC_CLARITY_ID.
+  // Google Tag Manager y Microsoft Clarity (app/plugins/analytics.client.js):
+  // se cambian con NUXT_PUBLIC_GTM_ID y NUXT_PUBLIC_CLARITY_ID al compilar o al
+  // arrancar; vacías no cargan nada. Solo cargan si la persona acepta las cookies.
   runtimeConfig: {
     public: {
       gtmId: "GTM-TGFWD4CD",

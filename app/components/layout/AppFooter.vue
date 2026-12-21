@@ -10,6 +10,7 @@ const props = defineProps({
   variant: { type: String, default: "page" },
 });
 
+const ui = useUiStore();
 const currentYear = new Date().getFullYear();
 </script>
 
@@ -116,6 +117,9 @@ const currentYear = new Date().getFullYear();
                 <ul class="list-unstyled site-footer__bottom-menu">
                   <li v-for="link in footerBottomLinks" :key="link.label">
                     <NuxtLink :to="link.to">{{ link.label }}</NuxtLink>
+                  </li>
+                  <li>
+                    <button type="button" aria-haspopup="dialog" @click="ui.cookiesOpen = true">Preferencias de cookies</button>
                   </li>
                 </ul>
               </div>

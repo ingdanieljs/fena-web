@@ -1,3 +1,7 @@
+<script setup>
+const ui = useUiStore();
+</script>
+
 <template>
   <section class="privacy-policy-page">
       <div class="container">
@@ -78,17 +82,22 @@
           </div>
 
           <div class="privacy-policy-page__text3">
-              <h2>Cookies</h2>
-              <p>Nuestro sitio web utiliza cookies y tecnologías similares para mejorar su experiencia de
-                  navegación, recordar sus preferencias y analizar el uso de la plataforma. Las cookies son
-                  pequeños archivos que se almacenan en su dispositivo y nos permiten ofrecer un servicio más
-                  ágil y personalizado, así como mantener la seguridad de las sesiones de acceso. Empleamos
-                  cookies estrictamente necesarias para el funcionamiento del sitio, cookies de rendimiento para
-                  comprender cómo interactúan los usuarios con nuestros contenidos y cookies de preferencia para
-                  recordar su configuración. Usted puede configurar su navegador para aceptar, rechazar o
-                  eliminar las cookies en cualquier momento; sin embargo, la desactivación de algunas cookies
-                  podría afectar el correcto funcionamiento de ciertas secciones del sitio. Al continuar
-                  navegando, usted consiente el uso de cookies conforme a esta política.</p>
+              <h2 id="cookies">Cookies</h2>
+              <p>Las cookies son pequeños archivos que se almacenan en su dispositivo. Nuestro sitio web utiliza
+                  dos tipos:</p>
+              <p class="text2"><strong>Necesarias.</strong> Permiten que el sitio funcione y recuerdan su decisión
+                  sobre las cookies durante seis meses (<code>fena-cookies</code>). No requieren su consentimiento.</p>
+              <p class="text2"><strong>De medición.</strong> Nos ayudan a comprender cómo se usa el sitio para
+                  mejorarlo y solo se activan si usted las acepta. Google Analytics (cookies <code>_ga</code>)
+                  registra las visitas y las páginas consultadas. Microsoft Clarity (cookies <code>_clck</code> y
+                  <code>_clsk</code>) genera mapas de calor y grabaciones de la navegación, como clics y
+                  desplazamiento, sin el texto que usted escribe en los formularios. Google y Microsoft tratan esta
+                  información en sus propios servidores, que pueden estar fuera del Ecuador.</p>
+              <p class="text2">En el Canal de Denuncias no se activa ninguna herramienta de medición, aunque usted
+                  haya aceptado estas cookies.</p>
+              <p class="text2">Puede cambiar su decisión en cualquier momento, sin que ello afecte el funcionamiento
+                  del sitio. Al retirar su consentimiento se borran las cookies de medición.</p>
+              <button type="button" class="thm-btn privacy-policy-page__cookies-btn" aria-haspopup="dialog" @click="ui.cookiesOpen = true">Preferencias de cookies</button>
           </div>
 
           <div class="privacy-policy-page__list">
