@@ -70,10 +70,9 @@ export default defineNuxtConfig({
   //  - El dominio NO va aquí: se define con la variable NUXT_SITE_URL (sin
   //    barra final, ej. https://midominio.ec) al compilar y al arrancar. Sin
   //    ella se usa el dominio de cada petición y las páginas pre-generadas
-  //    quedan con rutas relativas.
+  //    quedan con rutas relativas. En Netlify se toma solo de su variable URL.
   //  - Solo se deja indexar el build de producción. Un entorno de pruebas se
-  //    excluye con NUXT_SITE_ENV=staging o NUXT_SITE_INDEXABLE=false (el demo
-  //    de Netlify ya lo hace en netlify.toml).
+  //    excluye con NUXT_SITE_ENV=staging o NUXT_SITE_INDEXABLE=false.
   site: {
     name: "Federación Ecuatoriana de Natación",
     description: "Federación Ecuatoriana de Natación (FENA): organismo rector de la natación, aguas abiertas, clavados, polo acuático, natación artística y masters en Ecuador.",

@@ -39,11 +39,11 @@ scripts/                   generadores de datos e imágenes (se corren a mano co
 - **Logos**: `brand.logo` (letras azules) en fondo claro; `brand.logoWhite` (letras blancas) en fondo azul.
 - **Página nueva**: crear `app/pages/<ruta>/index.vue` con `usePageSeo({ title, description })`, `<PageHeader title="…" />`, sus secciones y `<CtaHighlights :items="…" />`.
 - **SEO** (`@nuxtjs/seo`, configurado en `nuxt.config.ts`):
-  - El dominio va en la variable `NUXT_SITE_URL` (ej. `https://midominio.ec`), al compilar y al arrancar. De ahí salen la URL canónica, las etiquetas para compartir, `/robots.txt`, `/sitemap.xml` y los datos estructurados.
+  - El dominio va en la variable `NUXT_SITE_URL` (ej. `https://midominio.ec`), al compilar y al arrancar (en Netlify se toma solo de su variable `URL`). De ahí salen la URL canónica, las etiquetas para compartir, `/robots.txt`, `/sitemap.xml` y los datos estructurados.
   - Cada página pone su título, descripción e imagen con `usePageSeo` (`app/composables/usePageSeo.js`). La imagen por defecto al compartir es `public/assets/images/resources/compartir.jpg` (1200×630).
   - Las páginas de ruta fija entran solas al sitemap. Las que salen de datos (noticias, eventos, atletas…) se listan en `server/api/__sitemap__/urls.js`.
   - Datos estructurados (schema.org) con `useSchemaOrg`: la federación en `app/app.vue`, el breadcrumb en `PageHeader`, y noticia, evento y preguntas frecuentes en su página.
-  - Solo se indexa el build de producción. Un entorno de pruebas se excluye con `NUXT_SITE_INDEXABLE=false` (el demo de Netlify ya lo trae en `netlify.toml`). Para sacar una página: `routeRules: { "/ruta/**": { robots: false } }`.
+  - Solo se indexa el build de producción. Un entorno de pruebas se excluye con `NUXT_SITE_INDEXABLE=false`. Para sacar una página: `routeRules: { "/ruta/**": { robots: false } }`.
   - En `pnpm dev`, `robots.txt` bloquea todo a propósito; `?mockProductionEnv` en cualquier URL muestra lo que saldrá en producción.
 - **Contenido repetido** (tarjetas, listas): poner los datos en `app/data/` y recorrerlos con `v-for`, como en `HomeNews`, `HomeEvents`, `HomeFeatures` y `HomeCounter`. Cuando exista la API, se reemplaza el import de `data/` por la llamada.
 - **Animaciones**: no hay jQuery ni GSAP. Aparición al hacer scroll con `v-wow` (y `class="wow fadeInUp"`), títulos con `v-title-animation` y contadores con `<OdometerCount>`.

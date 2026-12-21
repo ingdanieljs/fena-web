@@ -1,4 +1,4 @@
-# Deploy estático en Netlify (solo para el demo; producción va en Docker/Dokploy).
+# Deploy estático en Netlify (hoy es el sitio público; a futuro va en Docker/Dokploy).
 # En Netlify (NETLIFY=true) Nitro usa el preset netlify-static y escribe en dist/,
 # no en .output/public. En local, `pnpm generate` deja dist/ como symlink a
 # .output/public, así que "dist" sirve en los dos casos.
@@ -8,6 +8,6 @@
 
 [build.environment]
   NODE_VERSION = "24"
-  # El demo no se indexa en buscadores (robots.txt y meta robots lo bloquean):
-  # el sitio que debe posicionar es el de producción.
-  NUXT_SITE_INDEXABLE = "false"
+  # Se indexa en buscadores. El dominio de las URL canónicas y del sitemap sale
+  # de la variable URL que pone Netlify (el dominio principal del sitio); con
+  # NUXT_SITE_URL se fija otro.
