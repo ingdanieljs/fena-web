@@ -142,6 +142,8 @@ export default defineNuxtConfig({
     "/noticias/izquierda": { redirect: { to: "/noticias", statusCode: 301 } },
     "/testimonios": { redirect: { to: "/", statusCode: 301 } },
     "/afiliacion": { redirect: { to: "/contacto", statusCode: 301 } },
+    // Los cursos viven en la academia.
+    "/cursos": { redirect: { to: "/academia", statusCode: 301 } },
   },
   // /favicon.ico → /favicon/favicon.ico se redirige en Netlify (public/_redirects):
   // como routeRule, el sitio estático la generaba como una carpeta con HTML.

@@ -11,6 +11,7 @@ const menuItems = [
     children: [
       { label: "Atletas y Clubes", to: "/atletas" },
       { label: "Licencias FENA", to: "/licencias" },
+      { label: "Ecuador Aquatics Academy", to: "/academia" },
     ],
   },
   {

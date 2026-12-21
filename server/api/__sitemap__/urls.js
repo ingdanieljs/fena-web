@@ -6,6 +6,7 @@ import resultados from "~~/app/data/resultados.js";
 import { modalidades } from "~~/app/data/home.js";
 import { athletes } from "~~/app/data/athletes.js";
 import clubes from "~~/app/data/clubes.json";
+import { courses } from "~~/app/data/academia.js";
 
 // Páginas del sitemap que salen de datos (las de ruta fija, como /noticias o
 // /contacto, las añade el módulo solo). Hoy los datos están en app/data;
@@ -23,6 +24,10 @@ export default defineSitemapEventHandler(() => [
   ...events.map((item) => ({
     loc: `/eventos/${item.slug}`,
     images: [{ loc: item.image, title: item.title }],
+  })),
+  ...courses.map((course) => ({
+    loc: `/academia/${course.slug}`,
+    images: [{ loc: course.image, title: course.title }],
   })),
   ...resultados.map((meet) => ({ loc: `/resultados/${meet.slug}` })),
   ...documentos.map((doc) => ({ loc: `/institucion/documentos/${doc.slug}`, lastmod: doc.published })),

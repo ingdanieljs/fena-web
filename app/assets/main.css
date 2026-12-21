@@ -10237,3 +10237,545 @@ a.contact-cards__value:hover {
     padding-right: 24px;
   }
 }
+
+/* Ecuador Aquatics Academy (/academia): portada con los cursos y detalle de
+   cada curso. Toma la tarjeta de los eventos (.home-modalidades__card), el
+   detalle de eventos (foto ancha, ficha azul marino fija) y suma el temario
+   en acordeón. Amarillo solo sobre azul marino. */
+.academy-intro {
+  padding: 90px 0 70px;
+}
+
+.academy-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  gap: 24px 60px;
+}
+
+.academy-intro .section-title {
+  margin-bottom: 0;
+}
+
+.academy-intro__kicker {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--eduvers-base);
+}
+
+.academy-intro__text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.academy-courses {
+  padding: 80px 0 90px;
+  background-color: var(--eduvers-primary);
+}
+
+.academy-courses__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 30px;
+}
+
+.academy-courses__title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--eduvers-black);
+}
+
+.academy-courses__count {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--eduvers-gray);
+}
+
+.academy-courses__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Lugar para los próximos cursos: borde punteado, sin enlace. */
+.academy-courses__soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 30px;
+  border: 2px dashed rgba(var(--eduvers-black-rgb), .18);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.academy-courses__soon-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  font-size: 24px;
+  color: var(--fena-accent);
+}
+
+.academy-courses__soon-title {
+  margin: 0 0 6px;
+  font-family: var(--eduvers-font-two);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--eduvers-black);
+}
+
+.academy-courses__soon-text {
+  max-width: 260px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Tarjeta de curso. */
+.academy-card__media {
+  position: relative;
+}
+
+.academy-card__tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background-color: var(--eduvers-black);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--fena-accent);
+}
+
+.academy-card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.academy-card__title {
+  margin-right: 0;
+}
+
+.academy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(var(--eduvers-white-rgb), .85);
+}
+
+.academy-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.academy-meta .fas {
+  font-size: 13px;
+  color: var(--fena-accent);
+}
+
+/* Sobre fondo claro (detalle): iconos en rojo. */
+.academy-meta--light {
+  margin: 0 0 26px;
+  font-size: 15px;
+  color: var(--eduvers-gray);
+}
+
+.academy-meta--light .fas {
+  color: var(--eduvers-base);
+}
+
+.academy-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.academy-card__price {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: rgba(var(--fena-accent-rgb), .14);
+  font-family: var(--eduvers-font-two);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fena-accent);
+}
+
+.academy-card__more {
+  padding-top: 0;
+}
+
+/* Detalle del curso. */
+.academy-detail__tag {
+  top: 24px;
+  left: 24px;
+}
+
+.academy-detail__text {
+  margin-bottom: 18px;
+}
+
+.academy-detail__heading {
+  margin: 44px 0 22px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--eduvers-black);
+}
+
+.academy-detail__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+
+.academy-detail__checks {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.academy-detail__checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.academy-detail__checks .fas {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--eduvers-base);
+}
+
+.academy-detail__price-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: rgba(var(--eduvers-white-rgb), .65);
+}
+
+.academy-detail__price {
+  margin: 0 0 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(var(--eduvers-white-rgb), .12);
+  font-family: var(--eduvers-font-two);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--fena-accent);
+}
+
+/* Rojo, igual que "Ver Calendario" del menú; en el hover, blanco con el
+   texto en rojo. Desactivado (inscripciones cerradas) conserva el rojo pero
+   no reacciona al mouse. */
+.academy-detail__enroll {
+  justify-content: center;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.academy-detail__enroll::before,
+.academy-detail__enroll::after {
+  background-color: var(--eduvers-white);
+}
+
+.academy-detail__enroll:enabled:is(:hover, :focus-visible) {
+  color: var(--eduvers-base);
+}
+
+.academy-detail__enroll:disabled {
+  border: 0;
+  color: var(--eduvers-white);
+  cursor: not-allowed;
+}
+
+.academy-detail__enroll:disabled::before,
+.academy-detail__enroll:disabled::after {
+  display: none;
+}
+
+.academy-detail__enroll-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(var(--eduvers-white-rgb), .8);
+}
+
+.academy-detail__enroll-note a {
+  color: var(--eduvers-white);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Temario: un <details> por módulo. El número del módulo hace de marcador
+   y la flecha va junto a él, no en el otro extremo. */
+.academy-syllabus__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.academy-syllabus__summary {
+  margin: 0 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--eduvers-gray);
+}
+
+.academy-syllabus__module {
+  border: 1px solid var(--eduvers-bdr-color);
+  border-radius: 8px;
+  background-color: var(--eduvers-white);
+}
+
+.academy-syllabus__module + .academy-syllabus__module {
+  margin-top: 12px;
+}
+
+.academy-syllabus__module[open] {
+  border-color: rgba(var(--eduvers-black-rgb), .2);
+  box-shadow: 0 10px 26px rgba(var(--eduvers-black-rgb), .08);
+}
+
+.academy-syllabus__summary-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.academy-syllabus__summary-row::-webkit-details-marker {
+  display: none;
+}
+
+.academy-syllabus__summary-row::before {
+  content: "\f078";
+  order: 1;
+  flex: none;
+  font-family: "Font Awesome 5 Pro";
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--eduvers-base);
+  rotate: -90deg;
+}
+
+.academy-syllabus__module[open] > .academy-syllabus__summary-row::before {
+  rotate: 0deg;
+}
+
+.academy-syllabus__number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--eduvers-black);
+  font-family: var(--eduvers-font-two);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fena-accent);
+}
+
+.academy-syllabus__module-title {
+  order: 2;
+  flex: 1;
+  font-family: var(--eduvers-font-two);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--eduvers-black);
+}
+
+.academy-syllabus__module-meta {
+  order: 3;
+  flex: none;
+  font-size: 14px;
+  color: var(--eduvers-gray);
+}
+
+.academy-syllabus__module::details-content {
+  overflow: clip;
+  contain: layout;
+  interpolate-size: allow-keywords;
+}
+
+.academy-syllabus__module:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .academy-syllabus__summary-row::before {
+    transition: rotate 200ms ease;
+  }
+
+  .academy-syllabus__module::details-content {
+    transition: block-size 300ms ease-in-out, content-visibility 300ms allow-discrete;
+  }
+}
+
+.academy-syllabus__lessons {
+  margin: 0;
+  padding: 0 22px 14px;
+  list-style: none;
+}
+
+.academy-syllabus__lesson {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--eduvers-bdr-color);
+  font-size: 15px;
+}
+
+.academy-syllabus__lesson-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: var(--eduvers-primary);
+  font-size: 14px;
+  color: var(--eduvers-base);
+}
+
+.academy-syllabus__lesson-title {
+  line-height: 1.4;
+  color: var(--eduvers-black);
+}
+
+.academy-syllabus__lesson-type {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--eduvers-gray);
+}
+
+.academy-syllabus__lesson-time {
+  min-width: 52px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--eduvers-gray);
+}
+
+@media (max-width: 1199px) {
+  .academy-courses__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .academy-intro__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academy-detail__card {
+    position: static;
+    margin-top: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .academy-intro {
+    padding: 60px 0 50px;
+  }
+
+  .academy-courses {
+    padding: 60px 0;
+  }
+
+  .academy-courses__title {
+    font-size: 28px;
+  }
+
+  .academy-courses__grid,
+  .academy-detail__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .academy-courses__soon {
+    min-height: 0;
+  }
+
+  .academy-detail__heading {
+    font-size: 24px;
+  }
+
+  .academy-syllabus__summary-row {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 16px;
+  }
+
+  .academy-syllabus__module-title {
+    flex-basis: calc(100% - 100px);
+  }
+
+  /* Bajo el título: número (44) + flecha (~13) + dos separaciones (14). */
+  .academy-syllabus__module-meta {
+    order: 4;
+    width: 100%;
+    padding-left: 85px;
+  }
+
+  .academy-syllabus__lessons {
+    padding: 0 16px 10px;
+  }
+
+  .academy-syllabus__lesson {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .academy-syllabus__lesson-type {
+    display: none;
+  }
+}

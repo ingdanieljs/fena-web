@@ -7,7 +7,7 @@ export const features = [
   { image: "/assets/images/home-features/licencias.webp", title: "Licencias", to: "/licencias" },
   { image: "/assets/images/home-features/calendario.webp", title: "Calendario", to: "/calendario" },
   { image: "/assets/images/home-features/atletas.webp", title: "Atletas", to: "/atletas" },
-  { image: "/assets/images/home-features/cursos.webp", title: "Cursos", to: "/cursos" },
+  { image: "/assets/images/home-features/cursos.webp", title: "Ecuador Aquatics Academy", to: "/academia" },
 ];
 
 export const stats = [
