@@ -16,7 +16,7 @@ useHead({
   <!-- Solo el video. El <h1> es el título de la home para buscadores y
        lectores de pantalla; no se ve. -->
   <section id="home" class="main-slider-two video-banner" aria-labelledby="home-title">
-      <h1 id="home-title" class="visually-hidden">Federación Ecuatoriana de Natación</h1>
+      <h1 id="home-title" class="visually-hidden">FENA · Federación Ecuatoriana de Natación</h1>
       <div class="video-banner__media" aria-hidden="true">
           <video autoplay muted loop playsinline preload="auto" :poster="poster" width="1280" height="720">
               <!-- En teléfonos (≤ 480 px) va un recorte del centro, que es lo

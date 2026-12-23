@@ -1,27 +1,10 @@
 {
   "teams": {
-    "Club Carril 4": "Carril 4",
-    "Club Deportivo Diana Quintana": "Diana Quintana",
-    "Club Educoach Swim & More": "Swim y More",
-    "Club Hermanos Enderica Salgado": "Enderica Salgado",
-    "Club Jorge Delgado": "Jorge Delgado",
-    "Club Nautico": "Nautico",
-    "Club Oyg Quito": "Oyg Quito",
-    "Club Poseidon": "Poseidon",
-    "Club Regatas": "Regatas",
-    "Delfines Swim Club": "Delfines",
-    "Escuela Natacion Pichincha": "ENP",
-    "Guayaquil Sporting Club": "GSC",
-    "Inv Zamora": "IZC",
-    "Lineacinco Nadadores": "Linea5",
-    "Portoviejo Swimming Team": "Portoviejo",
-    "Quito Tennis y Golf Club": "Quito Tennis",
-    "Titanes Swim Club": "TIT"
+    "Escuela Fedeguay": "Escuela Fedeguayas",
+    "Hes SW Team": "Hes Swimming Team",
+    "Inv Wlopez": "Inv Walter Lopez"
   },
   "names": {
-    "Espinosa, Elvira de Los ngele": "Espinosa, Elvira de Los Angele",
-    "Espinosa, Elvira de Los": "Espinosa, Elvira de Los Angele",
-    "Angele Peñafiel, Arantxa Denisse": "Peñafiel, Arantxa Denisse",
-    "Peñafiel, Angele Arantxa Denisse": "Peñafiel, Arantxa Denisse"
+    "Espinosa, Elvira de Los ngele": "Espinosa, Elvira de Los Angele"
   }
 }

@@ -1,8 +1,12 @@
 // Ecuador Aquatics Academy: cursos en línea de la FENA (/academia y
-// /academia/[slug]). El curso es de ejemplo y las inscripciones todavía no
-// están abiertas (botón desactivado en AcademiaCourseDetail).
+// /academia/[slug]). Las inscripciones todavía no están abiertas (botón
+// desactivado en AcademiaCourseDetail).
 //
 // Cada curso:
+// soon: true lo muestra como "Próximamente", sin página propia ni sitemap.
+//   Deporte Seguro lo lleva porque su temario, precio y certificado son de
+//   ejemplo: al quitarlo, borrar también su redirección (nuxt.config.ts y
+//   public/_redirects).
 // slug, title, summary (tarjeta y SEO), image, position (encuadre).
 // category: área del curso (chip de la tarjeta y del detalle).
 // level, language, modality, price (texto: "Sin costo", "$25.00").
@@ -27,13 +31,14 @@ export const academy = {
   ],
 };
 
-export const courses = [
+const allCourses = [
   {
     slug: "curso-deporte-seguro",
+    soon: true,
     title: "Curso Deporte Seguro",
     summary: "Prevención de la violencia, el acoso y el abuso en la natación y las disciplinas acuáticas: qué es el deporte seguro, cómo reconocer las señales de alerta y cómo actuar.",
-    image: "/assets/images/img_bank/img_20.webp",
-    position: "center 30%",
+    image: "/assets/images/img_bank/img_6.webp",
+    position: "center 50%",
     category: "Protección al deportista",
     level: "Básico",
     language: "Español",
@@ -99,5 +104,51 @@ export const courses = [
         ],
       },
     ],
+  },
+];
+
+// Cursos con página propia.
+export const courses = allCourses.filter((course) => !course.soon);
+
+// Cursos anunciados, todavía sin fecha ni temario: tarjeta "Próximamente" en
+// /academia, sin página propia (no van al sitemap). Al tener la información
+// completa, el curso pasa a `allCourses` y se borra de aquí.
+// text (opcional): el lema del curso. teacher (opcional): quién lo imparte.
+// Fotos sin caras reconocibles, por los temas que tratan.
+export const upcomingCourses = [
+  ...allCourses.filter((course) => course.soon)
+    .map(({ title, summary, image, position }) => ({ title, text: summary, image, position })),
+  {
+    title: "Deporte Seguro: prevención de violencias en el deporte",
+    text: "¿Qué significa entrenar en un entorno seguro?",
+    teacher: "Iñaki Alonso (España)",
+    image: "/assets/images/img_bank/img_46.webp",
+    position: "center 30%",
+  },
+  {
+    title: "Antidopaje",
+    text: "Competir limpio, competir con integridad.",
+    teacher: "UNADE",
+    image: "/assets/images/img_bank/img_33.webp",
+    position: "center 40%",
+  },
+  {
+    title: "Ciberseguridad",
+    teacher: "Daniel Olivo",
+    image: "/assets/images/img_bank/img_11.webp",
+    position: "center 50%",
+  },
+  {
+    title: "Salud mental del deportista",
+    text: "Cuidar la mente también es entrenar.",
+    teacher: "Anelizabeth Torres",
+    image: "/assets/images/img_bank/img_9.webp",
+    position: "center 60%",
+  },
+  {
+    title: "Marco legal de la protección",
+    teacher: "José Velázquez",
+    image: "/assets/images/img_bank/img_40.webp",
+    position: "center 45%",
   },
 ];

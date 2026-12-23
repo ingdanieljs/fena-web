@@ -120,6 +120,11 @@ export default defineNuxtConfig({
     // Páginas de cada club y de cada nadador: los listados cargan por tandas
     // (scroll infinito), así que el rastreador del build solo vería la primera.
     prerender: {
+      // En Netlify cada página se escribe como /noticias.html y no como
+      // /noticias/index.html: con la carpeta, Netlify redirige /noticias a
+      // /noticias/ y contradice a la URL canónica y al sitemap, que van sin
+      // barra final. El servidor de Node sí necesita la carpeta (no redirige).
+      autoSubfolderIndex: !process.env.NETLIFY,
       routes: clubes.flatMap((club) => [
         `/atletas/clubes/${club.slug}`,
         ...club.athletes.map((athlete) => `/atletas/clubes/${club.slug}/${athlete.id}`),
@@ -146,6 +151,9 @@ export default defineNuxtConfig({
     "/afiliacion": { redirect: { to: "/contacto", statusCode: 301 } },
     // Los cursos viven en la academia.
     "/cursos": { redirect: { to: "/academia", statusCode: 301 } },
+    // Curso en "Próximamente" (soon en data/academia.js): sin página por ahora.
+    // 302 porque la dirección volverá a usarse.
+    "/academia/curso-deporte-seguro": { redirect: { to: "/academia", statusCode: 302 } },
   },
   // /favicon.ico → /favicon/favicon.ico se redirige en Netlify (public/_redirects):
   // como routeRule, el sitio estático la generaba como una carpeta con HTML.

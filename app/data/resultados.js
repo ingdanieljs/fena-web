@@ -1,8 +1,10 @@
 // Competencias con resultados publicados (/resultados/[slug]). A cada una se
-// llega desde su evento: en data/events.js, results: "<slug>".
+// llega desde el listado (/resultados) y desde su evento: en data/events.js,
+// results: "<slug>". Del evento sale también el circuito para filtrar.
 // Cada una tiene su JSON en data/resultados/, generado desde los PDF de
 // Meet Manager con scripts/meet-results-pdf-to-json.py. load() lo importa solo
 // en su página, para no cargarlo en el resto del sitio.
+// end: último día (AAAA-MM-DD); ordena el listado y va en el recuadro de fecha.
 // docs: los PDF originales, en public/docs/resultados/<slug>/. Con el evento en
 // curso se publica cada jornada al cerrarla (se suma un --session y su PDF).
 // Si las actas escriben distinto un club o traen mal un nombre, las
@@ -15,6 +17,7 @@ const resultados = [
     title: "XVI Campeonato Nacional Interclubes Diana Quintana Noboa",
     kicker: "Con el aval de la FENA",
     dates: "15 al 19 de diciembre de 2026",
+    end: "2026-12-19",
     venue: "Club Deportivo Diana Quintana",
     city: "Samborondón",
     pool: "Piscina de 50 m",
@@ -25,6 +28,13 @@ const resultados = [
       { label: "Resultados · Jornada 3", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-3.pdf` },
       { label: "Resultados · Jornada 4", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-4.pdf` },
       { label: "Resultados · Jornada 5", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/jornada-5.pdf` },
+      { label: "Puntaje general de clubes", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/puntaje-clubes.pdf` },
+      { label: "Marca técnica · Damas · 13 y 14 años", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/marca-tecnica-damas-13-14.pdf` },
+      { label: "Marca técnica · Damas · 15 a 17 años", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/marca-tecnica-damas-15-17.pdf` },
+      { label: "Marca técnica · Damas · 18 años y más", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/marca-tecnica-damas-18-y-mas.pdf` },
+      { label: "Marca técnica · Varones · 13 y 14 años", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/marca-tecnica-varones-13-14.pdf` },
+      { label: "Marca técnica · Varones · 15 a 17 años", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/marca-tecnica-varones-15-17.pdf` },
+      { label: "Marca técnica · Varones · 18 años y más", file: `${DOCS}/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026/marca-tecnica-varones-18-y-mas.pdf` },
     ],
     load: () => import("./resultados/xvi-campeonato-nacional-interclubes-diana-quintana-noboa-2026.json"),
   },
@@ -33,6 +43,7 @@ const resultados = [
     title: "Circuito Futuras Promesas · Parada Final",
     kicker: "Circuito Futuras Promesas FENA 2026",
     dates: "15 al 18 de diciembre de 2026",
+    end: "2026-12-18",
     venue: "Club Deportivo Diana Quintana",
     city: "Samborondón",
     pool: "Piscina de 50 m",
@@ -40,6 +51,10 @@ const resultados = [
     docs: [
       { label: "Resultados · Jornada 1", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/jornada-1.pdf` },
       { label: "Resultados · Jornada 2", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/jornada-2.pdf` },
+      { label: "Resultados · Jornada 3", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/jornada-3.pdf` },
+      { label: "Resultados · Jornada 4", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/jornada-4.pdf` },
+      { label: "Puntaje · Damas", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/puntaje-damas.pdf` },
+      { label: "Puntaje · Varones", file: `${DOCS}/circuito-futuras-promesas-parada-final-2026/puntaje-varones.pdf` },
     ],
     load: () => import("./resultados/circuito-futuras-promesas-parada-final-2026.json"),
   },
@@ -48,6 +63,7 @@ const resultados = [
     title: "Futuras Promesas Parada 4 · Samantha Arévalo Salinas",
     kicker: "Circuito Futuras Promesas FENA 2026",
     dates: "5 al 7 de agosto de 2026",
+    end: "2026-08-07",
     venue: "Colegio Técnico Salesiano",
     city: "Cuenca",
     pool: "Piscina de 25 m",
@@ -68,6 +84,7 @@ const resultados = [
     title: "Abierto Ecuatoriano FENA",
     kicker: "Campeonato de la FENA",
     dates: "15 al 18 de julio de 2026",
+    end: "2026-07-18",
     venue: "Orense Sporting Club",
     city: "Machala",
     pool: "Piscina de 50 m",
@@ -86,6 +103,7 @@ const resultados = [
     title: "XII Copa Orense",
     kicker: "Torneo internacional avalado por la FENA",
     dates: "15 al 18 de julio de 2026",
+    end: "2026-07-18",
     venue: "Orense Sporting Club",
     city: "Machala",
     pool: "Piscina de 50 m",
@@ -110,6 +128,7 @@ const resultados = [
     title: "V Copa Juan Pablo Chiriboga · Futuras Promesas Parada 3",
     kicker: "Circuito Futuras Promesas FENA 2026",
     dates: "4 al 6 de junio de 2026",
+    end: "2026-06-06",
     venue: "Quito Tenis y Golf Club",
     city: "Quito",
     pool: "Piscina de 25 m",
@@ -129,6 +148,7 @@ const resultados = [
     title: "V Copa Delfines Swim Club",
     kicker: "Torneo avalado por la FENA",
     dates: "27 al 30 de mayo de 2026",
+    end: "2026-05-30",
     venue: "Casa de los Delfines",
     city: "Quito",
     pool: "Piscina de 25 m",
@@ -148,6 +168,7 @@ const resultados = [
     title: "Circuito Futuras Promesas · Parada 2",
     kicker: "Circuito Futuras Promesas FENA 2026",
     dates: "24 y 25 de abril de 2026",
+    end: "2026-04-25",
     venue: "Club Deportivo Diana Quintana",
     city: "Samborondón",
     pool: "Piscina de 25 m",
@@ -166,6 +187,7 @@ const resultados = [
     title: "IV Copa La Candelaria",
     kicker: "Torneo avalado por la FENA",
     dates: "15 al 18 de abril de 2026",
+    end: "2026-04-18",
     venue: "Centro Deportivo La Candelaria",
     city: "Cotacachi",
     pool: "Piscina de 25 m",
@@ -188,6 +210,7 @@ const resultados = [
     title: "II Copa Scarlet Arias",
     kicker: "Torneo avalado por la FENA",
     dates: "9 al 11 de abril de 2026",
+    end: "2026-04-11",
     venue: "Universidad Nacional de Chimborazo",
     city: "Riobamba",
     pool: "Piscina de 25 m",
@@ -208,6 +231,7 @@ const resultados = [
     title: "Campeonato Nacional Torneo Apertura",
     kicker: "Campeonato nacional de la FENA",
     dates: "11 al 14 de marzo de 2026",
+    end: "2026-03-14",
     venue: "Complejo de Piscinas Vallarino-Garay",
     city: "Guayaquil",
     pool: "Piscina de 50 m",
@@ -232,6 +256,7 @@ const resultados = [
     title: "Circuito Futuras Promesas · Parada 1",
     kicker: "Circuito Futuras Promesas FENA 2026",
     dates: "12 y 13 de febrero de 2026",
+    end: "2026-02-13",
     venue: "Club Regatas",
     city: "Quito",
     pool: "Piscina de 25 m",

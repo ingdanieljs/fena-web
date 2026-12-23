@@ -9,6 +9,8 @@ useHead({
   bodyAttrs: { class: "custom-cursor" },
 });
 
+const { url: siteUrl } = useSiteConfig();
+
 // Ficha de la federación para buscadores (schema.org): nombre, logo, contacto
 // y redes oficiales. El módulo la enlaza como autora del sitio, de cada página
 // y de cada noticia. Las rutas (logo) llevan el dominio de `site.url`.
@@ -27,6 +29,12 @@ useSchemaOrg([
       addressCountry: "EC",
     },
     sameAs: socials.map((social) => social.url),
+  }),
+  // Nombre del sitio que Google muestra sobre el resultado. alternateName: los
+  // que puede usar si no elige el principal, en orden; el dominio va al final.
+  defineWebSite({
+    name: brand.name,
+    alternateName: ["FENA", "FENA Ecuador", "Ecuador Aquatics", siteUrl && new URL(siteUrl).host].filter(Boolean),
   }),
 ]);
 </script>

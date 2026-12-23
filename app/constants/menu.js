@@ -12,12 +12,20 @@ const menuItems = [
       { label: "Atletas y Clubes", to: "/atletas" },
       { label: "Licencias FENA", to: "/licencias" },
       { label: "Ecuador Aquatics Academy", to: "/academia" },
+      { label: "Noticias", to: "/noticias" },
     ],
   },
   {
     label: "Disciplinas",
     to: "/disciplinas",
     children: modalidades.map((item) => ({ label: item.title, to: `/disciplinas/${item.slug}`, disabled: item.disabled })),
+  },
+  {
+    label: "Competencias",
+    children: [
+      { label: "Calendario", to: "/calendario" },
+      { label: "Resultados", to: "/resultados" },
+    ],
   },
   // Pestaña destacada: cambia según la landing del momento (constants/featuredLanding.js).
   { label: featuredLanding.label, to: featuredLanding.to, href: featuredLanding.href },

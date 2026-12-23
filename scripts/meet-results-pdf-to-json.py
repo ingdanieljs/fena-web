@@ -440,7 +440,10 @@ def parse_session(path, session_id, report, course=None):
                     tokens = [w[4] for w in line]
                     text = " ".join(tokens)
 
-        last = tokens[-1]
+        # "26.40 #" o "26.40#": marca de récord del acta; el tiempo es el mismo.
+        if len(tokens) > 4 and tokens[-1] == "#":
+            tokens = tokens[:-1]
+        last = tokens[-1].rstrip("#")
         is_result = PLACE_RE.match(tokens[0]) and len(tokens) >= 4 and (TIME_RE.match(last) or last in STATUSES)
         if is_result:
             place = None if tokens[0].startswith("-") else int(tokens[0].lstrip("*"))
@@ -584,8 +587,8 @@ def parse_points(paths, report):
     """Marca técnica (puntos World Aquatics): la mejor marca de cada categoría.
 
     Lee el listado de Meet Manager ("1 Arias, Scarlet 13 CA4 Girls 13-14 100
-    Back F 1:08.22 587", con o sin la ronda y con el título largo de la
-    prueba) y el cuadro de Excel de algunas competencias ("1 Torres, Ariel
+    Back F 1:08.22 587", con o sin el género, la ronda y el título largo de
+    la prueba) y el cuadro de Excel de algunas competencias ("1 Torres, Ariel
     David 15-17 CDDQ 400 LIBRE 4:10.73 676", bajo DAMAS o VARONES, sin edad).
     Si el acta trae todas las marcas, queda la de más puntos por categoría.
     """
@@ -599,11 +602,11 @@ def parse_points(paths, report):
                 if text in {"DAMAS", "VARONES"}:
                     gender_section = "F" if text == "DAMAS" else "M"
                 match = re.match(
-                    rf"^\d+\s+(.+?)\s+([FM])\s+(\d{{1,2}})\s+(\S+)\s+(Girls|Boys)\s+(\S+)\s+(\d+)\s+(?:[LS]C\s+Meter\s+)?(\w+)"
+                    rf"^\d+\s+(.+?)\s+(?:([FM])\s+)?(\d{{1,2}})\s+(\S+)\s+(Girls|Boys)\s+(\S+)\s+(\d+)\s+(?:[LS]C\s+Meter\s+)?(\w+)"
                     rf"(?:\s+P[CLE]?)?(?:\s+[A-Z])?\s+({TIME})\s+(\d+)$", text)
                 if match:
-                    name, gender, age, code, _g, group, distance, stroke, time, points = match.groups()
-                    row = {"name": fix_case(name), "gender": gender, "age": int(age), "teamCode": code,
+                    name, gender, age, code, title, group, distance, stroke, time, points = match.groups()
+                    row = {"name": fix_case(name), "gender": gender or GENDERS[title], "age": int(age), "teamCode": code,
                            "ageGroup": group.replace("18&O", "18 y más")}
                 else:
                     match = re.match(rf"^\d+\s+(.+?)\s+(\d+-\d+|\d+|MAYORES)\s+(\S+)\s+(\d+)\s+(LIBRE|ESPALDA|PECHO|MARIPOSA|COMB\. IND\.)"

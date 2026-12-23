@@ -14,3 +14,5 @@
 /afiliacion  /contacto  301
 # Los cursos viven en la academia (Ecuador Aquatics Academy).
 /cursos  /academia  301
+# Curso en "Próximamente": sin página por ahora (302, la dirección volverá a usarse).
+/academia/curso-deporte-seguro  /academia  302

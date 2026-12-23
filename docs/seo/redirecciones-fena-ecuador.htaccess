@@ -1,0 +1,48 @@
+# Redirecciones 301 del sitio anterior (fena-ecuador.org, WordPress en LiteSpeed)
+# al nuevo (ecuadoraquatics.org). NO las usa este proyecto: se copian al inicio
+# del .htaccess del sitio anterior, ANTES de la línea "# BEGIN WordPress".
+# Guardar antes una copia de ese .htaccess y vaciar la caché de LiteSpeed después.
+#
+# Siguen en el sitio anterior, a propósito, porque aquí no tienen equivalente:
+#   /documentos/*, /nosotros/reglamentos/ (y sus PDF), /facturacion-electronica/,
+#   /solicitud-licencia-fena/, /inscripciones/, cuentas de usuario, /wp-admin,
+#   /wp-content y las noticias que no se pasaron.
+# Conviene mantener las redirecciones (y pagado el dominio) al menos un año.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Portada (sin tocar las direcciones internas de WordPress, como /?p=123)
+RewriteCond %{QUERY_STRING} !(^|&)(p|page_id|s|preview|rest_route|attachment_id)= [NC]
+RewriteRule ^$ https://ecuadoraquatics.org/ [R=301,L]
+RewriteRule ^inicio-mobile/?$ https://ecuadoraquatics.org/ [R=301,L]
+
+# Institución y contacto
+RewriteRule ^nosotros/?$ https://ecuadoraquatics.org/institucion [R=301,L]
+RewriteRule ^contactos/?$ https://ecuadoraquatics.org/contacto [R=301,L]
+RewriteRule ^licencias-fena/?$ https://ecuadoraquatics.org/licencias [R=301,L]
+RewriteRule ^deporte-seguro/?$ https://ecuadoraquatics.org/academia [R=301,L]
+
+# Calendario y resultados
+RewriteRule ^calendario(-one)?(/.*)?$ https://ecuadoraquatics.org/calendario [R=301,L]
+RewriteRule ^resultados(/.*)?$ https://ecuadoraquatics.org/resultados [R=301,L]
+
+# Disciplinas
+RewriteRule ^(natacion|aguas-abiertas|clavados|masters|polo-acuatico)/?$ https://ecuadoraquatics.org/disciplinas/$1 [R=301,L]
+
+# Atletas
+RewriteRule ^alto-rendimiento/?$ https://ecuadoraquatics.org/atletas [R=301,L]
+RewriteRule ^alto-rendimiento/samantha-michelle-arevalo-salinas/?$ https://ecuadoraquatics.org/atletas/samantha-arevalo [R=301,L]
+
+# Noticias
+RewriteRule ^category/(noticias|eventos|convocatoria)(/.*)?$ https://ecuadoraquatics.org/noticias [R=301,L]
+RewriteRule ^2026/11/06/fena-invita-a-participar-en-el-curso-de-deporte-seguro/?$ https://ecuadoraquatics.org/academia [R=301,L]
+RewriteRule ^2026/10/30/copa-pacifico-chile2026/?$ https://ecuadoraquatics.org/noticias/ecuador-brilla-en-la-copa-pacifico-chile-2026 [R=301,L]
+RewriteRule ^2026/06/08/futuras-promesas-brillo-en-quito-durante-la-v-copa-juan-pablo-chiriboga/?$ https://ecuadoraquatics.org/eventos/v-copa-juan-pablo-chiriboga [R=301,L]
+RewriteRule ^2026/05/31/emocion-adrenalina-y-pasion-en-el-round-6-del-fenita-swimming-fest/?$ https://ecuadoraquatics.org/noticias/round-6-del-fenita-swimming-fest [R=301,L]
+RewriteRule ^2026/05/25/ecuador-celebra-una-destacada-participacion-en-el-torneo-promessas-olimpicas-sudamericanos/?$ https://ecuadoraquatics.org/noticias/ecuador-en-el-torneo-promesas-olimpicas-sudamericanos [R=301,L]
+RewriteRule ^2026/05/20/con-exito-culmono-la-xx-copa-del-pacifico-de-aguas-abiertas-salinas-2026/?$ https://ecuadoraquatics.org/noticias/culmino-la-xx-copa-del-pacifico-de-aguas-abiertas [R=301,L]
+RewriteRule ^2026/04/19/juan-diego-leon-y-victoria-edgar-brillan-en-los-juegos-suramericanos-de-la-juventud/?$ https://ecuadoraquatics.org/noticias/juan-diego-leon-y-victoria-edgar-en-los-suramericanos-de-la-juventud [R=301,L]
+RewriteRule ^2026/03/24/ecuador-conquista-doble-medalla-de-oro-en-aguas-abiertas-durante-el-panam-aquatics-aruba-2026/?$ https://ecuadoraquatics.org/noticias/doble-oro-en-aguas-abiertas-en-aruba-2026 [R=301,L]
+RewriteRule ^2025/12/03/ecuador-se-llevo-las-aguas-abiertas-en-bujama/?$ https://ecuadoraquatics.org/noticias/ecuador-se-llevo-las-aguas-abiertas-en-bujama [R=301,L]
+RewriteRule ^2025/11/24/maria-daniela-contreras-obtiene-medalla-de-bronce-y-establece-nuevo-record-nacional-en-los-50m-espalda/?$ https://ecuadoraquatics.org/noticias/maria-daniela-contreras-record-nacional-50-espalda [R=301,L]
+</IfModule>

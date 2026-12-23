@@ -31,26 +31,6 @@
 // final con un mínimo de 3; la Parada Final comparte convocatoria con el
 // XVI Interclubes Diana Quintana Noboa.
 const events = [
-  // PRUEBA de la cuenta regresiva de la home (para mostrarla): borrar
-  // cuando se cargue el próximo evento real.
-  {
-    slug: "evento-de-prueba-cuenta-regresiva",
-    title: "Evento de prueba · Cuenta regresiva",
-    summary: "Guayaquil · Dic 2026 · Nacional",
-    image: "/assets/images/img_bank/img_10.webp",
-    start: "2026-12-23",
-    time: "09:00",
-    date: "23 de diciembre, 2026",
-    city: "Guayaquil",
-    category: "Nacional",
-    discipline: "Natación",
-    detail: {
-      description: "Evento de prueba para ver la cuenta regresiva de la home.",
-      venue: "Complejo Acuático Alberto Vallarino y Ab. Jorge Garay, Guayaquil",
-      mapQuery: "Complejo Acuático Alberto Vallarino, Guayaquil, Ecuador",
-      points: [],
-    },
-  },
   {
     slug: "fenita-swimming-fest-round-12",
     title: "Fenita Swimming Fest · Round 12",
@@ -295,9 +275,9 @@ const events = [
     summary: "Samborondón · Abr 2026 · Nacional",
     image: "/assets/images/img_bank/img_31.webp",
     position: "center 30%",
-    start: "2026-04-25",
-    end: "2026-04-26",
-    date: "25 y 26 de abril, 2026",
+    start: "2026-04-24",
+    end: "2026-04-25",
+    date: "24 y 25 de abril, 2026",
     city: "Samborondón",
     category: "Nacional",
     discipline: "Natación",
@@ -305,14 +285,14 @@ const events = [
     convocatoria: "/docs/convocatorias/circuito-futuras-promesas-parada-2.pdf",
     results: "circuito-futuras-promesas-parada-2-2026",
     detail: {
-      description: "Segunda parada del Circuito Futuras Promesas 2026, organizada por la FENA en colaboración con el Club Deportivo Diana Quintana. Tres jornadas el sábado 25 y domingo 26 de abril, con cronometraje electrónico Colorado Time Systems y marcas válidas como marcas base para las competencias nacionales oficiales.",
+      description: "Segunda parada del Circuito Futuras Promesas 2026, organizada por la FENA en colaboración con el Club Deportivo Diana Quintana. Tres jornadas el viernes 24 y sábado 25 de abril, con cronometraje electrónico Colorado Time Systems y marcas válidas como marcas base para las competencias nacionales oficiales.",
       fee: "$30.00 por nadador",
       venue: "Club Deportivo Diana Quintana · Km 2.5 vía a Samborondón",
       mapQuery: "Club Deportivo Diana Quintana, Samborondón, Ecuador",
       points: [
         { icon: "fas fa-users", title: "Categorías", text: "Infantil de 9 (2016), 10 (2015), 11 (2014) y 12 años (2013), y Juvenil A de 13 años (2012), en damas y varones." },
         { icon: "fas fa-swimmer", title: "Pruebas", text: "50 libre, 100 espalda-pecho, 100 mariposa-espalda y 100 combinado para todas las categorías; 200 libre para 9 y 10 años y 400 libre de 11 a 13 años." },
-        { icon: "fas fa-calendar-alt", title: "Jornadas", text: "Ceremonia inaugural el sábado 25 a las 08h45; competencias el sábado desde las 09h00 y las 16h00, y el domingo 26 desde las 09h00." },
+        { icon: "fas fa-calendar-alt", title: "Jornadas", text: "Primera jornada el viernes 24 de abril; segunda y tercera, el sábado 25." },
         { icon: "fas fa-clipboard-list", title: "Inscripciones", text: "Por club en fenainscripciones.controlkd.com, con los deportistas registrados antes en el portal de afiliaciones. Cierre: sábado 18 de abril a las 23h59; retiros hasta el lunes 20 a las 18h00." },
         { icon: "fas fa-star", title: "Bonificaciones", text: "Por salida y fases subacuáticas de 10 m (11 a 13 años) o 7 m (9 y 10 años), y por vuelta americana en el 100 espalda-pecho." },
         { icon: "fas fa-medal", title: "Premiación", text: "Reconocimiento al club campeón por sumatoria de puntos y premio a los ocho mejores nadadores de cada categoría." },

@@ -366,6 +366,15 @@
   outline-offset: 4px;
 }
 
+/* Escritorio angosto: los seis ítems del menú, con menos separación para no
+   tocar el logo ni el botón. */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .main-menu .main-menu__list > li + li,
+  .stricky-header .main-menu__list > li + li {
+    margin-left: 26px;
+  }
+}
+
 /* Menos de 1200px: el menú se colapsa en un botón. Se oculta el botón del panel
    de información para no tener dos íconos de hamburguesa, y el botón del menú
    pasa al extremo derecho. */
@@ -10310,47 +10319,6 @@ a.contact-cards__value:hover {
   list-style: none;
 }
 
-/* Lugar para los próximos cursos: borde punteado, sin enlace. */
-.academy-courses__soon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 320px;
-  padding: 30px;
-  border: 2px dashed rgba(var(--eduvers-black-rgb), .18);
-  border-radius: 8px;
-  text-align: center;
-}
-
-.academy-courses__soon-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  background-color: var(--eduvers-black);
-  font-size: 24px;
-  color: var(--fena-accent);
-}
-
-.academy-courses__soon-title {
-  margin: 0 0 6px;
-  font-family: var(--eduvers-font-two);
-  font-size: 21px;
-  font-weight: 600;
-  color: var(--eduvers-black);
-}
-
-.academy-courses__soon-text {
-  max-width: 260px;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
 /* Tarjeta de curso. */
 .academy-card__media {
   position: relative;
@@ -10369,6 +10337,29 @@ a.contact-cards__value:hover {
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: .06em;
+  color: var(--fena-accent);
+}
+
+/* Curso anunciado (AcademiaSoonCard): marca en amarillo y quién lo imparte
+   al pie de la tarjeta. */
+.academy-card__tag--soon {
+  background-color: var(--fena-accent);
+  color: var(--eduvers-black);
+}
+
+.academy-card__teacher {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--eduvers-white);
+}
+
+.academy-card__teacher .fas {
+  font-size: 14px;
   color: var(--fena-accent);
 }
 
@@ -10740,10 +10731,6 @@ a.contact-cards__value:hover {
   .academy-courses__grid,
   .academy-detail__columns {
     grid-template-columns: 1fr;
-  }
-
-  .academy-courses__soon {
-    min-height: 0;
   }
 
   .academy-detail__heading {
